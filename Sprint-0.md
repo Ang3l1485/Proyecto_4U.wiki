@@ -2,7 +2,7 @@
 
 ### *Sección 1. Generalidades del Proyecto*
  
-### Personas y roles del proyecto
+*Personas y roles del proyecto*
  
 | Nombre | Correo institucional | Rol |
 |---|---|---|
