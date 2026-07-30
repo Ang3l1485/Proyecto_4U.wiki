@@ -10,6 +10,7 @@
 | Jerónimo Contreras | jcontreras@eafit.edu.co |  Tester |
 | Mateo Cadavid | mcadavidr2@eafit.edu.co |  Arquitecto |
 | Emmanuel Castaño | ecastanos@eafit.edu.co |  IU |
+| Miguel Angel Garcia | magarciao@eafit.edu.co | Desarrollador front-end|
  
 ---
 
