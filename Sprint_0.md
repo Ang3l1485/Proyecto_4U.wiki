@@ -1,0 +1,276 @@
+# Sprint 0
+
+## Índice
+
+1. [Definición del Producto](#1-definición-del-producto)
+   1. [Sección 1. Generalidades del Proyecto](#11-sección-1-generalidades-del-proyecto)
+      1. [Descripción del problema y su solución software](#111-descripción-del-problema-y-su-solución-software)
+      2. [Personas y roles del proyecto](#112-personas-y-roles-del-proyecto)
+      3. [Público objetivo y contexto](#113-público-objetivo-y-contexto)
+      4. [Descripción del proceso de interacción](#114-descripción-del-proceso-de-interacción)
+      5. [Glosario de términos](#115-glosario-de-términos)
+   2. [Sección 2. Determinación de necesidades](#12-sección-2-determinación-de-necesidades)
+      1. [Requisitos funcionales](#121-requisitos-funcionales)
+      2. [Análisis de la competencia](#122-análisis-de-la-competencia)
+   3. [Sección 3. User Story Mapping y Backlog del Producto](#13-sección-3-user-story-mapping-y-backlog-del-producto)
+      1. [Story Mapping](#131-story-mapping)
+      2. [Backlog](#132-backlog)
+      3. [Sprint 1 Planning](#133-sprint-1-planning)
+2. [Diseño de la Arquitectura](#2-diseño-de-la-arquitectura)
+   1. [Alcance](#21-alcance)
+   2. [Dimensiones del sistema y requisitos no funcionales](#22-dimensiones-del-sistema-y-requisitos-no-funcionales)
+   3. [Modelado del dominio](#23-modelado-del-dominio)
+   4. [Descripción de los componentes](#24-descripción-de-los-componentes)
+   5. [Diagrama de componentes del sistema](#25-diagrama-de-componentes-del-sistema)
+3. [Diseño de Interfaces](#3-diseño-de-interfaces)
+   1. [Prototipo](#31-prototipo)
+   2. [Prueba de prototipo](#32-prueba-de-prototipo)
+
+---
+
+## 1. Definición del Producto
+
+### 1.1 Sección 1. Generalidades del Proyecto
+
+#### 1.1.1 Descripción del problema y su solución software
+
+**Problema:**
+
+Las personas con discapacidad visual tienen dificultad para orientarse dentro de espacios universitarios de forma autónoma. El proyecto surge de una investigación conjunta entre varias universidades para resolver esto mediante visión por computador: que una fotografía tomada con el celular sea suficiente para saber en qué lugar del campus se encuentra la persona (por ejemplo, tomar una foto frente a la biblioteca y que la app confirme por audio "estás en la biblioteca").
+
+**Solución propuesta:**
+
+Un sistema que combina modelado del campus con inteligencia artificial. Primero se construye un mapa de la universidad donde cada edificio o bloque tiene asignado un vector de coordenadas. Luego se entrena un modelo de IA con un volumen amplio de fotografías del campus, asociadas a esos vectores, para que el sistema aprenda a reconocer visualmente cada zona y estime la ubicación a partir de una nueva foto.
+
+**Opciones evaluadas**
+
+- Uso del GPS del celular como apoyo
+- ML Kit de Google (API de detección y seguimiento de objetos): se investigó como alternativa y se descartó como solución central, porque resuelve un problema distinto. ML Kit detecta y clasifica objetos individuales dentro de una imagen (p. ej. una silla o una puerta), mientras que el proyecto necesita reconocimiento de lugar: asociar una imagen completa a una ubicación específica del campus. Queda abierta la posibilidad de usarlo como componente auxiliar a futuro (filtro previo de calidad de imagen en el dispositivo, o apoyo en la detección de señalización del campus). La estimación de ubicación en sí se resolverá con un modelo de clasificación/reconocimiento de imágenes entrenado específicamente para el campus.
+
+**Retos y supuestos identificados:**
+
+- Escalabilidad: el requisito de que otras universidades puedan reutilizar el sistema implica que cada campus nuevo requiere repetir el modelado y la recolección masiva de fotografías. Es el principal reto del proyecto — más que la dificultad técnica del machine learning en sí, que el equipo ya conoce.
+- Sesgo del equipo: ninguno de los integrantes tiene discapacidad visual, por lo que las decisiones de interacción y accesibilidad se basan en supuestos y en herramientas de accesibilidad ya existentes (lectores de pantalla, gestos), no en experiencia directa. Se deja registrado como riesgo a validar con usuarios reales más adelante.
+
+#### 1.1.2 Personas y roles del proyecto
+
+| Nombre | Correo institucional | Rol |
+|---|---|---|
+| Miguel Ángel Ortiz Puerta | maortizp@eafit.edu.co | Scrum Master |
+| Jerónimo Contreras | jcontreras@eafit.edu.co | Tester |
+| Mateo Cadavid | mcadavidr2@eafit.edu.co | Arquitecto |
+| Emmanuel Castaño | ecastanos@eafit.edu.co | IU |
+| Miguel Angel Garcia | magarciao@eafit.edu.co | Desarrollador front-end |
+
+#### 1.1.3 Público objetivo y contexto
+
+**Tipos de usuario:**
+
+- Usuario final: personas con discapacidad visual, total o parcial.
+- Cliente institucional (comprador): universidades que adoptan la plataforma.
+
+**Interfaz de referencia:**
+
+Se plantea un diseño de interacción inspirado en aplicaciones como Lazarillo.
+
+**Sistemas de software y hardware que interactúan con el sistema:**
+
+- Cámara del celular (captura de la imagen).
+- Servidor con el modelo de IA (procesamiento e inferencia).
+- Interfaz de usuario tipo Lazarillo, con salida de audio.
+- A futuro: sensores distribuidos por el campus para mejorar precisión.
+
+**Diagrama de contexto:**
+
+```mermaid
+flowchart TD
+    Usuario["Usuario final<br/>Discapacidad visual"]
+    Sistema["Sistema de geolocalización<br/>visual"]
+    Universidad["Universidad<br/>Cliente institucional"]
+    Sensores["Sensores del campus<br/>(futuro)"]
+
+    Usuario -->|"1. Foto"| Sistema
+    Sistema -->|"2. Audio: ubicación"| Usuario
+    Sistema -->|"Gestión y datos"| Universidad
+    Sensores -->|"Posición (futuro)"| Sistema
+```
+
+#### 1.1.4 Descripción del proceso de interacción
+
+
+1. El usuario abre la aplicación, que se apoya en el sistema de accesibilidad ya presente en su celular (lector de pantalla y gestos táctiles, tipo TalkBack/VoiceOver) para navegar los controles por voz.
+2. El usuario activa la cámara y toma una foto de su entorno. El mecanismo exacto de activación (gesto, botón físico, comando de voz) queda pendiente de definir.
+3. La aplicación envía la imagen al servidor.
+4. El servidor procesa la imagen con el modelo de IA y estima la ubicación (coordenadas e interpretación del lugar).
+5. El resultado regresa a la aplicación, que lo convierte en audio (texto a voz) y se lo comunica al usuario de forma inmediata.
+
+#### 1.1.5 Glosario de términos
+
+- **Geolocalización visual:** técnica para estimar la ubicación de una persona a partir de una imagen, en vez de usar GPS.
+- **Dataset:** conjunto de imágenes con sus metadatos (bloque, piso, coordenadas) usado para entrenar el modelo.
+- **Modelo de IA:** sistema entrenado capaz de reconocer patrones visuales y asociarlos a una ubicación.
+- **Entrenamiento:** proceso de ajustar el modelo usando el dataset para que aprenda a reconocer lugares.
+- **Validación:** proceso de medir qué tan preciso es el modelo comparando su predicción contra la ubicación real.
+- **Coordenadas (latitud/longitud):** valores numéricos que representan una posición geográfica específica.
+- **Inferencia:** momento en que el modelo ya entrenado recibe una foto nueva y devuelve una predicción de ubicación.
+- **API / servidor de inferencia:** componente que recibe la imagen desde la app y devuelve la respuesta procesada.
+- **Texto a voz (TTS):** tecnología que convierte texto en audio, usada para comunicarle la ubicación al usuario.
+- **Accesibilidad:** prácticas de diseño que permiten que la app sea usable por personas con discapacidad visual (lectores de pantalla, gestos, audio).
+- **ML Kit:** kit de herramientas de Google para tareas de visión en el dispositivo, entre ellas detección y seguimiento de objetos; evaluado y descartado como solución central del proyecto.
+
+### 1.2 Sección 2. Determinación de necesidades
+
+#### 1.2.1 Requisitos funcionales
+
+##### Proceso de elicitación de requerimientos
+
+| Técnica utilizada | Participantes | Fecha | Evidencia |
+|---|---|---|---|
+| <!-- Agregar técnica --> | <!-- Agregar participantes --> | <!-- Agregar fecha --> | <!-- Agregar enlace o evidencia --> |
+
+##### Requisitos funcionales identificados
+
+| ID | Requisito funcional |
+|---|---|
+| <!-- RF-001 --> | <!-- Agregar requisito --> |
+
+#### 1.2.2 Análisis de la competencia
+
+| Aplicación | Empresa | Costo | Descripción | Factor diferenciador de la solución propuesta |
+|---|---|---|---|---|
+| <!-- Aplicación 1 --> | <!-- Empresa --> | <!-- Costo --> | <!-- Descripción --> | <!-- Diferenciador --> |
+| <!-- Aplicación 2 --> | <!-- Empresa --> | <!-- Costo --> | <!-- Descripción --> | <!-- Diferenciador --> |
+| <!-- Aplicación 3 --> | <!-- Empresa --> | <!-- Costo --> | <!-- Descripción --> | <!-- Diferenciador --> |
+
+### 1.3 Sección 3. User Story Mapping y Backlog del Producto
+
+#### 1.3.1 Story Mapping
+
+<!-- Agregar aquí el enlace o la imagen del Story Mapping realizado en Miro, Canva u otra herramienta. -->
+
+[Enlace al Story Mapping](AGREGAR_ENLACE)
+
+#### 1.3.2 Backlog
+
+<!-- Agregar aquí el enlace al Backlog del producto en la plataforma de gestión del proyecto. Debe contener al menos 20 historias de usuario reunidas en épicas. -->
+
+[Enlace al Backlog del producto](AGREGAR_ENLACE)
+
+
+## 2. Diseño de la Arquitectura
+
+### 2.1 Alcance
+
+<!-- Describir aquí el alcance que tendrá el MVP con respecto a la solución completa planteada. -->
+
+### 2.2 Dimensiones del sistema y requisitos no funcionales
+
+#### Dimensiones del sistema
+
+| Dimensión | Descripción | Estado |
+|---|---|---|
+| Número de universidades soportadas | Cuántos clientes institucionales puede atender la plataforma en paralelo | Por definir meta inicial |
+| Número de lugares por campus | Bloques, pisos o zonas que el modelo debe distinguir | Depende del modelado de cada campus |
+| Tamaño del dataset por lugar | Cantidad de fotos necesarias por bloque. El uso de **Transfer Learning** (modelos preentrenados) reducirá drásticamente la cantidad de imágenes requeridas por campus | Por definir junto con el equipo de ML |
+| Usuarios concurrentes | Consultas simultáneas de inferencia en horas pico (ej. cambio de clase) | Por estimar |
+| Frecuencia de reentrenamiento | Cada cuánto se actualiza el modelo de un campus ante cambios físicos (obra nueva, señalización) | Por definir política |
+
+#### Requisitos no funcionales
+
+| Categoría | Requisito | Justificación / métrica sugerida |
+|---|---|---|
+| Accesibilidad y usabilidad | Compatibilidad total con lectores de pantalla nativos (TalkBack/VoiceOver) | Es el público objetivo principal del sistema |
+| Accesibilidad y usabilidad | Toda salida del sistema debe tener equivalente en audio | Ningún flujo puede depender solo de texto visual |
+| Accesibilidad y usabilidad | Comunicar explícitamente cuando el modelo tiene baja confianza | Evita dar una ubicación falsa con aparente certeza |
+| Eficiencia | **Validación local de calidad de imagen** | La App debe descartar fotos oscuras/borrosas localmente (posible uso auxiliar de ML Kit) y pedir nuevo intento por audio, ahorrando latencia |
+| Rendimiento | Latencia extremo a extremo (foto → audio) acotada | Meta inicial sugerida: 2-4 segundos |
+| Rendimiento | **Optimización de consumo de red y batería** | Compresión de imagen antes del envío; el sistema debe minimizar el procesamiento pesado en el cliente |
+| Confiabilidad | **Manejo de timeouts y red inestable** | Si el servidor no responde en *X* segundos, la app cancela la petición y alerta al usuario por audio |
+| Escalabilidad | Agregar un campus nuevo no debe requerir cambios de arquitectura | Solo un nuevo ciclo de recolección de dataset + entrenamiento |
+| Disponibilidad | Definir un SLA de disponibilidad del servicio (ej. 99.5%) | Uso cotidiano para orientación: las caídas afectan la autonomía |
+| Seguridad y privacidad | **Anonimización automatizada** de imágenes en el pipeline offline | Módulo obligatorio de difuminado (rostros/placas) para cumplir la Ley 1581 (Colombia) de protección de datos |
+| Seguridad y privacidad | Cifrado en tránsito de las imágenes enviadas al servidor | Protección de los datos sensibles del entorno del usuario |
+| Mantenibilidad | Posibilidad de actualizar el modelo de un campus sin afectar a los demás | Consecuencia directa de usar modelos por campus |
+| Mantenibilidad | Trazabilidad de versión de modelo por predicción | Facilita depurar errores reportados por usuarios |
+| Portabilidad | Independencia razonable de fabricante de celular (Android/iOS) | La app depende de las herramientas de accesibilidad nativas |
+
+### 2.3 Modelado del dominio
+
+#### Entidades principales
+
+| Entidad | Descripción |
+|---|---|
+| <!-- Agregar entidad --> | <!-- Agregar descripción --> |
+
+#### Diagrama del dominio
+
+<!-- Agregar un diagrama de clases, entidad-relación, contextos acotados u otro diagrama que muestre la relación entre las entidades. -->
+
+### 2.4 Descripción de los componentes
+
+El sistema se organiza en **tres planos independientes**, cada uno con requisitos y patrones de uso distintos:
+
+- **Plano de tiempo real**: la ruta que recorre cada consulta del usuario (foto → servidor → respuesta en audio). Es la ruta crítica: debe priorizar latencia baja.
+- **Plano offline**: pipeline de recolección de dataset, anonimización y entrenamiento del modelo por campus. No bloquea al usuario final; corre de forma asíncrona.
+- **Plano institucional**: panel de gestión que usa la universidad (cliente) para administrar su campus dentro de la plataforma.
+
+| Componente | Responsabilidad | Plano | Tecnología |
+|---|---|---|---|
+| App móvil (cliente) | Captura de imagen, validación de exposición inicial, envío de GPS aproximado, integración con TalkBack/VoiceOver, conversión de texto a voz (TTS) | Tiempo real | <!-- Por definir --> |
+| API Gateway / Backend | Recibe la imagen, usa el GPS para el enrutamiento inicial (ej. dirige la petición automáticamente al modelo de EAFIT o de la universidad en la que se encuentre), valida la solicitud | Tiempo real | <!-- Por definir --> |
+| Servicio de inferencia | Modelo de IA entrenado; recibe una imagen y devuelve una predicción de ubicación (coordenadas + interpretación del lugar) | Tiempo real | <!-- Por definir --> |
+| Almacenamiento | Repositorio de fotografías del campus con sus metadatos (bloque, piso, coordenadas) | Offline | <!-- Por definir --> |
+| Pipeline de Anonimización | Procesamiento automático para difuminar rostros y placas vehiculares antes del entrenamiento, cumpliendo normativas de privacidad | Offline | <!-- Por definir --> |
+| Pipeline de entrenamiento | Proceso batch que ajusta el modelo con el dataset y lo publica para despliegue | Offline | <!-- Por definir --> |
+| Panel institucional | Interfaz de administración para la universidad cliente: gestión de dataset, activación de campus, métricas | Institucional | <!-- Por definir --> |
+| Sensores del campus *(futuro)* | Apoyo a la precisión de ubicación; pendiente de decisión, implica costo de infraestructura | Tiempo real (futuro) | <!-- Por definir --> |
+
+### 2.5 Diagrama de componentes del sistema
+
+```mermaid
+flowchart TD
+    Usuario["Usuario final<br/>Discapacidad visual"] -->|"1. Foto"| App["App móvil (cliente)<br/>Cámara, accesibilidad, TTS, GPS"]
+    App --> Gateway["API Gateway / Backend<br/>Recibe imagen, GPS, enruta"]
+    Gateway --> Universidad["Universidad<br/>Panel institucional"]
+    Gateway --> Inferencia["Servicio de inferencia<br/>Modelo IA - estima ubicación"]
+    Almacenamiento["Almacenamiento<br/>Dataset + imágenes"] --> Anonimizacion["Pipeline de Anonimización<br/>Difuminado de rostros/placas"]
+    Anonimizacion --> Entrenamiento["Pipeline de entrenamiento<br/>Offline, por lotes"]
+    Entrenamiento -.->|"Despliega modelo"| Inferencia
+    Inferencia -->|"Respuesta (JSON)"| Gateway
+    Gateway -->|"Respuesta (JSON)"| App
+    App -->|"2. Audio: ubicación"| Usuario
+```
+
+#### Justificación del diseño
+
+Separar estos planos permite que el reto de escalabilidad (agregar un campus nuevo) se resuelva repitiendo el plano offline sin tocar el plano de tiempo real que ya está en producción para otras universidades.
+
+**Decisión de diseño clave:** el modelo de IA no es un único modelo global para todas las universidades, sino un modelo (o cabeza de clasificación) por campus. Esto evita que agregar un campus nuevo degrade la precisión de reconocimiento en los campus ya existentes.
+
+---
+
+## 3. Diseño de Interfaces
+
+### 3.1 Prototipo
+
+<!-- Agregar aquí el enlace al prototipo dinámico o mockup interactivo. -->
+
+[Enlace al prototipo](AGREGAR_ENLACE)
+
+### 3.2 Prueba de prototipo
+
+**Fecha de la sesión:** <!-- Agregar fecha -->
+
+**Participantes:** <!-- Agregar participantes -->
+
+**Enlace a la evidencia:** <!-- Agregar enlace -->
+
+#### Casos de prueba iniciales
+
+| ID | Caso de prueba | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| <!-- CP-001 --> | <!-- Agregar caso --> | <!-- Agregar resultado esperado --> | <!-- Agregar resultado obtenido --> |
+
+**Aceptación del usuario:**
+
+<!-- Indicar si el usuario aceptó el diseño y el desarrollo, junto con las observaciones correspondientes. -->
