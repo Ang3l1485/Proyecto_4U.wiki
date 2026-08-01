@@ -215,14 +215,14 @@ siguientes técnicas de elicitación durante las reuniones:
 #### 1.3.2 Backlog
 
 
-[Enlace al Backlog del producto](AGREGAR_ENLACE)
+[Enlace al Backlog del producto](https://github.com/users/Ang3l1485/projects/10)
 
 
 ## 2. Diseño de la Arquitectura
 
 ### 2.1 Alcance
 
-<!-- Describir aquí el alcance que tendrá el MVP con respecto a la solución completa planteada. -->
+Para el alcance de este primer mvp el sistema debe poder identificar mediante una fotografía el lugar estimado donde se encuentra la persona con datos de geolocalización en la zona de biblioteca y bloque 38 de la universidad EAFIT, el sistema no busca dar una respuesta con una tasa de respuesta menor a una metrica en especifica pero procura darla con una presición adecuada, además de lograr tener dentro de todo el sistema un aplicativo que permita automatizar la captura de las imagenes para el dataset y el entrenamiento, lo que le permita a las otras universidades avanzar rapidamente en la toma de los datos en un futuro mvp 
 
 ### 2.2 Dimensiones del sistema y requisitos no funcionales
 
@@ -230,11 +230,9 @@ siguientes técnicas de elicitación durante las reuniones:
 
 | Dimensión | Descripción | Estado |
 |---|---|---|
-| Número de universidades soportadas | Cuántos clientes institucionales puede atender la plataforma en paralelo | Por definir meta inicial |
-| Número de lugares por campus | Bloques, pisos o zonas que el modelo debe distinguir | Depende del modelado de cada campus |
-| Tamaño del dataset por lugar | Cantidad de fotos necesarias por bloque. El uso de **Transfer Learning** (modelos preentrenados) reducirá drásticamente la cantidad de imágenes requeridas por campus | Por definir junto con el equipo de ML |
-| Usuarios concurrentes | Consultas simultáneas de inferencia en horas pico (ej. cambio de clase) | Por estimar |
-| Frecuencia de reentrenamiento | Cada cuánto se actualiza el modelo de un campus ante cambios físicos (obra nueva, señalización) | Por definir política |
+| Número de universidades soportadas | Cuántos clientes institucionales puede atender la plataforma en paralelo | únicamente EAFIT |
+| Número de lugares por campus | Bloques, pisos o zonas que el modelo debe distinguir | dos lugares, la biblioteca y el bloque 38 |
+| Tamaño del dataset por lugar | Cantidad de fotos necesarias por bloque. El uso de **Transfer Learning** (modelos preentrenados) reducirá drásticamente la cantidad de imágenes requeridas por campus | No puede ser determinado hasta ver los resultados del modelo |
 
 #### Requisitos no funcionales
 
@@ -242,15 +240,11 @@ siguientes técnicas de elicitación durante las reuniones:
 |---|---|---|
 | Accesibilidad y usabilidad | Compatibilidad total con lectores de pantalla nativos (TalkBack/VoiceOver) | Es el público objetivo principal del sistema |
 | Accesibilidad y usabilidad | Toda salida del sistema debe tener equivalente en audio | Ningún flujo puede depender solo de texto visual |
-| Accesibilidad y usabilidad | Comunicar explícitamente cuando el modelo tiene baja confianza | Evita dar una ubicación falsa con aparente certeza |
 | Eficiencia | **Validación local de calidad de imagen** | La App debe descartar fotos oscuras/borrosas localmente (posible uso auxiliar de ML Kit) y pedir nuevo intento por audio, ahorrando latencia |
-| Rendimiento | Latencia extremo a extremo (foto → audio) acotada | Meta inicial sugerida: 2-4 segundos |
 | Rendimiento | **Optimización de consumo de red y batería** | Compresión de imagen antes del envío; el sistema debe minimizar el procesamiento pesado en el cliente |
 | Confiabilidad | **Manejo de timeouts y red inestable** | Si el servidor no responde en *X* segundos, la app cancela la petición y alerta al usuario por audio |
 | Escalabilidad | Agregar un campus nuevo no debe requerir cambios de arquitectura | Solo un nuevo ciclo de recolección de dataset + entrenamiento |
 | Disponibilidad | Definir un SLA de disponibilidad del servicio (ej. 99.5%) | Uso cotidiano para orientación: las caídas afectan la autonomía |
-| Seguridad y privacidad | **Anonimización automatizada** de imágenes en el pipeline offline | Módulo obligatorio de difuminado (rostros/placas) para cumplir la Ley 1581 (Colombia) de protección de datos |
-| Seguridad y privacidad | Cifrado en tránsito de las imágenes enviadas al servidor | Protección de los datos sensibles del entorno del usuario |
 | Mantenibilidad | Posibilidad de actualizar el modelo de un campus sin afectar a los demás | Consecuencia directa de usar modelos por campus |
 | Mantenibilidad | Trazabilidad de versión de modelo por predicción | Facilita depurar errores reportados por usuarios |
 | Portabilidad | Independencia razonable de fabricante de celular (Android/iOS) | La app depende de las herramientas de accesibilidad nativas |
@@ -309,6 +303,8 @@ Separar estos planos permite que el reto de escalabilidad (agregar un campus nue
 **Decisión de diseño clave:** el modelo de IA no es un único modelo global para todas las universidades, sino un modelo (o cabeza de clasificación) por campus. Esto evita que agregar un campus nuevo degrade la precisión de reconocimiento en los campus ya existentes.
 
 ---
+
+## 2.6 Tecnologías a utilizar en los componentes
 
 ## 3. Diseño de Interfaces
 
