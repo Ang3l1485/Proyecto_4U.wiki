@@ -124,15 +124,77 @@ flowchart TD
 
 ##### Proceso de elicitación de requerimientos
 
-| Técnica utilizada | Participantes | Fecha | Evidencia |
-|---|---|---|---|
-| <!-- Agregar técnica --> | <!-- Agregar participantes --> | <!-- Agregar fecha --> | <!-- Agregar enlace o evidencia --> |
+Para identificar los requisitos funcionales del sistema se utilizaron las
+siguientes técnicas de elicitación durante las reuniones:
+
+| Técnica | Objetivo | Participantes |
+|---|---|---|---|---|
+| Análisis de documentos | Comprender el problema, alcance y restricciones iniciales | Equipo del proyecto |
+| Entrevista semiestructurada | Aclarar necesidades y decisiones pendientes | Product Owner y Scrum Master |
+| Taller de requisitos | Identificar y priorizar funcionalidades del MVP | Product Owner y equipo |
+| Story Mapping | Organizar actividades, tareas e historias de usuario | Equipo del proyecto |
+| Prototipado | Validar el flujo de interacción y accesibilidad | Equipo, Product Owner y usuarios |
+| Llubia de ideas | Identificar posibles usos del aplicativo mediante la propuesta de ideas | Equipo del proyecto |
+
 
 ##### Requisitos funcionales identificados
 
+#### Aplicación móvil
+
 | ID | Requisito funcional |
 |---|---|
-| <!-- RF-001 --> | <!-- Agregar requisito --> |
+| RF01 | El sistema debe permitir activar la cámara del celular para capturar una foto del entorno. |
+| RF02 | El sistema debe enviar la imagen capturada al backend para su procesamiento. |
+| RF03 | El sistema debe convertir la respuesta del servidor en audio (texto a voz) y comunicarla al usuario. |
+| RF04 | El sistema debe permitir la navegación completa de la interfaz mediante gestos táctiles y lector de pantalla nativo (TalkBack/VoiceOver). |
+| RF06 | El sistema debe permitir repetir la captura si la imagen no es válida (borrosa, mal encuadrada, etc.). |
+| RF07 | El sistema debe ofrecer un mecanismo de activación de cámara accesible |
+
+#### Backend / API Gateway
+
+| ID | Requisito funcional |
+|---|---|
+| RF08 | El sistema debe recibir y validar la imagen enviada por la aplicación (formato, tamaño e integridad). |
+| RF09 | El sistema debe identificar a qué campus o universidad pertenece la solicitud y enrutarla al modelo correspondiente. |
+| RF10 | El sistema debe devolver la respuesta de ubicación en un formato estructurado que la aplicación pueda convertir a audio. |
+| RF11 | El sistema debe registrar cada solicitud de inferencia con su resultado, para trazabilidad y depuración. |
+
+#### Servicio de inferencia
+
+| ID | Requisito funcional |
+|---|---|
+| RF12 | El sistema debe procesar la imagen recibida y generar una predicción de ubicación (coordenadas y nombre del lugar interpretado). |
+| RF13 | El sistema debe devolver un nivel de confianza asociado a cada predicción. |
+| RF14 | El sistema debe cargar automáticamente el modelo correspondiente al campus solicitado. |
+| RF15 | El sistema debe combinar la predicción visual con datos de GPS como apoyo|
+
+
+#### Pipeline de entrenamiento offline
+
+| ID | Requisito funcional |
+|---|---|
+| RF17 | El sistema debe permitir ingerir un dataset de imágenes junto con sus metadatos (bloque, piso y coordenadas). |
+| RF18 | El sistema debe permitir entrenar o reentrenar el modelo de clasificación |
+| RF19 | El sistema debe validar el modelo entrenado midiendo su precisión contra un conjunto de prueba antes de aprobarlo para despliegue. |
+| RF20 | El sistema debe permitir desplegar un modelo entrenado al servicio de inferencia en producción. |
+| RF21 | El sistema debe mantener versionado de los modelos desplegados por campus. |
+
+#### Panel institucional de la universidad cliente
+
+| ID | Requisito funcional |
+|---|---|
+| RF22 | El sistema debe permitir a la universidad cargar y gestionar el dataset de fotografías de su campus. |
+| RF23 | El sistema debe permitir activar o desactivar un campus dentro de la plataforma. |
+| RF24 | El sistema debe mostrar métricas de uso y precisión del modelo de un campus. |
+| RF25 | El sistema debe permitir gestionar usuarios administradores de la universidad (crear, editar y revocar acceso). |
+| RF26 | El sistema debe permitir registrar una nueva universidad como cliente institucional. |
+
+#### Autenticación y cuentas
+
+| ID | Requisito funcional |
+|---|---|
+| RF27 | El sistema debe autenticar a los usuarios administradores de la universidad antes de dar acceso al panel institucional. |
+
 
 #### 1.2.2 Análisis de la competencia
 
@@ -148,11 +210,10 @@ flowchart TD
 
 <!-- Agregar aquí el enlace o la imagen del Story Mapping realizado en Miro, Canva u otra herramienta. -->
 
-[Enlace al Story Mapping](AGREGAR_ENLACE)
+[Enlace al Story Mapping](https://miro.com/welcomeonboard/S0E1OHVMaUxFTjhkTjZGcitXT0tZWHVTQ20rMEZzWWdWazdQWC94K09PV1lzNmR2YXo3cE9KRFlHaUVZRVRzcmgybTlEd2FPL0dmTkprckJQdWhUZ2c2ZjlPUWVYZzBBU201enRmekJCRDNvZzJFRVB3SXVDazJGeUd2a3pieURNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=427476602684)
 
 #### 1.3.2 Backlog
 
-<!-- Agregar aquí el enlace al Backlog del producto en la plataforma de gestión del proyecto. Debe contener al menos 20 historias de usuario reunidas en épicas. -->
 
 [Enlace al Backlog del producto](AGREGAR_ENLACE)
 
