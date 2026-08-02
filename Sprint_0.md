@@ -144,7 +144,9 @@ flowchart TD
 - **Accesibilidad:** prácticas de diseño que permiten que la app sea usable por personas con discapacidad visual (lectores de pantalla, gestos, audio).
 - **ML Kit:** kit de herramientas de Google para tareas de visión en el dispositivo, entre ellas detección y seguimiento de objetos; evaluado y descartado como solución central del proyecto.
 
-#### 1.1.6 Mapa de sentimientos
+#### 1.1.6 Mapa de empatía
+<img width="1258" alt="image" src="https://github.com/user-attachments/assets/e4ede7fe-aba5-4eb1-af0a-6e19b4e360c7" />
+
 
 [Enlace al mapa](Enlace)
 
