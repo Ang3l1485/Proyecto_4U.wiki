@@ -147,9 +147,6 @@ flowchart TD
 #### 1.1.6 Mapa de empatía
 <img width="1258" alt="image" src="https://github.com/user-attachments/assets/e4ede7fe-aba5-4eb1-af0a-6e19b4e360c7" />
 
-
-[Enlace al mapa](Enlace)
-
 ### 1.2 Sección 2. Determinación de necesidades
 
 #### 1.2.1 Requisitos funcionales
