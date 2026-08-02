@@ -65,21 +65,7 @@ Un sistema que combina modelado del campus con inteligencia artificial. Primero 
 
 #### 1.1.3 Público objetivo y contexto
 
-**Tipos de usuario:**
-
-- Usuario final: personas con discapacidad visual, total o parcial.
-- Cliente institucional (comprador): universidades que adoptan la plataforma.
-
-**Interfaz de referencia:**
-
-Se plantea un diseño de interacción inspirado en aplicaciones como Lazarillo.
-
-**Sistemas de software y hardware que interactúan con el sistema:**
-
-- Cámara del celular (captura de la imagen).
-- Servidor con el modelo de IA (procesamiento e inferencia).
-- Interfaz de usuario tipo Lazarillo, con salida de audio.
-- A futuro: sensores distribuidos por el campus para mejorar precisión.
+**Tipos de usuario:**<br>• Usuario con Discapacidad Visual (Actor Principal): Es el consumidor final de la aplicación funcional. Interactúa con el sistema abriendo la app y solicitando conocer su ubicación (resolviendo el problema de "¿dónde estoy?").<br>• Recolector de Datos / Estudiante (Actor Secundario): Grupo de usuarios encargados de construir y mantener el dataset de entrenamiento. Utilizan el sistema para capturar imágenes y asignar metadatos manuales o automáticos (bloque, piso, latitud, longitud).<br>• Investigador / Administrador (Actor Secundario): Usuario encargado del módulo de validación y entrenamiento. Interactúa con el frontend web (dashboard) para monitorear métricas en tiempo real, comparar versiones del modelo y analizar casos fallidos.<br><br>**Sistemas de software y hardware que interactúan con el sistema:**<br>• Lector de Pantalla Nativo (Sistema Externo de Software): Dado que toda interacción debe ser compatible con accesibilidad nativa, el sistema depende de software del sistema operativo (TalkBack en Android). El sistema le envía el texto descriptivo para que este lo comunique por audio al usuario final.<br>• Cámara del Dispositivo (Sistema Externo de Hardware): Componente de hardware crítico que interactúa con la aplicación para interceptar el flujo de video en tiempo real, del cual se extraen los frames (imágenes) necesarios tanto para la inferencia como para la recolección de datos.<br><br>
 
 **Diagrama de contexto:**
 
