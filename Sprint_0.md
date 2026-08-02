@@ -9,6 +9,7 @@
       3. [Público objetivo y contexto](#113-público-objetivo-y-contexto)
       4. [Descripción del proceso de interacción](#114-descripción-del-proceso-de-interacción)
       5. [Glosario de términos](#115-glosario-de-términos)
+      6. [Mapa de sentimientos](#116-Mapa-de-sentimientos)
    2. [Sección 2. Determinación de necesidades](#12-sección-2-determinación-de-necesidades)
       1. [Requisitos funcionales](#121-requisitos-funcionales)
       2. [Análisis de la competencia](#122-análisis-de-la-competencia)
@@ -104,6 +105,31 @@ flowchart TD
 4. El servidor procesa la imagen con el modelo de IA y estima la ubicación (coordenadas e interpretación del lugar).
 5. El resultado regresa a la aplicación, que lo convierte en audio (texto a voz) y se lo comunica al usuario de forma inmediata.
 
+```mermaid
+flowchart TD
+    Inicio["Usuario abre la aplicación"]
+    Camara["Activa la cámara"]
+    Foto["Toma una fotografía"]
+    Validar{"¿La imagen es válida?"}
+    Reintentar["Solicitar una nueva fotografía por audio"]
+    Enviar["Enviar imagen al servidor"]
+    Inferencia["Estimar ubicación"]
+    Confianza{"¿Confianza suficiente?"}
+    Resultado["Comunicar ubicación por audio"]
+    Advertencia["Informar que no fue posible determinar la ubicación"]
+
+    Inicio --> Camara
+    Camara --> Foto
+    Foto --> Validar
+    Validar -->|No| Reintentar
+    Reintentar --> Foto
+    Validar -->|Sí| Enviar
+    Enviar --> Inferencia
+    Inferencia --> Confianza
+    Confianza -->|Sí| Resultado
+    Confianza -->|No| Advertencia
+```
+
 #### 1.1.5 Glosario de términos
 
 - **Geolocalización visual:** técnica para estimar la ubicación de una persona a partir de una imagen, en vez de usar GPS.
@@ -118,6 +144,10 @@ flowchart TD
 - **Accesibilidad:** prácticas de diseño que permiten que la app sea usable por personas con discapacidad visual (lectores de pantalla, gestos, audio).
 - **ML Kit:** kit de herramientas de Google para tareas de visión en el dispositivo, entre ellas detección y seguimiento de objetos; evaluado y descartado como solución central del proyecto.
 
+#### 1.1.6 Mapa de sentimientos
+
+[Enlace al mapa](Enlace)
+
 ### 1.2 Sección 2. Determinación de necesidades
 
 #### 1.2.1 Requisitos funcionales
@@ -128,13 +158,13 @@ Para identificar los requisitos funcionales del sistema se utilizaron las
 siguientes técnicas de elicitación durante las reuniones:
 
 | Técnica | Objetivo | Participantes |
-|---|---|---|---|---|
+|---|---|---|
 | Análisis de documentos | Comprender el problema, alcance y restricciones iniciales | Equipo del proyecto |
 | Entrevista semiestructurada | Aclarar necesidades y decisiones pendientes | Product Owner y Scrum Master |
 | Taller de requisitos | Identificar y priorizar funcionalidades del MVP | Product Owner y equipo |
 | Story Mapping | Organizar actividades, tareas e historias de usuario | Equipo del proyecto |
 | Prototipado | Validar el flujo de interacción y accesibilidad | Equipo, Product Owner y usuarios |
-| Llubia de ideas | Identificar posibles usos del aplicativo mediante la propuesta de ideas | Equipo del proyecto |
+| Lluvia de ideas | Identificar posibles usos del aplicativo mediante la propuesta de ideas | Equipo del proyecto |
 
 
 ##### Requisitos funcionales identificados
@@ -304,7 +334,37 @@ Separar estos planos permite que el reto de escalabilidad (agregar un campus nue
 
 ---
 
-## 2.6 Tecnologías a utilizar en los componentes
+## 2.6 Tecnologías a utilizar
+### Tecnologías del proyecto
+
+| Componente | Tecnología | Estado | Función dentro del proyecto |
+|---|---|---|---|
+| Aplicación móvil | Flutter | Decidida | Desarrollo multiplataforma de la aplicación móvil para Android e iOS. |
+| Lenguaje de la aplicación móvil | Dart | Decidida por el uso de Flutter | Implementación de la interfaz, navegación, captura de video, accesibilidad y comunicación con el backend. |
+| Cámara y captura de video | Plugin `camera` de Flutter | Sugerida | Permitir la visualización de la cámara, captura de fotografías y grabación de videos desde el celular. |
+| Accesibilidad móvil | Semantics de Flutter, TalkBack y VoiceOver | Sugerida | Permitir que los elementos de la interfaz sean interpretados correctamente por lectores de pantalla. |
+| Texto a voz | TTS nativo de Android/iOS mediante Flutter | Sugerida | Convertir en audio la ubicación estimada y los mensajes de error o baja confianza. |
+| Ubicación del dispositivo | GPS del celular | Pendiente de decisión | Obtener una ubicación aproximada para identificar el campus y reducir la cantidad de modelos que deben consultarse. |
+| Comunicación móvil-backend | HTTPS y API REST con JSON | Sugerida | Enviar videos, imágenes, coordenadas y metadatos al backend, y recibir la predicción de ubicación. |
+| Backend / API Gateway | FastAPI | Decidida | Recibir solicitudes de la aplicación, validar archivos, autenticar administradores, identificar el campus y devolver resultados. |
+| Lenguaje del backend | Python | Decidida | Implementar los servicios de API, procesamiento multimedia, integración con el modelo y lógica de negocio. |
+| Procesamiento asíncrono | Celery o RQ con Redis | Sugerida | Ejecutar en segundo plano procesos pesados como extracción de fotogramas, anonimización, preparación del dataset y entrenamiento. |
+| Extracción de fotogramas | OpenCV | Decidida | Leer los videos enviados y extraer fotogramas en intervalos definidos. |
+| Procesamiento multimedia auxiliar | FFmpeg | Sugerida | Convertir videos, reducir resolución, normalizar formatos y extraer fotogramas de forma eficiente. |
+| Procesamiento de imágenes | OpenCV y Pillow | Sugerida | Redimensionar imágenes, corregir orientación, convertir espacios de color, validar formatos y guardar imágenes procesadas. |
+| Transformaciones para IA | Torchvision `transforms.v2` | Sugerida | Normalizar, redimensionar y aumentar las imágenes utilizadas durante el entrenamiento y la inferencia. |
+| Entrenamiento del modelo | PyTorch | Decidida | Construir, entrenar, validar y ejecutar el modelo de reconocimiento visual de ubicaciones. |
+| Modelos preentrenados | Torchvision | Sugerida | Aplicar transferencia de aprendizaje utilizando arquitecturas previamente entrenadas. |
+| Base de datos principal | PostgreSQL | Sugerida | Almacenar universidades, campus, lugares, usuarios, solicitudes, predicciones y versiones de modelos. |
+| Información geográfica | PostGIS | Sugerida | Almacenar coordenadas, puntos, zonas y polígonos de edificios, y realizar consultas espaciales. |
+| Almacenamiento de videos e imágenes | MinIO o almacenamiento compatible con S3 | Sugerida | Guardar videos originales, fotogramas, datasets y archivos de modelos sin almacenarlos directamente en la base de datos. |
+| Versionado del dataset | DVC | Sugerida | Registrar qué versión del dataset se utilizó para entrenar cada modelo. |
+| Seguimiento de experimentos | MLflow | Sugerida | Registrar parámetros, métricas, resultados, artefactos y versiones de los modelos entrenados. |
+| Contenedores | Docker y Docker Compose | Sugerida | Ejecutar de forma reproducible el backend, la base de datos, Redis, almacenamiento y servicios de IA. |
+| Control de versiones | Git y GitHub | Sugerida | Administrar el código fuente, ramas, cambios y colaboración del equipo. |
+| Documentación de la API | OpenAPI / Swagger de FastAPI | Incluida con FastAPI | Documentar y probar los endpoints del backend. |
+| Pruebas del backend | Pytest | Sugerida | Realizar pruebas unitarias y de integración de la API, procesamiento y servicios de inferencia. |
+| Pruebas de Flutter | Flutter Test | Sugerida | Validar widgets, navegación, accesibilidad y comunicación con el backend. |
 
 ## 3. Diseño de Interfaces
 
@@ -322,12 +382,3 @@ Separar estos planos permite que el reto de escalabilidad (agregar un campus nue
 
 **Enlace a la evidencia:** <!-- Agregar enlace -->
 
-#### Casos de prueba iniciales
-
-| ID | Caso de prueba | Resultado esperado | Resultado obtenido |
-|---|---|---|---|
-| <!-- CP-001 --> | <!-- Agregar caso --> | <!-- Agregar resultado esperado --> | <!-- Agregar resultado obtenido --> |
-
-**Aceptación del usuario:**
-
-<!-- Indicar si el usuario aceptó el diseño y el desarrollo, junto con las observaciones correspondientes. -->
