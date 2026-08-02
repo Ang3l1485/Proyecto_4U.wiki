@@ -70,16 +70,31 @@ Un sistema que combina modelado del campus con inteligencia artificial. Primero 
 **Diagrama de contexto:**
 
 ```mermaid
-flowchart TD
-    Usuario["Usuario final<br/>Discapacidad visual"]
-    Sistema["Sistema de geolocalización<br/>visual"]
-    Universidad["Universidad<br/>Cliente institucional"]
-    Sensores["Sensores del campus<br/>(futuro)"]
+graph TD
+    %% Definición de Actores Humanos
+    UsuarioFinal[Usuario con Discapacidad Visual]
+    Recolector[Recolector de Datos / Estudiante]
+    Administrador[Investigador / Administrador]
 
-    Usuario -->|"1. Foto"| Sistema
-    Sistema -->|"2. Audio: ubicación"| Usuario
-    Sistema -->|"Gestión y datos"| Universidad
-    Sensores -->|"Posición (futuro)"| Sistema
+    %% Definición de Sistemas Externos
+    LectorPantalla[Lector de Pantalla Nativo\nTalkBack]
+    CamaraMovil[Hardware: Cámara del Dispositivo]
+
+    %% Sistema Principal Central
+    SistemaGeolocalizacion((Sistema de \nGeolocalización Visual))
+
+    %% Relaciones y Flujos de Datos
+    UsuarioFinal -- Inicia solicitud de ubicación --> SistemaGeolocalizacion
+    SistemaGeolocalizacion -- Devuelve coordenadas e interpretación textual --> UsuarioFinal
+    
+    SistemaGeolocalizacion -- Transmite respuesta de texto --> LectorPantalla
+    LectorPantalla -- Comunica resultado mediante audio --> UsuarioFinal
+    
+    CamaraMovil -- Provee Image Stream de video --> SistemaGeolocalizacion
+    
+    Recolector -- Captura frames y asigna metadatos --> SistemaGeolocalizacion
+    
+    Administrador -- Monitorea métricas y valida versiones de modelos --> SistemaGeolocalizacion
 ```
 
 #### 1.1.4 Descripción del proceso de interacción
