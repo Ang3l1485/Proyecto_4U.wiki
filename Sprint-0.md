@@ -11,6 +11,7 @@
 | Mateo Cadavid | mcadavidr2@eafit.edu.co |  Arquitecto |
 | Emmanuel Castaño | ecastanos@eafit.edu.co |  IU |
 | Miguel Angel Garcia | magarciao@eafit.edu.co | Desarrollador front-end|
+| Alejandro Sepulveda Posada | asepulvedp@eafit.edu.co | Desarrollador back-end |
  
 ---
 
