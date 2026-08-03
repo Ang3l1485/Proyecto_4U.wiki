@@ -283,6 +283,58 @@ Para el alcance de este primer mvp el sistema debe poder identificar mediante un
 
 ### 2.3 Modelado del dominio
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2>Entidades principales</h2>
+
+Entidad | Descripción
+-- | --
+Universidad | Institución cliente de la plataforma (ej. EAFIT). Puede activarse/desactivarse y tiene su propio dataset y modelo.
+Lugar | Bloque, piso o zona dentro del campus de una universidad (ej. Biblioteca, Bloque 38), identificado por coordenadas/polígono.
+Usuario | Persona que interactúa con el sistema. Se especializa en tres roles: Usuario Final, Recolector de Datos y Administrador Institucional.
+Imagen | Fotografía capturada, asociada a un Lugar mediante metadatos (bloque, piso, coordenadas) y con estado de anonimización.
+Dataset | Conjunto versionado de Imágenes de una Universidad, usado como insumo para el entrenamiento.
+Modelo | Versión entrenada del clasificador de ubicación para una Universidad específica; tiene métricas de precisión y estado (entrenando, validado, desplegado).
+Solicitud de Inferencia | Registro de una consulta en tiempo real: imagen enviada por un Usuario Final, modelo utilizado y resultado devuelto.
+Predicción | Resultado generado por el Modelo para una Solicitud de Inferencia: lugar estimado, coordenadas y nivel de confianza.
+
+
+<h2>Diagrama del dominio</h2>
+<pre><code class="language-mermaid">flowchart TD
+    Universidad["Universidad&lt;br/&gt;id, nombre, estado_activo"]
+    Lugar["Lugar&lt;br/&gt;id, nombre, tipo (bloque/zona), coordenadas"]
+    Usuario["Usuario&lt;br/&gt;id, nombre, rol"]
+    UsuarioFinal["Usuario Final"]
+    Recolector["Recolector de Datos"]
+    Administrador["Administrador Institucional"]
+    Imagen["Imagen&lt;br/&gt;id, url, metadatos, anonimizada"]
+    Dataset["Dataset&lt;br/&gt;id, versión, universidad_id"]
+    Modelo["Modelo&lt;br/&gt;id, versión, estado, métricas"]
+    Solicitud["Solicitud de Inferencia&lt;br/&gt;id, imagen, timestamp"]
+    Prediccion["Predicción&lt;br/&gt;lugar_estimado, coordenadas, confianza"]
+
+    Usuario --&gt; UsuarioFinal
+    Usuario --&gt; Recolector
+    Usuario --&gt; Administrador
+
+    Universidad --&gt;|"tiene N"| Lugar
+    Universidad --&gt;|"tiene N"| Dataset
+    Universidad --&gt;|"tiene N versiones de"| Modelo
+    Administrador --&gt;|"gestiona"| Universidad
+
+    Recolector --&gt;|"captura"| Imagen
+    Imagen --&gt;|"pertenece a"| Lugar
+    Imagen --&gt;|"se agrupa en"| Dataset
+    Dataset --&gt;|"entrena"| Modelo
+
+    UsuarioFinal --&gt;|"genera"| Solicitud
+    Solicitud --&gt;|"usa"| Modelo
+    Solicitud --&gt;|"produce"| Prediccion
+    Prediccion --&gt;|"referencia"| Lugar
+</code></pre></body></html><!--EndFragment-->
+</body>
+</html>
+
 #### Entidades principales
 
 | Entidad | Descripción |
