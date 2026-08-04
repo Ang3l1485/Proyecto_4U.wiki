@@ -76,7 +76,7 @@ El objetivo de esta primera reunión era ver en conjunto el sprint 0 y mostrar a
 
 #### Evidencia 1 — Captura de la reunión
 
-<img width="1919" height="1079" alt="Captura de pantalla 2026-07-25 101532" src="https://github.com/user-attachments/assets/b874e1ff-da8b-4210-b26a-85bb1f219a26" />
+<img width="1919" alt="Captura de pantalla 2026-07-25 101532" src="https://github.com/user-attachments/assets/b874e1ff-da8b-4210-b26a-85bb1f219a26" />
 
 
 
@@ -133,7 +133,7 @@ El objetivo de esta primera reunión era ver en conjunto el sprint 0 y mostrar a
 ### 4.9  Evidencias de la reunión
 #### Captura de la reunión
 
-<img width="1600" height="900" alt="WhatsApp Image 2026-07-27 at 12 52 28 PM" src="https://github.com/user-attachments/assets/8796cbc8-493e-4d61-bfff-99ee91e8d89f" />
+<img width="1600" alt="WhatsApp Image 2026-07-27 at 12 52 28 PM" src="https://github.com/user-attachments/assets/8796cbc8-493e-4d61-bfff-99ee91e8d89f" />
 
 
 ## Reunión N.º 3 — Refinamiento del sprint 0
@@ -183,9 +183,9 @@ El objetivo de esta primera reunión era ver en conjunto el sprint 0 y mostrar a
 
 #### Captura de la reunión
 
-<img width="1384" height="979" alt="Captura de pantalla 2026-08-03 210928" src="https://github.com/user-attachments/assets/daf21954-9a85-4f45-981a-473ba98218e8" />
+<img width="1384" alt="Captura de pantalla 2026-08-03 210928" src="https://github.com/user-attachments/assets/daf21954-9a85-4f45-981a-473ba98218e8" />
 
-<img width="1228" height="747" alt="Captura de pantalla 2026-08-03 211040" src="https://github.com/user-attachments/assets/20c40626-fbb8-4f49-ac37-550aaa82af2a" />
+<img width="1228" alt="Captura de pantalla 2026-08-03 211040" src="https://github.com/user-attachments/assets/20c40626-fbb8-4f49-ac37-550aaa82af2a" />
 
 ## Reunión N.º 4 — Reunión para refinamiento del backlog y muestra de avances con el Product Owner
 
@@ -238,8 +238,8 @@ El objetivo de esta primera reunión era ver en conjunto el sprint 0 y mostrar a
 
 #### Captura de la reunión
 
-<img width="1386" height="964" alt="Captura de pantalla 2026-08-03 212614" src="https://github.com/user-attachments/assets/b7a8181f-4258-4ff8-bd91-fecdd492954b" />
+<img width="1386" alt="Captura de pantalla 2026-08-03 212614" src="https://github.com/user-attachments/assets/b7a8181f-4258-4ff8-bd91-fecdd492954b" />
 
-<img width="1919" height="1079" alt="Captura de pantalla 2026-08-03 133603" src="https://github.com/user-attachments/assets/3b3b9aa5-7dc3-4933-90e1-fd1121f8aa6e" />
+<img width="1919" alt="Captura de pantalla 2026-08-03 133603" src="https://github.com/user-attachments/assets/3b3b9aa5-7dc3-4933-90e1-fd1121f8aa6e" />
 
 ---
