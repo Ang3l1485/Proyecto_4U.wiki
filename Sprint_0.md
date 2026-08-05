@@ -346,7 +346,133 @@ flowchart TD
     Solicitud -->|"produce"| Prediccion
     Prediccion -->|"referencia"| Lugar
 ```
+## Diagrama entidad - relación
+```mermaid
+erDiagram
 
+    CAMPUS ||--|{ LUGAR : contiene
+    CAMPUS ||--|{ DATASET : posee
+    CAMPUS ||--|{ MODELO : utiliza
+
+    DATASET ||--|{ IMAGEN : incluye
+    LUGAR ||--|{ IMAGEN : corresponde
+
+    USUARIO ||--|{ SOLICITUD_INFERENCIA : realiza
+    MODELO ||--|{ SOLICITUD_INFERENCIA : ejecuta
+    IMAGEN ||--|{ SOLICITUD_INFERENCIA : procesa
+
+    SOLICITUD_INFERENCIA ||--|| PREDICCION : genera
+    LUGAR ||--|{ PREDICCION : identifica
+
+    PREDICCION ||--|| ERROR_PREDICCION : origina
+    USUARIO ||--|{ ERROR_PREDICCION : registra
+    LUGAR ||--|{ ERROR_PREDICCION : corresponde
+
+    MODELO ||--|{ METRICA_MODELO : posee
+    IMAGEN_SOLICITUD ||--|{ SOLICITUD_INFERENCIA: identifica
+
+    USUARIO {
+        int id PK
+        string nombre
+        string correo
+        string password_hash
+        string rol
+        boolean estado
+    }
+
+    CAMPUS {
+        int id PK
+        string nombre
+        string descripcion
+        boolean estado
+    }
+
+    LUGAR {
+        int id PK
+        int campus_id FK
+        string nombre
+        string tipo
+        string descripcion
+        decimal latitud
+        decimal longitud
+        boolean estado
+    }
+
+    DATASET {
+        int id PK
+        int campus_id FK
+        string version
+        date fecha_creacion
+        string descripcion
+        boolean estado
+    }
+
+    IMAGEN {
+        int id PK
+        int dataset_id FK
+        int lugar_id FK
+        string url
+        datetime fecha_captura
+        decimal latitud
+        decimal longitud
+        boolean anonimizada
+    }
+
+    MODELO {
+        int id PK
+        int campus_id FK
+        string version
+        datetime fecha_entrenamiento
+        string estado
+    }
+
+    METRICA_MODELO {
+        int id PK
+        int modelo_id FK
+        float accuracy
+        float precision
+        float recall
+        float f1_score
+        datetime fecha
+    }
+
+    SOLICITUD_INFERENCIA {
+        int id PK
+        int usuario_id FK
+        int modelo_id FK
+        int imagen_id FK
+        datetime fecha
+        float tiempo_respuesta
+    }
+
+    IMAGEN_SOLICITUD {
+        int id_imagen PK
+        string url
+        decimal gps_lat
+        decimal gps_lng
+        datetime fecha_captura
+    }
+
+    PREDICCION {
+        int id PK
+        int solicitud_id FK
+        int lugar_estimado_id FK
+        decimal latitud
+        decimal longitud
+        string resultado
+    }
+
+    ERROR_PREDICCION {
+        int id PK
+        int prediccion_id FK
+        int lugar_real_id FK
+        int investigador_id FK
+        string causa
+        string observaciones
+        datetime fecha
+    }
+```
+**Justificación: El modelo organiza la información en entidades independientes según su función dentro del sistema (usuarios, campus, lugares, datasets, modelos e inferencias), reduciendo el acoplamiento y facilitando la escalabilidad. Asimismo, distingue las imágenes utilizadas para entrenar el modelo de las capturadas durante las solicitudes de inferencia, garantizando una mejor organización y trazabilidad de los datos.
 
 ### 2.4 Descripción de los componentes
 
