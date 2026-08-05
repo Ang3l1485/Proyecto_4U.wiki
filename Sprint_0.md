@@ -473,7 +473,7 @@ erDiagram
         datetime fecha
     }
 ```
-**Justificación: El modelo organiza la información en entidades independientes según su función dentro del sistema (usuarios, campus, lugares, datasets, modelos e inferencias), reduciendo el acoplamiento y facilitando la escalabilidad. Asimismo, distingue las imágenes utilizadas para entrenar el modelo de las capturadas durante las solicitudes de inferencia, garantizando una mejor organización y trazabilidad de los datos.
+**Justificación:** El modelo organiza la información en entidades independientes según su función dentro del sistema (usuarios, campus, lugares, datasets, modelos e inferencias), reduciendo el acoplamiento y facilitando la escalabilidad. Asimismo, distingue las imágenes utilizadas para entrenar el modelo de las capturadas durante las solicitudes de inferencia, garantizando una mejor organización y trazabilidad de los datos.
 
 ### 2.4 Descripción de los componentes
 
