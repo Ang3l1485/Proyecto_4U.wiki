@@ -346,7 +346,9 @@ flowchart TD
     Solicitud -->|"produce"| Prediccion
     Prediccion -->|"referencia"| Lugar
 ```
+---
 ## Diagrama entidad - relación
+
 ```mermaid
 erDiagram
 
@@ -359,7 +361,6 @@ erDiagram
 
     USUARIO ||--|{ SOLICITUD_INFERENCIA : realiza
     MODELO ||--|{ SOLICITUD_INFERENCIA : ejecuta
-    IMAGEN ||--|{ SOLICITUD_INFERENCIA : procesa
 
     SOLICITUD_INFERENCIA ||--|| PREDICCION : genera
     LUGAR ||--|{ PREDICCION : identifica
