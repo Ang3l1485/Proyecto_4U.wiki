@@ -847,7 +847,7 @@ nión -->
 #### Captura de la reunión
 
 <!-- Agregar aquí la captura de pantalla de la reunión -->
-
+<img width="1370" height="909" alt="Captura de pantalla 2026-09-07 144928" src="https://github.com/user-attachments/assets/d69c4d4a-2e0b-4246-9113-8f825c0bc8c5" />
 ---
 
 
