@@ -737,6 +737,119 @@ nión -->
 
 ---
 
+## Reunión N.º 10 — Reunión semanal con el Product Owner y definición del alcance para la entrega del Sprint 1
+
+### 10.1 Datos de la reunión
+
+| Campo                         | Información                     |
+| ----------------------------- | ------------------------------- |
+| **Fecha**                     | 07/09/2026                      |
+| **Hora**                      | 12:31 p. m. - 2:09 p. m.       |
+| **Duración**                  | 1 hora, 38 minutos y 5 segundos |
+| **Modalidad**                 | Virtual                         |
+| **Lugar o plataforma**        | Teams                           |
+| **Responsable de la reunión** | Miguel Ortiz                    |
+
+### 10.2 Asistencia
+
+- Asistieron Miguel Ortiz, Alejandro Sepúlveda, Jerónimo Contreras y Emmanuel Castaño.
+- Asistió el Product Owner, Miguel Ángel Cock Cano.
+- Mateo Cadavid no asistió a la reunión.
+- Miguel García no asistió a la reunión.
+- Emmanuel Castaño se incorporó después del inicio de la reunión.
+- El Product Owner participó durante una parte de la reunión y se retiró antes de su finalización.
+
+### 10.3 Objetivo de la reunión
+
+- Revisar el estado del proyecto antes de la entrega del Sprint 1.
+- Identificar las funcionalidades pendientes de la aplicación y los bloqueos existentes para comenzar las pruebas con el modelo.
+- Aclarar con el Product Owner el alcance real del proyecto y del MVP.
+- Definir qué información debe acompañar a las imágenes utilizadas por el sistema de localización.
+- Establecer una alternativa viable para demostrar avances del modelo en la entrega próxima.
+
+### 10.4 Temas tratados
+
+- Se revisaron los resúmenes de las reuniones anteriores almacenados en la Wiki y se recordó al equipo la importancia de consultar los acuerdos ya documentados.
+- Se revisaron las ramas creadas en el repositorio y los avances realizados mediante el esquema de branching asociado a historias de usuario.
+- Se identificó que todavía falta incorporar a la aplicación la funcionalidad para seleccionar sobre un mapa la ubicación exacta donde fue tomada una fotografía.
+- Se señaló que esta funcionalidad es importante para generar datos confiables que posteriormente puedan utilizarse en la estimación de ubicación.
+- Se revisó el almacenamiento de los metadatos de las imágenes dentro de la aplicación.
+- Se confirmó que actualmente se guardan datos como bloque, latitud, longitud, recolector, fecha y estado.
+- Se identificó que todavía hace falta una forma práctica de extraer de la aplicación las imágenes junto con la información asociada para utilizarla posteriormente en el modelo.
+- Se planteó como alternativa temporal realizar la recolección de algunas fotografías y asociar manualmente su posición para poder demostrar avances del modelo durante el Sprint 1.
+- Se propuso utilizar temporalmente imágenes obtenidas anteriormente o imágenes de Google Maps para realizar pruebas mientras se terminan las funcionalidades de captura.
+- Se discutió internamente si el alcance relacionado con la precisión GPS, mapas y estimación de coordenadas estaba aumentando demasiado la complejidad del proyecto.
+- Alejandro planteó que el modelo que ya había desarrollado era capaz de reconocer correctamente diferentes zonas a partir de imágenes y que podía utilizarse como una primera solución funcional.
+- Se discutió la diferencia entre simplemente reconocer una zona, por ejemplo la biblioteca, y conocer una posición suficientemente precisa para posteriormente poder ubicar o guiar al usuario.
+- Se revisó nuevamente el alcance del MVP y la necesidad de evitar agregar funcionalidades que no fueran estrictamente necesarias para la entrega.
+- Emmanuel propuso concentrarse principalmente en los requerimientos inmediatos de la entrega debido a la cercanía de la presentación.
+- Debido a las diferencias de interpretación dentro del equipo, se decidió volver a consultar al Product Owner para aclarar directamente el alcance.
+- El Product Owner indicó que no es necesario entrenar desde cero otro modelo específico para estimar coordenadas.
+- Se confirmó que puede utilizarse un modelo previamente entrenado para obtener embeddings o vectores de las imágenes.
+- Se aclaró que para las imágenes almacenadas en la base de datos vectorial el metadato más importante es la **posición real o de referencia de la fotografía**.
+- Se explicó que los demás metadatos serán especialmente útiles cuando se procese la fotografía capturada en tiempo real por el usuario.
+- Se confirmó que la posición exacta de referencia de cada fotografía será necesaria para comparar posteriormente la ubicación estimada con la ubicación obtenida mediante GPS.
+- Se retomó el uso del filtro de Kalman como mecanismo futuro para combinar diferentes estimaciones y reducir el error de posicionamiento.
+- El Product Owner indicó que para la primera prueba no es necesario mapear toda la universidad.
+- Se acordó que es suficiente realizar pruebas con aproximadamente dos edificios o zonas del campus.
+- Se discutió la posibilidad de registrar manualmente las coordenadas exactas de las fotografías mientras se desarrolla la integración del mapa dentro de la aplicación.
+- Se aclaró que la coordenada de referencia debe ser lo más precisa posible, ya que esta funciona como el valor de verdad utilizado para calcular y corregir el error.
+- El Product Owner explicó que utilizar como referencia únicamente la coordenada GPS del celular puede introducir el mismo error que posteriormente se intenta corregir.
+- Se discutió nuevamente la diferencia entre reconocimiento visual de una zona y posicionamiento preciso necesario para funcionalidades futuras de navegación.
+- Se concluyó que la clasificación visual por sí sola puede indicar el lugar general donde se encuentra el usuario, pero no reemplaza completamente la información espacial requerida para navegación entre puntos.
+
+### 10.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Mantener para el MVP el componente de estimación y análisis de la posición | El Product Owner confirmó que la medición y reducción del error de ubicación forma parte del problema que se busca resolver | Todo el equipo |
+| 2 | No entrenar un nuevo modelo exclusivamente para estimar coordenadas | Se puede trabajar con un modelo previamente entrenado, embeddings y metadatos de las fotografías | Equipo de modelo |
+| 3 | Utilizar como dato principal de cada fotografía de referencia su posición real o lo más exacta posible | Esta posición funciona como valor de referencia para comparar y posteriormente corregir el error del GPS | Equipo de datos |
+| 4 | Realizar inicialmente la asignación de posiciones de manera manual si la integración del mapa aún no está terminada | Permite avanzar con el modelo sin quedar bloqueados por funcionalidades pendientes de la APK | Equipo |
+| 5 | Limitar las pruebas iniciales a aproximadamente dos edificios o zonas | No es necesario mapear toda la universidad para demostrar el funcionamiento durante esta etapa | Equipo |
+| 6 | Utilizar temporalmente imágenes disponibles o recolectar un conjunto reducido de fotografías para demostrar el funcionamiento del modelo | La entrega del Sprint 1 está próxima y todavía existen dependencias con la aplicación | Miguel Ortiz y Alejandro Sepúlveda |
+| 7 | Mantener el uso futuro del filtro de Kalman para combinar la información obtenida mediante GPS y la posición estimada | Su propósito será reducir progresivamente el error de ubicación del usuario | Equipo de modelo |
+| 8 | Mantener diferenciados el reconocimiento visual de una zona y la estimación precisa de posición | Reconocer que una persona está en la biblioteca no proporciona por sí solo la información necesaria para una futura navegación entre puntos | Todo el equipo |
+| 9 | Posponer la integración completa del mapa dentro de la APK si no alcanza a estar lista para la entrega inmediata | La posición puede asociarse manualmente durante las primeras pruebas y la funcionalidad integrarse posteriormente | Equipo de desarrollo |
+
+### 10.6 Compromisos y tareas asignadas
+
+- **Miguel Ortiz:** continuar coordinando las actividades pendientes para la entrega y revisar el estado de las ramas e historias de usuario.
+- **Miguel Ortiz y Alejandro Sepúlveda:** realizar pruebas del modelo utilizando un conjunto reducido de fotografías con posiciones conocidas.
+- **Alejandro Sepúlveda:** continuar utilizando y evaluando el modelo ya desarrollado para la identificación de lugares a partir de imágenes.
+- **Equipo de desarrollo:** implementar posteriormente la funcionalidad que permita seleccionar desde la aplicación la posición de una captura sobre un mapa.
+- **Equipo de desarrollo:** proporcionar una forma de extraer las imágenes y sus metadatos desde la aplicación para utilizarlos en el procesamiento y construcción del dataset.
+- **Equipo de modelo:** trabajar con embeddings de las imágenes y asociarlos a las coordenadas reales de las fotografías de referencia.
+- **Equipo:** recolectar inicialmente fotografías correspondientes a un número reducido de zonas o edificios para validar la estrategia.
+- Registrar manualmente las posiciones de referencia mientras la integración con el mapa no esté disponible.
+- Revisar que las historias de usuario comprometidas para el Sprint 1 tengan evidencias y avances suficientes para la entrega.
+- Apoyarse entre integrantes en las tareas de desarrollo pendientes debido a la cercanía de la presentación.
+- Mantener comunicación con el Product Owner antes de la entrega en caso de que surjan nuevas dudas sobre el alcance.
+
+### 10.7 Resultados
+
+- Se aclaró una diferencia importante dentro del equipo respecto al alcance del MVP y al papel de la precisión geográfica dentro del proyecto.
+- El Product Owner confirmó que no es necesario desarrollar y entrenar otro modelo específicamente para predecir coordenadas.
+- Se estableció que el sistema puede utilizar un modelo previamente entrenado para generar representaciones vectoriales de las imágenes.
+- Se determinó que el dato fundamental asociado a las imágenes de referencia será su posición real o lo más exacta posible.
+- Se confirmó que las primeras pruebas pueden realizarse manualmente sin esperar a tener completamente integrada la funcionalidad de mapas en la APK.
+- Se redujo el alcance de la prueba inicial a un conjunto pequeño de zonas, evitando la necesidad de mapear toda la universidad durante el Sprint 1.
+- Se mantuvo la estrategia de comparar la información visual con el GPS y utilizar posteriormente técnicas como el filtro de Kalman para reducir el error de posicionamiento.
+- Se aclaró que reconocer visualmente un lugar y estimar una posición precisa son dos problemas relacionados pero diferentes.
+- El equipo quedó con una estrategia de corto plazo para presentar avances del modelo durante la entrega sin quedar bloqueado por las funcionalidades pendientes de la aplicación.
+
+### 10.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal con el Product Owner realizada el 7 de septiembre de 2026 mediante Teams.
+
+#### Captura de la reunión
+
+<!-- Agregar aquí la captura de pantalla de la reunión -->
+
+---
+
 
 
 
