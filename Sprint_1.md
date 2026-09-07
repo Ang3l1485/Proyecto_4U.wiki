@@ -55,8 +55,8 @@ Frente a soluciones existentes como Lazarillo o BlindSquare —que dependen del 
 
 `[contenido acá]` — Casos de prueba (CP) funcionales formalmente redactados y cargados en la herramienta de gestión de proyectos para HU-002, HU-003, HU-004 y HU-005.
 
-**Ejecución de Pruebas y Reporte de Errores**
-Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura: 14 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones tras el cambio de HU-002. Esto corresponde a evidencia de calidad técnica del código, no a la ejecución formal de los casos de prueba funcionales manuales que pide este entregable.
+**Ejecución de Pruebas y Reporte de Errores:**
+- Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura: 14 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones tras el cambio de HU-002. Esto corresponde a evidencia de calidad técnica del código, no a la ejecución formal de los casos de prueba funcionales manuales que pide este entregable.
 
 `[contenido acá]` — Evidencia de ejecución de pruebas funcionales manuales (no automatizadas) y reporte de errores encontrados, registrados como bugs en la herramienta de gestión de proyectos.
 
@@ -95,13 +95,13 @@ A la fecha, tanto `dart analyze` como `flutter analyze` no reportan ningún prob
 
 ## 4. Desarrollo de código (MVP Sprint 1)
 
-**Cumplimiento Funcional**
-HU-002 (Registro de metadatos) se implementó con alcance reducido: se reemplazó el campo libre de bloque/zona por un catálogo controlado (`CampusZone`, con una única entrada para la Biblioteca — Bloque 32), aplicado tanto en el formulario de captura como en el editor de metadatos. Se excluyó del alcance de este sprint la validación de coordenadas contra los límites geográficos del campus.
+**Cumplimiento Funcional:**
+- HU-002 (Registro de metadatos) se implementó con alcance reducido: se reemplazó el campo libre de bloque/zona por un catálogo controlado (`CampusZone`, con una única entrada para la Biblioteca — Bloque 32), aplicado tanto en el formulario de captura como en el editor de metadatos. Se excluyó del alcance de este sprint la validación de coordenadas contra los límites geográficos del campus.
 
 `[contenido acá]` — Estado de implementación de HU-003, HU-004 y HU-005 dentro de este sprint.
 
-**Gestión Técnica del Desarrollo**
-El repositorio usa Git como herramienta de control de versiones, con ramas separadas por historia de usuario y fusión mediante pull request hacia la rama estable del proyecto. El código fuente de la aplicación (Flutter/Dart) se encuentra completo en el repositorio, con pruebas automatizadas asociadas al módulo de captura.
+**Gestión Técnica del Desarrollo:**
+- El repositorio usa Git como herramienta de control de versiones, con ramas separadas por historia de usuario y fusión mediante pull request hacia la rama estable del proyecto. El código fuente de la aplicación (Flutter/Dart) se encuentra completo en el repositorio, con pruebas automatizadas asociadas al módulo de captura.
 
 ## 5. Referencias
 
