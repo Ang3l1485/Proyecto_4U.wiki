@@ -118,7 +118,7 @@ A la fecha, tanto `dart analyze` como `flutter analyze` no reportan ningún prob
 ## 4. Desarrollo de código (MVP Sprint 1)
 
 ### Cumplimiento Funcional
-- ***HU-002 (Registro de metadatos) se implementó con alcance reducido:*** se
+- **HU-002 (Registro de metadatos) se implementó con alcance reducido:** se
   reemplazó el campo libre de bloque/zona por un catálogo controlado
   (`CampusZone`), inicialmente con una única entrada (Biblioteca —
   Bloque 32). Se excluyó del alcance de este sprint la validación de
