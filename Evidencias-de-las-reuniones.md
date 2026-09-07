@@ -243,3 +243,400 @@ El objetivo de esta primera reunión era ver en conjunto el sprint 0 y mostrar a
 <img width="1919" alt="Captura de pantalla 2026-08-03 133603" src="https://github.com/user-attachments/assets/3b3b9aa5-7dc3-4933-90e1-fd1121f8aa6e" />
 
 ---
+
+## Reunión N.º 5 — Reunión de seguimiento del proyecto con el Product Owner
+
+### 5.1 Datos de la reunión
+
+| Campo                         | Información                     |
+| ----------------------------- | ------------------------------- |
+| **Fecha**                     | 03/08/2026                      |
+| **Hora**                      | 1:00 p. m. - 2:15 p. m.        |
+| **Duración**                  | 1 hora y 15 minutos             |
+| **Modalidad**                 | Virtual                         |
+| **Lugar o plataforma**        | Teams                           |
+| **Responsable de la reunión** | Miguel Ortiz                    |
+
+### 5.2 Asistencia
+
+- Asistió todo el equipo junto con el Product Owner, Miguel Ángel Cock Cano.
+
+### 5.3 Objetivo de la reunión
+
+- Planeación del sprint 1 
+
+### 5.4 Temas tratados
+
+- División de las tareas del sprint 1 en sub equipos 
+- Quien se encarga de la app de recolección de datos
+- Quien se encarga de el entrenamiento del modelo
+- Que se queda en el sprint 1 y que no, esto con apoyo del product owner
+
+### 5.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | División en sub grupos de 3 para que un sub grupo se encargue de la app de recolección de datos y otro del estudio del modelo y entrenamiento  | agilidad para avanzar en el proyecto | Todos |
+| 2 | Jeronimo, Emmanuel y Miguel García qudan encargados de la app de recolección |Se decicidió en conjunto conforme a la facilidad e interés de cada uno | Todos  |
+| 2 | Miguel Ortiz, Alejandro posada y Mateo quedan como responsables del estudio del modelo y lo relacionado con el entrenamiento |Se decicidió en conjunto conforme a la facilidad e interés de cada uno | Todos  |
+
+### 5.6 Compromisos y tareas asignadas
+
+- En las HU quedan las responsabilidades y tareas asignadas de cada uno.
+
+### 5.7 Resultados
+
+- Una división clara del sprint 
+
+### 5.8 Evidencias de la reunión
+
+#### Captura de la reunión
+
+<img width="1357" height="864" alt="Captura de pantalla 2026-09-07 111702" src="https://github.com/user-attachments/assets/1ed1137a-dffd-4cec-a94b-d2c9281d8551" />
+
+
+---
+
+IMPORANTE: a causa del terremoto se decidio suspender la reunion semanal de este rango de fechas, pero se hablan adelantos por el grupo.
+
+## Reunión N.º 6 — Seguimiento de avances y definición de estrategia para la captura de datos y entrenamiento del modelo
+
+### 6.1 Datos de la reunión
+
+| Campo                         | Información                     |
+| ----------------------------- | ------------------------------- |
+| **Fecha**                     | 15/08/2026                      |
+| **Hora**                      | 3:02 p. m.                      |
+| **Duración**                  | 1 hora, 15 minutos y 48 segundos |
+| **Modalidad**                 | Virtual                         |
+| **Lugar o plataforma**        | Teams                           |
+| **Responsable de la reunión** | Miguel Ortiz                    |
+
+### 6.2 Asistencia
+
+- Asistieron Miguel Ortiz, Miguel García, Jerónimo Contreras, Alejandro Sepúlveda y Mateo Cadavid.
+- Mateo Cadavid se incorporó tarde a la reunión.
+- Emmanuel Castaño no pudo asistir.
+- El Product Owner, Miguel Ángel Cock Cano, no asistió a esta reunión.
+
+### 6.3 Objetivo de la reunión
+
+- Revisar los avances realizados durante la semana, principalmente sobre la aplicación para la captura de imágenes.
+- Definir con mayor claridad los datos y metadatos necesarios para construir el dataset.
+- Revisar y ajustar la estrategia que se utilizará para el entrenamiento y la localización mediante el modelo.
+- Organizar las tareas necesarias para dejar preparada la aplicación antes de comenzar la captura de datos.
+
+### 6.4 Temas tratados
+
+- Se revisaron los avances realizados en la APK para la captura de datos.
+- Se mostró que la aplicación ya puede ejecutarse directamente desde el celular sin necesidad de permanecer conectada al computador.
+- Se implementó la validación automática de imágenes teniendo en cuenta parámetros como iluminación y nitidez.
+- Se agregó la posibilidad de cargar imágenes desde la galería del dispositivo.
+- Se implementó la captura automática de longitud y latitud.
+- Se revisó el almacenamiento de las imágenes y sus datos dentro del dispositivo.
+- Se identificó un problema al eliminar registros, debido a que se elimina la imagen pero permanece parte de la información asociada.
+- Se discutió la posibilidad de unificar en una misma aplicación la funcionalidad de recolección de datos y la aplicación final destinada a las personas con discapacidad visual.
+- Se planteó agregar información de orientación utilizando la brújula del dispositivo.
+- Se analizaron los metadatos necesarios para el dataset, entre ellos: identificador de imagen, timestamp, longitud, latitud, precisión del GPS, zona, lugar, ruta, número de frame y orientación.
+- Se discutieron las limitaciones de utilizar únicamente GPS debido a sus posibles errores de precisión.
+- Se descartó como primera estrategia entrenar directamente el modelo para predecir latitud y longitud.
+- Se analizó utilizar una estrategia basada en embeddings visuales para comparar una nueva imagen con imágenes previamente conocidas.
+- Se planteó utilizar Visual Place Recognition para realizar la localización mediante similitud entre imágenes.
+- Se propuso utilizar un modelo híbrido que combine una clasificación general por zona o bloque con una localización más precisa mediante similitud visual.
+- Se discutió el uso de un sistema de coordenadas cartesianas locales como complemento a la información GPS.
+- Se definió que los videos utilizados para mapear las zonas deben conservar una secuencia continua de frames.
+- Se determinó que no es conveniente guardar únicamente el mejor frame de cada video, ya que se pierde información sobre la trayectoria.
+- Se propuso modificar la aplicación para obtener varios frames de un mismo video.
+- Se planteó etiquetar automáticamente los frames según la zona que se esté recorriendo, evitando etiquetar cada imagen manualmente.
+- Se discutió que cada imagen capturada pueda almacenarse junto con un archivo JSON que contenga sus metadatos.
+- Se habló sobre iniciar la construcción de un Notebook para realizar posteriormente las pruebas y el entrenamiento del modelo.
+- Se discutió la posibilidad de utilizar un modelo previamente entrenado y técnicas de ajuste como LoRA para reducir los requerimientos de hardware.
+- Se planteó inicialmente realizar la captura de datos en la biblioteca y el Bloque 38.
+- Se habló sobre la posibilidad de obtener un modelo o mapa existente de la universidad y consultar con el Product Owner si existe información que pueda ser utilizada como base.
+- Se recordó la importancia de revisar la calidad y limpieza del código antes de continuar agregando funcionalidades.
+
+### 6.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Utilizar una estrategia híbrida de localización combinando clasificación por zona y recuperación de imágenes similares mediante embeddings | Utilizar únicamente GPS o clasificación por clases presenta problemas de precisión y escalabilidad | Equipo |
+| 2 | No entrenar inicialmente el modelo para predecir directamente latitud y longitud | Los errores del GPS pueden introducir ruido importante en el dataset y afectar el entrenamiento | Equipo de entrenamiento |
+| 3 | Modificar la captura de video para conservar varios frames y no solamente el frame de mejor calidad | La continuidad entre frames contiene información importante sobre la trayectoria recorrida | Jerónimo Contreras |
+| 4 | Ampliar los metadatos recolectados por la aplicación | El modelo necesitará más información además de longitud y latitud para realizar una localización adecuada | Miguel García y equipo de APK |
+| 5 | Generar la imagen capturada junto con información de sus metadatos en formato JSON | Facilitar la construcción, organización y posterior procesamiento del dataset | Mateo Cadavid |
+| 6 | Mantener inicialmente el procesamiento y almacenamiento de datos desacoplado del backend | La prioridad actual es capturar correctamente los datos antes de implementar la infraestructura de almacenamiento remoto | Equipo |
+| 7 | Priorizar durante esta etapa el desarrollo de la APK y la correcta captura del dataset antes de avanzar considerablemente con el modelo | La calidad del modelo dependerá directamente de la calidad y organización de los datos recolectados | Todo el equipo |
+| 8 | Realizar inicialmente pruebas de captura de datos en la biblioteca y el Bloque 38 | Comenzar el mapeo en zonas delimitadas antes de ampliar la cobertura del proyecto | Equipo |
+
+### 6.6 Compromisos y tareas asignadas
+
+- **Jerónimo Contreras:** continuar trabajando sobre la APK y modificar la captura de videos para obtener varios frames en lugar de conservar únicamente el mejor frame.
+- **Miguel García:** investigar e implementar la captura de los metadatos adicionales requeridos por el dataset.
+- **Mateo Cadavid:** trabajar en la generación de los archivos JSON con los metadatos asociados a las imágenes capturadas.
+- **Miguel Ortiz y Alejandro Sepúlveda:** continuar investigando y definiendo la estrategia de entrenamiento híbrida y los datos que necesitará el modelo.
+- **Miguel Ortiz:** organizar y documentar las tareas pendientes del equipo.
+- Consultar con el Product Owner la posibilidad de utilizar algún modelo, mapa o información existente de la universidad como base para el sistema.
+- Revisar cómo obtener información como precisión del GPS, orientación, ruta, número de frame y otros metadatos necesarios.
+- Revisar el código desarrollado hasta el momento para asegurar buenas prácticas y código limpio.
+- Preparar la APK para que durante la siguiente etapa pueda comenzar la captura real de datos.
+
+### 6.7 Resultados
+
+- Se logró establecer una dirección más clara para la arquitectura de localización del proyecto.
+- Se definió que el sistema no dependerá únicamente de coordenadas GPS, sino que utilizará información visual y metadatos adicionales.
+- Se planteó un enfoque híbrido que combina clasificación general de la zona con recuperación de imágenes similares mediante embeddings.
+- Se identificaron las principales modificaciones que necesita la APK antes de iniciar la captura masiva de datos.
+- Se definieron nuevos metadatos que deberán incorporarse al dataset.
+- Se estableció que los videos deben mantener una secuencia de varios frames para conservar información de trayectoria.
+- Se distribuyeron tareas entre los integrantes para avanzar simultáneamente en la APK, la captura de metadatos y la preparación del entrenamiento.
+- El equipo quedó encaminado a iniciar la captura de datos una vez realizadas estas modificaciones y revisadas con el Product Owner.
+
+### 6.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión realizada el 15 de agosto de 2026 mediante Teams.
+
+#### Captura de la reunión
+
+<img width="1376" height="926" alt="Captura de pantalla 2026-09-07 115117" src="https://github.com/user-attachments/assets/a9ed63ed-6ee9-4e38-8659-2c07571a2a62" />
+nión -->
+
+---
+
+## Reunión N.º 7 — Reunión de seguimiento y validación de avances con el Product Owner
+
+### 7.1 Datos de la reunión
+
+| Campo                         | Información                     |
+| ----------------------------- | ------------------------------- |
+| **Fecha**                     | 17/08/2026                      |
+| **Hora**                      | 12:29 p. m. - 2:10 p. m.       |
+| **Duración**                  | 1 hora y 41 minutos             |
+| **Modalidad**                 | Virtual                         |
+| **Lugar o plataforma**        | Teams                           |
+| **Responsable de la reunión** | Miguel Ortiz                    |
+
+### 7.2 Asistencia
+
+- Asistieron Miguel Ortiz, Alejandro Sepúlveda, Mateo Cadavid, Jerónimo Contreras y Miguel García.
+- Asistió el Product Owner, Miguel Ángel Cock Cano.
+- Emmanuel Castaño no asistió a la reunión por temas personales.
+- Jerónimo Contreras se retiró antes de finalizar la reunión.
+
+### 7.3 Objetivo de la reunión
+
+- Presentar al Product Owner los avances realizados en la aplicación y en la estrategia de localización.
+- Recibir retroalimentación sobre la captura de datos, el entrenamiento del modelo y la definición del MVP.
+- Analizar la estrategia para reducir el error de posicionamiento generado por el GPS.
+- Revisar la arquitectura propuesta para el sistema y definir qué aspectos deben priorizarse durante los próximos sprints.
+
+### 7.4 Temas tratados
+
+- Se presentaron al Product Owner los avances realizados en la APK para la captura de información.
+- Jerónimo mostró las mejoras realizadas a partir de recomendaciones anteriores del Product Owner.
+- Se implementó una brújula dentro de la aplicación para registrar la orientación hacia la cual está apuntando el dispositivo.
+- Se implementó el almacenamiento de información directamente dentro de los metadatos EXIF de las imágenes.
+- Se corrigió el problema relacionado con la eliminación de fotografías y sus datos asociados.
+- Se revisaron las primeras pruebas realizadas para la construcción del dataset.
+- Alejandro presentó una prueba inicial de captura de imágenes en diferentes puntos del campus.
+- Se discutió la forma correcta de realizar el mapeo de la universidad y la distancia que debería existir entre diferentes puntos o zonas de captura.
+- Se analizó nuevamente el problema relacionado con la precisión del GPS y la necesidad de reducir el margen de error.
+- Se discutió el uso de un sistema cartesiano local para complementar la información obtenida mediante GPS.
+- Se planteó que la principal meta del MVP debe ser determinar con mayor precisión dónde se encuentra el usuario y cuánto error presenta la ubicación entregada por el GPS.
+- Se aclaró que para esta etapa no es indispensable implementar todavía la funcionalidad completa de navegación o guía entre dos puntos.
+- Se discutió la importancia de mantener continuidad entre los frames capturados mediante video para facilitar posteriormente el proceso de Visual Place Recognition.
+- Se analizó la posibilidad de mapear zonas completas mediante recorridos en video en lugar de trabajar únicamente con puntos aislados.
+- Se consideró la posibilidad de generar modelos 3D del campus mediante video, fotografías o herramientas de reconstrucción, aunque se identificó como una alternativa de mayor complejidad.
+- Se planteó que el sistema debe poder generalizarse posteriormente a otras universidades y no quedar limitado únicamente al campus de EAFIT.
+- Se discutió la necesidad de definir una metodología de captura que pueda ser utilizada posteriormente por un administrador para mapear nuevas zonas o universidades.
+- Se habló sobre reducir la calidad o resolución de los frames cuando sea necesario para disminuir el peso del dataset.
+- Se revisó el enfoque basado en embeddings y búsqueda de imágenes visualmente similares.
+- Se discutió la arquitectura propuesta para el backend y el futuro despliegue del sistema.
+- Se planteó el uso de servicios independientes o microservicios para separar funcionalidades como autenticación, administración, entrenamiento del modelo y ejecución del modelo.
+- Se revisó la posibilidad de almacenar imágenes y archivos no estructurados en Amazon S3.
+- Se planteó utilizar CloudWatch para logs y métricas en una etapa posterior.
+- El Product Owner recomendó no priorizar todavía una arquitectura de producción demasiado compleja y concentrarse primero en solucionar correctamente el problema principal del sistema.
+
+### 7.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Priorizar la reducción del error de ubicación respecto al GPS como objetivo principal del MVP | Resolver correctamente la localización del usuario es más importante en esta etapa que implementar navegación completa | Todo el equipo |
+| 2 | Mantener la captura mediante videos y extraer múltiples frames consecutivos | La continuidad entre frames aporta información útil para el proceso de localización visual | Equipo de APK |
+| 3 | Utilizar los metadatos de las imágenes como parte fundamental del dataset | Permiten relacionar información visual con posición, orientación y otros datos necesarios para la localización | Equipo |
+| 4 | Continuar explorando un sistema cartesiano local complementado con GPS | Permite trabajar con posiciones relativas y reducir la dependencia de la precisión absoluta del GPS | Equipo de entrenamiento |
+| 5 | Definir zonas o recorridos continuos en lugar de depender exclusivamente de puntos aislados | El usuario puede encontrarse entre puntos previamente registrados y aun así debe poder ser localizado | Equipo |
+| 6 | No priorizar todavía la navegación completa entre un punto A y un punto B | Primero debe demostrarse que el sistema puede determinar correctamente la ubicación del usuario | Equipo |
+| 7 | Mantener como posibilidad futura la reconstrucción 3D del campus, pero no convertirla en el enfoque principal actual | Aunque puede aportar valor, incrementaría considerablemente la complejidad del proyecto y modificaría el enfoque original | Equipo |
+| 8 | Diseñar el proceso de captura pensando en que pueda ser utilizado posteriormente en otras universidades | El proyecto debe poder escalar más allá de EAFIT | Todo el equipo |
+| 9 | Utilizar Amazon S3 como alternativa principal para almacenar imágenes cuando se implemente la infraestructura en la nube | Es apropiado para almacenar archivos pesados y datos no estructurados | Equipo de arquitectura |
+| 10 | Posponer funcionalidades avanzadas de infraestructura como monitoreo detallado y despliegues complejos hasta etapas posteriores | La prioridad debe ser que la solución principal funcione correctamente antes de invertir tiempo en infraestructura de producción | Equipo |
+| 11 | Mantener la arquitectura planteada como una arquitectura inicial y continuar refinándola para el Sprint 3 | Aún no es necesario realizar un despliegue definitivo, pero sí dejar clara la evolución esperada de la solución | Equipo de arquitectura |
+
+### 7.6 Compromisos y tareas asignadas
+
+- **Jerónimo Contreras:** continuar mejorando la APK y compartir un video actualizado mostrando su funcionamiento.
+- **Equipo de APK:** continuar trabajando en la captura de videos, extracción de múltiples frames y almacenamiento de los metadatos necesarios.
+- **Alejandro Sepúlveda y equipo de datos/modelo:** continuar realizando pruebas de captura y definiendo la metodología adecuada para construir el dataset.
+- **Equipo de entrenamiento:** investigar cómo relacionar los embeddings visuales con el sistema de coordenadas local y la información GPS.
+- Analizar qué separación entre puntos o frames ofrece suficiente precisión para localizar correctamente al usuario.
+- Continuar definiendo el sistema cartesiano local que permitirá comparar la posición estimada por el modelo con la posición entregada por GPS.
+- Determinar una metodología sencilla para que posteriormente un administrador pueda realizar el mapeo de una nueva universidad.
+- Revisar la posibilidad de automatizar parcialmente la generación del mapa o modelo utilizado por el sistema.
+- Continuar refinando la arquitectura propuesta para el Sprint 3 sin priorizar todavía el despliegue completo.
+- Mantener Amazon S3 como opción para el almacenamiento futuro de las imágenes.
+- Consultar con los profesores qué nivel de detalle esperan para la arquitectura final y el despliegue.
+- Continuar enfocando el desarrollo en alcanzar un MVP capaz de ubicar al usuario con mayor precisión que el GPS convencional.
+
+### 7.7 Resultados
+
+- El Product Owner validó positivamente los avances realizados en la APK y las modificaciones implementadas.
+- Se definió con mayor claridad que el objetivo principal del MVP será mejorar la precisión de la localización y medir el error respecto al GPS.
+- Se confirmó la importancia de conservar la secuencia de frames y sus respectivos metadatos para construir el dataset.
+- Se consolidó la idea de utilizar recorridos o zonas continuas para realizar el mapeo del campus.
+- Se identificó que la navegación completa del usuario puede dejarse para una etapa posterior si el tiempo del proyecto no permite implementarla.
+- Se discutieron alternativas futuras como reconstrucción 3D y automatización del proceso de mapeo sin cambiar por ahora el enfoque principal.
+- Se obtuvo retroalimentación del Product Owner sobre la arquitectura y se concluyó que no es necesario realizar todavía un despliegue complejo.
+- Se dejó planteado el uso futuro de Amazon S3 y una arquitectura basada en servicios separados.
+- El equipo finalizó la reunión con una definición más concreta del alcance esperado para el MVP y de las prioridades para los siguientes avances.
+
+### 7.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal con el Product Owner realizada el 17 de agosto de 2026 mediante Teams.
+
+#### Captura de la reunión
+
+<img width="1372" height="852" alt="Captura de pantalla 2026-09-07 115206" src="https://github.com/user-attachments/assets/38c3b04b-4c8a-4d5f-ad26-7f5a3344fe91" />
+
+
+---
+
+## Reunión N.º 8 — Separación del Sprint 1 y resolución de dudas con el Product Owner
+
+### 8.1 Datos de la reunión
+
+| Campo                         | Información                      |
+| ----------------------------- | -------------------------------- |
+| **Fecha**                     | 24/08/2026                       |
+| **Hora**                      | 12:27 p. m. - 1:34 p. m.        |
+| **Duración**                  | 1 hora, 7 minutos y 26 segundos  |
+| **Modalidad**                 | Virtual                          |
+| **Lugar o plataforma**        | Teams                            |
+| **Responsable de la reunión** | Miguel Ortiz                     |
+
+### 8.2 Asistencia
+
+- Asistieron Miguel Ortiz, Miguel García, Jerónimo Contreras, Mateo Cadavid y Emmanuel Castaño.
+- Asistió el Product Owner, Miguel Ángel Cock Cano.
+- Alejandro Sepúlveda no asistió a la reunión.
+- El Product Owner participó durante la primera parte de la reunión y se retiró aproximadamente a las 12:44 p. m para que el equipo pudiera tratar internamente temas .
+- Emmanuel Castaño ingresó después del inicio de la reunión.
+- Jerónimo Contreras se retiró antes de finalizar la reunión.
+
+### 8.3 Objetivo de la reunión
+
+- Resolver dudas pendientes con el Product Owner.
+- Revisar el estado actual de la aplicación y los cambios realizados en su arquitectura de software.
+- Organizar y distribuir las actividades correspondientes a la entrega del Sprint 1.
+- Definir responsabilidades relacionadas con desarrollo, pruebas, calidad de software, documentación y entrenamiento del modelo.
+- Establecer una estrategia de trabajo con ramas en Git para continuar el desarrollo de manera organizada.
+
+### 8.4 Temas tratados
+
+- Se revisó la necesidad de mejorar tanto las funcionalidades de la aplicación como su arquitectura de software.
+- Miguel Ortiz presentó una refactorización del código con el objetivo de reducir el código extenso y poco organizado que se tenía anteriormente.
+- Se explicó que la nueva estructura toma elementos de Clean Architecture y arquitectura hexagonal, buscando separar responsabilidades y facilitar futuros cambios.
+- Se reorganizó el código en entidades, casos de uso, controladores, repositorios e interfaces.
+- Se discutieron los problemas encontrados al instalar Flutter, Android SDK y configurar correctamente el entorno de desarrollo.
+- Mateo comentó que había tenido dificultades para ejecutar la aplicación y acceder correctamente a funcionalidades como la cámara y la captura de datos.
+- El Product Owner recomendó construir una guía de instalación completa desde cero para evitar que futuros integrantes tengan los mismos problemas con el entorno.
+- Se recomendó probar dicha guía en un equipo que todavía no tuviera configuradas las herramientas de desarrollo.
+- El Product Owner destacó la importancia de mantener el código organizado teniendo en cuenta que eventualmente podrían existir interfaces diferentes para administradores y usuarios.
+- Después de la salida del Product Owner, se inició la organización formal de la entrega correspondiente al Sprint 1.
+- Se revisaron las historias de usuario y los criterios que debían ser probados.
+- Se explicó la necesidad de documentar casos de prueba asociados con cada historia de usuario.
+- Se revisaron funcionalidades como captura de imágenes, eliminación de capturas, actualización de información y registro de metadatos.
+- Se confirmó que la edición de información asociada a imágenes ya había sido implementada.
+- Se definió que las pruebas deben permitir relacionar historia de usuario, caso de prueba, ejecución de prueba y reporte de errores.
+- Se revisó la necesidad de incluir una primera versión del caso de negocio dentro de la Wiki.
+- Se identificó como prioridad continuar desarrollando la APK y alinearla con las necesidades reales del modelo.
+- Se señaló que todavía faltaban metadatos importantes para comenzar adecuadamente la captura de imágenes.
+- Se recordó que la aplicación aún debía evolucionar desde la captura de imágenes individuales hacia la captura de múltiples frames provenientes de video.
+- Se distribuyeron responsabilidades entre los integrantes para avanzar simultáneamente en desarrollo, documentación, pruebas y modelo.
+- Emmanuel propuso utilizar milestones en el backlog para organizar mejor las actividades correspondientes a cada sprint.
+- Se revisaron algunas historias de usuario que estaban asignadas incorrectamente al Sprint 1 y se planteó reorganizarlas.
+- Se discutió cómo trabajar las nuevas funcionalidades utilizando ramas separadas y commits asociados a tareas específicas.
+- Se retomó la necesidad de construir un sistema de coordenadas locales XY para complementar la información de latitud y longitud obtenida mediante GPS.
+- Se planteó definir un punto `(0,0)` dentro de la universidad para generar coordenadas locales y posteriormente medir el error de posicionamiento del GPS.
+- Se discutió si dichas coordenadas deberían establecerse manualmente durante la fase inicial de recolección.
+- Se confirmó que uno de los objetivos del sistema será poder medir cuánto se logra corregir el error presentado por el GPS.
+- Se definió una estrategia de branching basada en una rama principal, una rama de desarrollo y ramas individuales para las funcionalidades.
+- Se recordó que la entrega del Sprint 1 está programada para el 9 de septiembre de 2026.
+
+### 8.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Continuar trabajando sobre la nueva arquitectura refactorizada de la aplicación | El código anterior era demasiado extenso y dificultaba su mantenimiento y escalabilidad | Todo el equipo |
+| 2 | Mantener separadas las responsabilidades mediante entidades, casos de uso, controladores, repositorios e interfaces | Facilitar el mantenimiento del código y permitir futuros cambios tecnológicos sin modificar toda la aplicación | Equipo de desarrollo |
+| 3 | Crear y mejorar una guía completa para configurar Flutter, Android SDK y ejecutar el proyecto desde cero | Varios integrantes presentaron dificultades para configurar correctamente el ambiente de desarrollo | Equipo |
+| 4 | Priorizar la captura de los metadatos faltantes y la adaptación de la APK antes de iniciar una captura masiva de imágenes | El dataset debe contener la información necesaria para que posteriormente pueda entrenarse correctamente el modelo | Equipo de APK |
+| 5 | Documentar formalmente los casos de prueba y relacionarlos con las historias de usuario | La entrega del Sprint 1 requiere evidencias de pruebas y trazabilidad sobre las funcionalidades desarrolladas | Jerónimo Contreras |
+| 6 | Organizar el backlog mediante milestones correspondientes a los diferentes sprints | Facilitar la separación y seguimiento de las actividades de cada sprint | Emmanuel Castaño |
+| 7 | Reorganizar las historias de usuario que se encontraban asignadas incorrectamente al Sprint 1 | Algunas funcionalidades correspondían a etapas posteriores del proyecto | Equipo |
+| 8 | Trabajar nuevas funcionalidades mediante ramas separadas y posteriormente integrarlas a una rama de desarrollo | Evitar cambios directos sobre la rama principal y mantener un flujo de desarrollo organizado | Equipo de desarrollo |
+| 9 | Continuar trabajando en un sistema de coordenadas locales XY además de longitud y latitud GPS | Permitirá disponer de una referencia más precisa para calcular el error de ubicación generado por GPS | Equipo de modelo |
+| 10 | Dividir el trabajo del Sprint 1 entre desarrollo de la APK, pruebas, caso de negocio, calidad de software y modelo | Permitir que los diferentes componentes de la entrega avancen simultáneamente | Todo el equipo |
+
+### 8.6 Compromisos y tareas asignadas
+
+- **Jerónimo Contreras:** encargarse principalmente de la documentación correspondiente al rol de tester, incluyendo casos de prueba, ejecución de pruebas y reporte de errores.
+- **Miguel García:** continuar trabajando sobre los metadatos faltantes que debe capturar la aplicación.
+- **Emmanuel Castaño, Jerónimo Contreras y Miguel García:** continuar trabajando directamente sobre la APK y las funcionalidades necesarias para la recolección de datos.
+- **Emmanuel Castaño:** organizar los milestones del backlog para separar correctamente las actividades correspondientes a cada sprint.
+- **Mateo Cadavid y Alejandro Sepúlveda:** trabajar en la primera versión del caso de negocio correspondiente al Sprint 1.
+- **Miguel Ortiz:** encargarse de los temas relacionados con calidad de software, análisis estático del código, documentación de arquitectura y definición del flujo de ramas.
+- **Miguel Ortiz y Alejandro Sepúlveda:** avanzar en la definición e inicio del código correspondiente al modelo de inteligencia artificial.
+- Revisar y mejorar la guía de instalación de Flutter y del entorno de desarrollo.
+- Trabajar cada nueva funcionalidad en una rama independiente antes de integrarla.
+- Agregar las funcionalidades pendientes para captura de múltiples frames provenientes de videos.
+- Completar los metadatos que todavía no están siendo registrados por la APK.
+- Continuar definiendo el sistema de coordenadas locales XY y su relación con las coordenadas GPS.
+- Revisar y reorganizar las historias de usuario correspondientes al Sprint 1.
+- Tener una distribución más clara y avances concretos de las tareas antes de la siguiente reunión.
+- Avanzar significativamente durante la semana debido a la cercanía de la entrega del Sprint 1, programada para el 9 de septiembre.
+
+### 8.7 Resultados
+
+- Se presentó al equipo una versión refactorizada y más organizada de la arquitectura de la aplicación.
+- El Product Owner recomendó mejorar la documentación del proceso de instalación y configuración del proyecto.
+- Se definieron las principales responsabilidades de los integrantes para completar el Sprint 1.
+- Se asignó formalmente la documentación y ejecución de pruebas a Jerónimo.
+- Se estableció que Emmanuel, Jerónimo y Miguel García continuarían concentrándose en la APK y la captura de información.
+- Se asignó a Mateo y Alejandro la elaboración de la primera versión del caso de negocio.
+- Se estableció que Miguel Ortiz trabajaría en calidad de software, documentación y organización del flujo de ramas.
+- Se acordó utilizar milestones para organizar mejor el backlog por sprint.
+- Se identificaron historias de usuario que deben moverse hacia sprints posteriores.
+- Se estableció un flujo de trabajo basado en ramas para desarrollar funcionalidades de manera independiente.
+- Se mantuvo como prioridad adaptar la aplicación para obtener todos los metadatos y frames requeridos por el modelo.
+- Se dejó pendiente continuar definiendo la generación de coordenadas XY locales para poder medir posteriormente el error del GPS.
+- El equipo quedó con una distribución más clara de las actividades necesarias para completar la entrega del Sprint 1.
+
+### 8.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión de separación del Sprint 1 y resolución de dudas con el Product Owner realizada el 24 de agosto de 2026 mediante Teams.
+
+#### Captura de la reunión
+
+<img width="1917" height="1011" alt="Captura de pantalla 2026-09-07 120507" src="https://github.com/user-attachments/assets/a736ef25-8407-4b15-ae5e-627d04368bb6" />
+
+---
+
+
+
+
