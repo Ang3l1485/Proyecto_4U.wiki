@@ -52,6 +52,12 @@ Frente a soluciones existentes como Lazarillo o BlindSquare —que dependen del 
 ### Casos de Prueba
 - **HU-002 (Registro de metadatos):**
 > Dado que el investigador tiene una fotografía cargada y el catálogo de zonas/lugares del campus está disponible, cuando selecciona la zona, el lugar y   las coordenadas correspondientes y guarda, entonces el sistema asocia esos metadatos a la fotografía y la marca como lista para el pipeline de entrenamiento.
+> Caso adicional: dado que el investigador registra o edita metadatos y
+selecciona la zona "Biblioteca" (bloque32) o "Bloque 38" (bloque38),
+cuando guarda, entonces el sistema persiste el valor textual correcto
+("Biblioteca" o "bloque38") en el metadata, y una captura previa
+guardada con el valor legado "bloque32" sigue abriéndose correctamente
+en el editor sin perder su zona asignada.
 
 - **HU-004 (Eliminación de imágenes incorrectas):**
 
@@ -69,7 +75,7 @@ borrado de las demás.
 `[contenido acá]` — Casos de prueba (CP) funcionales formalmente redactados y cargados en la herramienta de gestión de proyectos para HU-002, HU-003, y HU-005.
 
 ### Ejecución de Pruebas y Reporte de Errores
-- Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura: 14 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones tras el cambio de HU-002. 
+- Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura:19 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones, tras el fix de HU-002.
 
 - Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura: 15 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones
  tras el fix de HU-004 (incluye caso de fallo parcial en `deleteCaptures`).
@@ -112,7 +118,19 @@ A la fecha, tanto `dart analyze` como `flutter analyze` no reportan ningún prob
 ## 4. Desarrollo de código (MVP Sprint 1)
 
 ### Cumplimiento Funcional
-- **HU-002 (Registro de metadatos)**: se reemplazó el campo libre de bloque/zona por un catálogo controlado (`CampusZone`, con una única entrada para la Biblioteca — Bloque 32), aplicado tanto en el formulario de captura como en el editor de metadatos. Se excluyó del alcance de este sprint la validación de coordenadas contra los límites geográficos del campus.
+- HU-002 (Registro de metadatos) se implementó con alcance reducido: se
+  reemplazó el campo libre de bloque/zona por un catálogo controlado
+  (`CampusZone`), inicialmente con una única entrada (Biblioteca —
+  Bloque 32). Se excluyó del alcance de este sprint la validación de
+  coordenadas contra los límites geográficos del campus.
+
+  Corrección posterior: se detectó que el valor persistido de la zona
+  no coincidía con su etiqueta visible ("bloque32" vs "Biblioteca"),
+  y que el catálogo tenía una sola opción sin posibilidad real de
+  selección alternativa. Se corrigió la persistencia (ahora guarda
+  "Biblioteca") y se amplió el catálogo con una segunda zona,
+  `bloque38`, manteniendo compatibilidad con capturas ya existentes
+  bajo el valor legado "bloque32".
 
 - **HU-004 (Eliminación de imágenes incorrectas):** la funcionalidad de borrado ya existía end-to-end (repositorio, dominio, caso de uso, controlador, UI).
 El alcance real de este sprint fue un fix de manejo de errores en `deleteCaptures`: antes se actualizaba el manifest antes de borrar los archivos físicos, sin rollback, arriesgando archivos huérfanos en disco. Se invirtió el orden (borrado físico primero, manifest después) y se agregó manejo de fallos aislado por captura. 
