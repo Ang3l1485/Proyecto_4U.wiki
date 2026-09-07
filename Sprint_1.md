@@ -1,6 +1,5 @@
 # Proyecto Integrador 2 — CampusVision
-## Documento maestro — Sprint 1 (contenido del equipo)
-
+## Documento maestro — Sprint 1 
 > Este documento recoge el contenido específico del proyecto para cada entregable solicitado en el documento maestro del Sprint 1.
 
 ---
