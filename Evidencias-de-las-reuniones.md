@@ -514,7 +514,7 @@ nión -->
 
 ---
 
-## Reunión N.º 8 — Separación del Sprint 1 y resolución de dudas con el Product Owner
+## Reunión N.º 8 —  Resolución de dudas con el Product Owner
 
 ### 8.1 Datos de la reunión
 
@@ -634,6 +634,106 @@ nión -->
 #### Captura de la reunión
 
 <img width="1917" height="1011" alt="Captura de pantalla 2026-09-07 120507" src="https://github.com/user-attachments/assets/a736ef25-8407-4b15-ae5e-627d04368bb6" />
+
+---
+## Reunión N.º 9 — Reunión semanal con el Product Owner y revisión de estrategia de localización
+
+### 9.1 Datos de la reunión
+
+| Campo                         | Información                     |
+| ----------------------------- | ------------------------------- |
+| **Fecha**                     | 31/08/2026                      |
+| **Hora**                      | 12:30 p. m. - 1:43 p. m.       |
+| **Duración**                  | 1 hora, 13 minutos y 3 segundos |
+| **Modalidad**                 | Virtual                         |
+| **Lugar o plataforma**        | Teams                           |
+| **Responsable de la reunión** | Miguel Ortiz                    |
+
+### 9.2 Asistencia
+
+- Asistieron Miguel Ortiz, Mateo Cadavid, Alejandro Sepúlveda, Miguel García y Emmanuel Castaño.
+- Asistió el Product Owner, Miguel Ángel Cock Cano.
+- Jerónimo Contreras no asistió a la reunión por temas personales.
+- Miguel García y Emmanuel Castaño se incorporaron después del inicio de la reunión.
+- El Product Owner se retiró antes de finalizar la reunión, aproximadamente a la 1:21 p. m.
+
+### 9.3 Objetivo de la reunión
+
+- Resolver dudas técnicas con el Product Owner relacionadas con la estrategia de localización del usuario.
+- Definir con mayor claridad cómo deben registrarse los puntos de referencia utilizados para construir el dataset.
+- Analizar cómo combinar la información visual con la posición GPS para reducir el error de localización.
+- Aclarar el funcionamiento esperado tanto para el administrador encargado del mapeo como para el usuario final de la aplicación.
+
+### 9.4 Temas tratados
+
+- Se retomaron las dudas relacionadas con el uso de coordenadas locales o sintéticas dentro del campus.
+- El Product Owner presentó resultados de su investigación sobre soluciones existentes para problemas similares de localización.
+- Se discutió el uso de beacons Bluetooth de bajo consumo energético como referencia de cómo funcionan otras soluciones de posicionamiento.
+- Se estableció una analogía entre el uso de beacons físicos y la propuesta del proyecto basada en puntos de referencia visuales.
+- Se propuso registrar fotografías en diferentes puntos del campus separados aproximadamente por distancias de 5, 10 o hasta 20 metros, dependiendo de los resultados de las pruebas.
+- Se indicó que cada grupo de fotografías debe estar asociado a una posición conocida y lo más exacta posible.
+- Se explicó que utilizar directamente la posición entregada por GPS durante la construcción del dataset podría propagar el mismo error que posteriormente se desea corregir.
+- Se planteó que el administrador encargado de recolectar los datos debe seleccionar manualmente sobre un mapa la ubicación exacta desde donde está realizando la captura.
+- Se aclaró que no es estrictamente necesario transformar las coordenadas GPS a un sistema cartesiano local para implementar la primera versión.
+- Se propuso utilizar directamente latitud y longitud de los puntos registrados en el mapa.
+- Se discutió la posibilidad de integrar un mapa dentro de la aplicación para que el administrador marque visualmente el punto de captura.
+- Se aclaró que las APIs o librerías de mapas permiten principalmente visualizar mapas y agregar marcadores, pero la construcción del grafo o de las rutas internas deberá realizarse por parte del equipo.
+- Se explicó que la creación futura de las vías, nodos y conexiones del campus no vendrá automáticamente dada por una API de mapas.
+- Se diferenció claramente la funcionalidad del administrador, encargado de recolectar y registrar los puntos de referencia, de la funcionalidad del usuario final.
+- Para el usuario final se planteó combinar la posición estimada mediante las fotografías con la posición proporcionada por GPS.
+- El Product Owner propuso utilizar un filtro de Kalman para combinar diferentes estimaciones de posición y obtener una localización más cercana a la posición real.
+- Se explicó que las fotografías actuarían como puntos de referencia de software de forma similar a como los beacons funcionarían como puntos de referencia físicos.
+- Se discutió que el backend deberá buscar los puntos visuales conocidos más cercanos o similares y utilizarlos para mejorar la estimación de posición.
+- Se analizó la necesidad de registrar adecuadamente en la base de datos la posición correspondiente a cada grupo de fotografías.
+- Se revisó cómo podría evolucionar posteriormente el sistema hacia la creación de un grafo de caminos para navegación dentro del campus.
+
+### 9.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Utilizar puntos de referencia visuales distribuidos por el campus | Estos puntos funcionarían como una alternativa de software similar a los beacons físicos utilizados en otras soluciones de localización | Equipo |
+| 2 | Asociar cada grupo de fotografías a una posición conocida y marcada manualmente en el mapa | Utilizar únicamente el GPS durante la captura introduciría errores en el dataset | Equipo de captura |
+| 3 | No implementar obligatoriamente un sistema de coordenadas cartesianas locales en la primera versión | La solución puede trabajar directamente con latitud y longitud de puntos registrados de manera precisa | Equipo |
+| 4 | Incorporar una visualización de mapa para que el administrador seleccione el punto exacto de captura | Facilita la asociación entre fotografías y una posición conocida dentro del campus | Equipo de APK |
+| 5 | Construir manualmente los nodos, conexiones y futuro grafo de navegación | Las APIs de mapas no proporcionan automáticamente el modelado interno requerido para los caminos de la universidad | Equipo |
+| 6 | Combinar en el usuario final la estimación visual con la información del GPS | La combinación de ambas fuentes puede producir una posición más precisa que utilizar únicamente GPS | Equipo de modelo |
+| 7 | Evaluar el uso de un filtro de Kalman para corregir la estimación de ubicación | Permite combinar mediciones con distintos niveles de incertidumbre para obtener una posición más estable | Equipo de modelo |
+| 8 | Mantener separadas las funcionalidades del administrador y del usuario final | El administrador construye y alimenta el mapa de referencia, mientras que el usuario utiliza esos datos para localizarse | Equipo |
+| 9 | Empezar con una estrategia simple de marcado manual de puntos antes de automatizar la construcción del mapa | Permite validar primero el funcionamiento de la localización sin aumentar innecesariamente la complejidad | Todo el equipo |
+
+### 9.6 Compromisos y tareas asignadas
+
+- **Equipo de APK:** investigar e implementar una forma para que el administrador pueda seleccionar sobre un mapa el punto exacto donde se realiza una captura.
+- **Equipo de modelo:** estudiar cómo utilizar las fotografías y sus ubicaciones conocidas para estimar la posición de una nueva imagen.
+- **Equipo de modelo:** investigar el funcionamiento e implementación del filtro de Kalman para combinar la estimación visual con el GPS.
+- Definir mediante pruebas qué distancia entre puntos de referencia resulta adecuada para el campus.
+- Registrar cada conjunto de imágenes con su correspondiente latitud y longitud de referencia.
+- Evitar utilizar directamente como verdad absoluta las coordenadas GPS obtenidas durante la captura del dataset.
+- Continuar investigando cómo se construirá posteriormente el grafo de caminos del campus.
+- Mantener la primera versión del sistema lo más simple posible, priorizando el registro correcto de puntos y fotografías.
+- Continuar revisando junto con el Product Owner los resultados de las pruebas realizadas sobre la estrategia de localización.
+
+### 9.7 Resultados
+
+- Se aclaró una de las principales dudas del equipo respecto al uso de coordenadas locales.
+- Se concluyó que para la primera versión no es indispensable transformar las coordenadas a un sistema XY local.
+- Se definió que el administrador deberá asociar manualmente cada captura a un punto preciso del mapa.
+- Se estableció una estrategia basada en puntos visuales de referencia distribuidos por el campus.
+- Se comprendió mejor la diferencia entre el proceso de construcción del mapa y el proceso de localización del usuario.
+- Se determinó que el GPS continuará utilizándose, pero no como única fuente de información.
+- Se planteó formalmente el uso de un filtro de Kalman como mecanismo para combinar la posición estimada por el sistema visual con la posición GPS.
+- Se aclaró que la construcción del grafo de navegación será responsabilidad del equipo y no será generada automáticamente por una API de mapas.
+- El equipo quedó con una estrategia más concreta y simplificada para continuar construyendo el sistema de localización.
+
+### 9.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal con el Product Owner realizada el 31 de agosto de 2026 mediante Teams.
+
+#### Captura de la reunión
+
+<img width="1913" height="975" alt="Captura de pantalla 2026-09-07 123056" src="https://github.com/user-attachments/assets/8b89d940-b7ca-4877-b1ea-ce43e5cd3833" />
 
 ---
 
