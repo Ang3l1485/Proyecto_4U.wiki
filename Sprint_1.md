@@ -8,7 +8,7 @@
 
 ### 1.1 Descripción del Negocio
 
-**Descripción del negocio**
+**Descripción del negocio:**
 CampusVision es una iniciativa de investigación interuniversitaria que busca darle a las personas con discapacidad visual una forma confiable de orientarse dentro de espacios cerrados de un campus universitario. En lugar de depender del GPS tradicional, que pierde precisión dentro de edificios por la interferencia de paredes y techos, el proyecto usa el reconocimiento visual del entorno: a partir de una fotografía tomada con el celular, el sistema estima en qué parte del campus se encuentra la persona y traduce esa ubicación en una descripción sencilla y comprensible por audio (por ejemplo, el bloque o la zona en la que está).
 
 **Misión y Visión**
@@ -22,10 +22,10 @@ CampusVision es una iniciativa de investigación interuniversitaria que busca da
 
 ### 1.2 Análisis del Mercado
 
-**Investigación de mercado**
+**Investigación de mercado:**
 El mercado global de tecnologías de asistencia para personas con discapacidad visual crece de forma acelerada, impulsado por la integración de inteligencia artificial e Internet de las Cosas. Este sector fue valorado en aproximadamente 6.11 mil millones de dólares a nivel global, con proyecciones de duplicar su tamaño en la próxima década debido al crecimiento demográfico de personas con afecciones visuales y al respaldo institucional del sector (Coherent Market Insights, 2024; Medi-Tech Insights, 2024). Dentro de este mercado, las soluciones de movilidad y orientación independiente en espacios cerrados representan un nicho de alta necesidad técnica y comercial, poco resuelto por las soluciones actuales.
 
-**Segmentación del Mercado**
+**Segmentación del Mercado:**
 La segmentación combina varias dimensiones:
 
 - **Demográfica y geográfica:** personas con discapacidad visual que necesitan orientarse de forma autónoma dentro de espacios universitarios o complejos educativos cerrados, donde el GPS convencional pierde precisión.
@@ -49,9 +49,8 @@ Frente a soluciones existentes como Lazarillo o BlindSquare —que dependen del 
 
 ## 2. Diseño de Casos de Pruebas Funcionales
 
-**Casos de Prueba**
-Actualmente contamos con criterios de aceptación redactados para HU-002 (Registro de metadatos), con alcance reducido para este sprint (se excluyó el escenario de rechazo de zona/coordenadas inválidas por el tiempo disponible):
-
+**Casos de Prueba:**
+- HU-002 (Registro de metadatos):
 > Dado que el investigador tiene una fotografía cargada y el catálogo de zonas/lugares del campus está disponible, cuando selecciona la zona, el lugar y las coordenadas correspondientes y guarda, entonces el sistema asocia esos metadatos a la fotografía y la marca como lista para el pipeline de entrenamiento.
 
 `[contenido acá]` — Casos de prueba (CP) funcionales formalmente redactados y cargados en la herramienta de gestión de proyectos para HU-002, HU-003, HU-004 y HU-005.
