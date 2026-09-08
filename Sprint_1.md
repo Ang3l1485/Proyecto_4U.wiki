@@ -204,6 +204,20 @@ Este comando recorre el proyecto y aplica automáticamente el formato estándar 
 ## 4. Desarrollo de código (MVP Sprint 1)
 
 ### Cumplimiento Funcional
+
+- **HU-001 (Recolección de fotografías del campus):** se implementó el flujo
+  de captura y registro local de fotografías con sus metadatos de ubicación.
+  La fotografía puede obtenerse mediante cámara o galería y queda asociada
+  a la zona/bloque, piso (opcional), latitud, longitud, autor y timestamp.
+  La persistencia se realiza localmente mediante archivos JPEG, JSON y un
+  manifest que conforman el dataset para el pipeline offline.
+
+  Se incorporó validación de calidad de imagen antes del registro, considerando
+  resolución, iluminación y nitidez, con un reporte que especifica los criterios
+  incumplidos. Como parte del alcance del MVP, el almacenamiento se mantiene
+  local en el dispositivo; la integración con backend, object storage y base
+  de datos queda fuera del alcance de este sprint.
+
 - **HU-002 (Registro de metadatos) se implementó con alcance reducido:** se
   reemplazó el campo libre de bloque/zona por un catálogo controlado
   (`CampusZone`), inicialmente con una única entrada (Biblioteca —
