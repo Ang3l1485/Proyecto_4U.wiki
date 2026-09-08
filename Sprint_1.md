@@ -167,16 +167,17 @@ linter:
 
 Estas reglas refuerzan diferentes aspectos de la calidad del código:
 
-| Regla | Descripción |
-| :--- | :--- |
-| **`strict-casts`** | Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados. |
-| **`strict-inference`** | Favorece que las variables tengan tipos claros y correctamente inferidos. |
-| **`strict-raw-types`** | Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, `List` en lugar de `List<String>`. |
-| **`always_declare_return_types`** | Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento. |
-| **`avoid_dynamic_calls`** | Evita realizar operaciones sobre valores `dynamic`, favoreciendo el uso de tipos conocidos y seguros. |
-| **`unawaited_futures`** | Detecta `Futures` cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento. |
+| Regla / Concepto | Propósito / Descripción | Ejemplo en el proyecto |
+| :--- | :--- | :--- |
+| **`strict-casts`** | Controla las conversiones entre tipos para evitar conversiones implícitas inseguras. | Impide que valores de tipo incierto se utilicen directamente donde se espera un tipo específico, manteniendo el tipado entre las distintas capas del proyecto. |
+| **`strict-inference`** | Evita que el analizador determine tipos de forma ambigua o termine utilizando `dynamic` cuando no existe suficiente información para inferir el tipo. | Mantiene explícitos y seguros los tipos utilizados en entidades como `Capture`, `CaptureMetadata` e `ImageQualityReport`, evitando que valores utilizados entre las diferentes capas pierdan información de tipo. |
+| **`strict-raw-types`** | Obliga a especificar los tipos utilizados por las estructuras genéricas, haciendo explícito qué tipo de datos puede contener cada estructura. | En las colecciones utilizadas por el proyecto se especifica el tipo de sus elementos, como `List<Capture>` para el listado de capturas o `List<String>` para identificadores seleccionados. |
+| **`always_declare_return_types`** | Obliga a declarar explícitamente el tipo de retorno de las funciones y métodos, haciendo visible el contrato de cada operación. | Los casos de uso y servicios declaran sus resultados, como `Future<Capture>` en la creación de una captura y `Future<void>` en operaciones que solo realizan una acción. |
+| **`avoid_dynamic_calls`** | Impide realizar llamadas a métodos o acceder a propiedades sobre valores de tipo `dynamic` sin conocer previamente su tipo, permitiendo detectar errores durante el análisis. | Evita depender de valores `dynamic` al procesar información proveniente de JSON o EXIF. Los datos se convierten y manejan mediante tipos definidos por el proyecto. |
+| **`unawaited_futures`** | Detecta operaciones que retornan un `Future` cuyo resultado no es esperado explícitamente, permitiendo identificar operaciones asíncronas que podrían quedar sin completar antes de continuar con el flujo. | Se aplica a operaciones como guardar una captura o escribir el JSON, donde es necesario controlar correctamente la ejecución asíncrona para evitar estados incompletos. |
 
-**Ejecución:** El análisis se realiza mediante `flutter analyze`, que utiliza las reglas definidas en `analysis_options.yaml`. Se ejecuta localmente como parte de la verificación del código antes de generar una APK. |
+
+**Ejecución:** El análisis se realiza mediante `flutter analyze`, que utiliza las reglas definidas en `analysis_options.yaml`. Se ejecuta localmente como parte de la verificación del código antes de generar una APK. 
 
 ### Formateador de código
 
