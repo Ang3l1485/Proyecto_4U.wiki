@@ -147,12 +147,11 @@ El proyecto sigue las convenciones oficiales de Dart:
 
 ## Análisis estático de código
 
-## Análisis estático de código
+Herramienta: `flutter_lints` (v6.0.0), conjunto de reglas de lint recomendado por el equipo de Flutter e incorporado mediante `package:flutter_lints/flutter.yaml`.
 
-Herramienta: flutter_lints (v6.0.0), conjunto de reglas de lint recomendado por el equipo de Flutter e incorporado mediante package:flutter_lints/flutter.yaml.
+Configuración (`analysis_options.yaml`), tomando como base `package:flutter_lints/flutter.yaml`:
 
-Configuración (analysis_options.yaml), tomando como base package:flutter_lints/flutter.yaml:
-
+```yaml
 analyzer:
   language:
     strict-casts: true
@@ -164,28 +163,28 @@ linter:
     always_declare_return_types: true
     avoid_dynamic_calls: true
     unawaited_futures: true
-
+```yaml
 Estas reglas refuerzan diferentes aspectos de la calidad del código:
 
-Regla: strict-casts
-Propósito: Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados.
+**Regla:** `strict-casts`  
+**Propósito:** Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados.
 
-Regla: strict-inference
-Propósito: Favorece que las variables tengan tipos claros y correctamente inferidos.
+**Regla:** `strict-inference`  
+**Propósito:** Favorece que las variables tengan tipos claros y correctamente inferidos.
 
-Regla: strict-raw-types
-Propósito: Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, List en lugar de List<String>.
+**Regla:** `strict-raw-types`  
+**Propósito:** Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, `List` en lugar de `List<String>`.
 
-Regla: always_declare_return_types
-Propósito: Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento.
+**Regla:** `always_declare_return_types`  
+**Propósito:** Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento.
 
-Regla: avoid_dynamic_calls
-Propósito: Evita realizar operaciones sobre valores dynamic, favoreciendo el uso de tipos conocidos y seguros.
+**Regla:** `avoid_dynamic_calls`  
+**Propósito:** Evita realizar operaciones sobre valores `dynamic`, favoreciendo el uso de tipos conocidos y seguros.
 
-Regla: unawaited_futures
-Propósito: Detecta Futures cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento.
+**Regla:** `unawaited_futures`  
+**Propósito:** Detecta `Futures` cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento.
 
-Ejecución: el análisis se realiza mediante flutter analyze, que utiliza las reglas definidas en analysis_options.yaml. Se ejecuta localmente como parte de la verificación del código antes de generar una APK.
+**Ejecución:** el análisis se realiza mediante `flutter analyze`, que utiliza las reglas definidas en `analysis_options.yaml`. Se ejecuta localmente como parte de la verificación del código antes de generar una APK.
 
 ### Formateador de código
 
