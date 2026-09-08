@@ -167,31 +167,24 @@ linter:
 
 Estas reglas refuerzan diferentes aspectos de la calidad del código:
 
-**Regla:** `strict-casts`  
-**Propósito:** Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados.
+| Regla | Descripción |
+| :--- | :--- |
+| **`strict-casts`** | Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados. |
+| **`strict-inference`** | Favorece que las variables tengan tipos claros y correctamente inferidos. |
+| **`strict-raw-types`** | Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, `List` en lugar de `List<String>`. |
+| **`always_declare_return_types`** | Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento. |
+| **`avoid_dynamic_calls`** | Evita realizar operaciones sobre valores `dynamic`, favoreciendo el uso de tipos conocidos y seguros. |
+| **`unawaited_futures`** | Detecta `Futures` cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento. |
 
-**Regla:** `strict-inference`  
-**Propósito:** Favorece que las variables tengan tipos claros y correctamente inferidos.
-
-**Regla:** `strict-raw-types`  
-**Propósito:** Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, `List` en lugar de `List<String>`.
-
-**Regla:** `always_declare_return_types`  
-**Propósito:** Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento.
-
-**Regla:** `avoid_dynamic_calls`  
-**Propósito:** Evita realizar operaciones sobre valores `dynamic`, favoreciendo el uso de tipos conocidos y seguros.
-
-**Regla:** `unawaited_futures`  
-**Propósito:** Detecta `Futures` cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento.
-
-**Ejecución:** el análisis se realiza mediante `flutter analyze`, que utiliza las reglas definidas en `analysis_options.yaml`. Se ejecuta localmente como parte de la verificación del código antes de generar una APK.
+**Ejecución:** El análisis se realiza mediante `flutter analyze`, que utiliza las reglas definidas en `analysis_options.yaml`. Se ejecuta localmente como parte de la verificación del código antes de generar una APK. |
 
 ### Formateador de código
 
 Como complemento al análisis estático, el proyecto utiliza el formateador oficial de Dart mediante el comando:
 
+```bash
 dart format .
+```
 
 Este comando recorre el proyecto y aplica automáticamente el formato estándar a los archivos .dart. Se encarga de aspectos estéticos como la indentación, los saltos de línea, los espacios y la organización del código, sin modificar la lógica del programa.
 
