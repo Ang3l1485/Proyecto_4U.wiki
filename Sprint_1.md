@@ -88,7 +88,7 @@ borrado de las demás.
 - **HU-005 (Visualización de imágenes registradas):**
 
  > Dado que el investigador accede a la vista del dataset (`DatasetPage`),
-  cuando filtra por zona (`CampusZone`), piso o rango de fechas de
+  cuando filtra por zona (`CampusZone`) o rango de fechas de
   captura, entonces el sistema muestra en una cuadrícula (`CaptureGrid`)
   las fotografías que cumplen ese filtro, junto con sus metadatos
   asociados.
