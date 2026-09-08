@@ -163,7 +163,8 @@ linter:
     always_declare_return_types: true
     avoid_dynamic_calls: true
     unawaited_futures: true
-```yaml
+```
+
 Estas reglas refuerzan diferentes aspectos de la calidad del código:
 
 **Regla:** `strict-casts`  
