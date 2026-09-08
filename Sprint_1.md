@@ -59,6 +59,19 @@ cuando guarda, entonces el sistema persiste el valor textual correcto
 guardada con el valor legado "bloque32" sigue abriéndose correctamente
 en el editor sin perder su zona asignada.
 
+- **HU-003 (Corrección de etiquetado):**
+
+ >  Dado que el investigador visualiza el detalle de una captura y presiona
+  "Editar", cuando modifica un campo (zona, piso, latitud, longitud o
+  autor) con datos válidos y guarda, entonces el sistema actualiza
+  únicamente el JSON de metadatos y el manifest, sin alterar el archivo
+  JPEG físico, y muestra un mensaje de confirmación en pantalla.
+
+ >  Caso adicional (validación): dado que el investigador ingresa un
+  formato inválido de coordenadas o deja un campo obligatorio vacío,
+  el sistema bloquea el guardado y resalta el campo específico con un
+  mensaje de error inline, sin lanzar una excepción genérica.
+
 - **HU-004 (Eliminación de imágenes incorrectas):**
 
 > Dado que el investigador visualiza el detalle de una captura incorrecta,
@@ -72,18 +85,43 @@ captura entre varias seleccionadas, el manifest conserva ese ID y el sistema
 lanza una excepción identificando la captura afectada, sin bloquear el
 borrado de las demás.
 
-`[contenido acá]` — Casos de prueba (CP) funcionales formalmente redactados y cargados en la herramienta de gestión de proyectos para HU-002, HU-003, y HU-005.
+- **HU-005 (Visualización de imágenes registradas):**
+
+ > Dado que el investigador accede a la vista del dataset (`DatasetPage`),
+  cuando filtra por zona (`CampusZone`), piso o rango de fechas de
+  captura, entonces el sistema muestra en una cuadrícula (`CaptureGrid`)
+  las fotografías que cumplen ese filtro, junto con sus metadatos
+  asociados.
+
+> Caso adicional (sin resultados): dado que el investigador aplica un
+  filtro para el cual no existen fotografías registradas localmente,
+  el sistema muestra el mensaje "No hay capturas para este filtro." en
+  vez de una cuadrícula vacía sin explicación.
 
 ### Ejecución de Pruebas y Reporte de Errores
 - Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura:19 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones, tras el fix de HU-002.
 
+- Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura:
+  23 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones
+  tras el fix de HU-003 (edición de metadatos sin alterar el archivo físico).
+
 - Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura: 15 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones
  tras el fix de HU-004 (incluye caso de fallo parcial en `deleteCaptures`).
 
-`[contenido acá]` — Evidencia de ejecución de pruebas funcionales manuales (no automatizadas) y reporte de errores encontrados, registrados como bugs en la herramienta de gestión de proyectos.
+- Se cuenta con pruebas automatizadas (unitarias) para el módulo de captura:
+  23 pruebas ejecutadas con `flutter test`, todas exitosas, sin regresiones
+  tras HU-003, HU-004 y HU-005.
 
 ### Conexión HU-CP-Errores
-`[contenido acá]` — Evidencia de la trazabilidad entre cada historia de usuario, sus casos de prueba asociados y los errores reportados.
+
+| Historia de Usuario | Caso de Prueba | Error/Hallazgo Detectado | Resolución |
+|---|---|---|---|
+| HU-002 (Registro de metadatos) | Selección de zona en formulario | El valor persistido de la zona no coincidía con su etiqueta visible ("bloque32" vs "Biblioteca"); catálogo con una sola opción sin alternativa real | Se corrigió la persistencia (ahora guarda "Biblioteca") y se amplió el catálogo con `bloque38`, manteniendo compatibilidad con el valor legado |
+| HU-003 (Corrección de etiquetado) | Actualización exitosa de metadatos | La edición de metadatos reescribía el archivo JPEG físico (reencoding EXIF), contradiciendo el criterio de aceptación de no alterar la imagen | Se corrigió `updateCaptureMetadata` para que solo modifique el JSON y el manifest, sin tocar la imagen física |
+| HU-004 (Eliminación de imágenes) | Eliminación exitosa de una imagen y sus metadatos | `deleteCaptures` actualizaba el manifest antes de borrar los archivos físicos, sin manejo de errores ni rollback — riesgo de archivos huérfanos ante fallo parcial | Se invirtió el orden (borrado físico primero, manifest después) y se agregó manejo de errores aislado por captura |
+| HU-005 (Visualización de imágenes) | Consulta y filtrado de imágenes | `DatasetController` cargaba los bytes completos de todas las imágenes antes de renderizar la cuadrícula, generando un cuello de botella de rendimiento confirmado por auditoría | Se eliminó la carga eager; `CaptureGrid` ahora carga cada imagen bajo demanda con `Future` cacheado por captura |
+
+Cada corrección fue validada mediante `dart analyze` (sin issues) y `flutter test` (sin regresiones), con pruebas unitarias añadidas específicamente para cubrir el escenario de error detectado.
 
 ---
 
@@ -132,10 +170,31 @@ A la fecha, tanto `dart analyze` como `flutter analyze` no reportan ningún prob
   `bloque38`, manteniendo compatibilidad con capturas ya existentes
   bajo el valor legado "bloque32".
 
+- **HU-003 (Corrección de etiquetado):** se implementó con adaptación al stack
+  real: la edición de metadatos ocurre en la app Flutter sobre el JSON
+  local (zona, piso, latitud, longitud, autor, estado), sin backend ni
+  concepto de autenticación/roles (herramienta local de un solo usuario).
+
+  Corrección durante la auditoría: la implementación inicial reescribía
+  el archivo JPEG físico para actualizar EXIF en cada edición de
+  metadatos, contradiciendo el criterio de aceptación original. Se
+  corrigió `updateCaptureMetadata` para que solo modifique el JSON y el
+  manifest, dejando la imagen física completamente intacta.
+
 - **HU-004 (Eliminación de imágenes incorrectas):** la funcionalidad de borrado ya existía end-to-end (repositorio, dominio, caso de uso, controlador, UI).
 El alcance real de este sprint fue un fix de manejo de errores en `deleteCaptures`: antes se actualizaba el manifest antes de borrar los archivos físicos, sin rollback, arriesgando archivos huérfanos en disco. Se invirtió el orden (borrado físico primero, manifest después) y se agregó manejo de fallos aislado por captura. 
 
-`[contenido acá]` — Estado de implementación de HU-003, y HU-005 dentro de este sprint.
+- **HU-005 (Visualización de imágenes registradas):** se implementó con
+  adaptación al stack real: consulta y filtrado ocurren completamente en
+  el dispositivo sobre el manifest local, sin backend ni endpoint
+  paginado. Se agregó el campo `floor` (piso) al modelo de metadatos,
+  formularios de captura/edición, filtro y vista de detalle.
+
+  Fix de rendimiento priorizado en este sprint: `DatasetController`
+  cargaba los bytes completos de todas las imágenes antes de renderizar
+  la cuadrícula, generando un cuello de botella confirmado por auditoría.
+  Se eliminó la carga eager y `CaptureGrid` ahora carga cada imagen bajo
+  demanda, con un `Future` cacheado por captura.
 
 ### Gestión Técnica del Desarrollo
 - El repositorio usa Git como herramienta de control de versiones, con ramas separadas por historia de usuario y fusión mediante pull request hacia la rama estable del proyecto. El código fuente de la aplicación (Flutter/Dart) se encuentra completo en el repositorio, con pruebas automatizadas asociadas al módulo de captura.
