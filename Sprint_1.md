@@ -127,20 +127,74 @@ Cada corrección fue validada mediante `dart analyze` (sin issues) y `flutter te
 
 ## 3. Calidad del Software
 
+Para el cumplimiento de los estándares de calidad del software, se adoptan las recomendaciones establecidas en [Effective Dart: Style](https://dart.dev/effective-dart/style), estándar oficial de Dart que define convenciones para el nombramiento, formato y estilo del código. Su cumplimiento se verifica mediante **Dart Analyzer**, herramienta oficial de análisis estático integrada en Flutter, configurada a través del archivo `analysis_options.yaml`. En esta configuración se utiliza **flutter_lints**, conjunto de reglas recomendadas por el equipo de Flutter para promover buenas prácticas de desarrollo, complementado con reglas adicionales definidas en por el equipo para reforzar las convenciones establecidas por Effective Dart. Igualmente, utilizamos el formateador de código oficial de Dart, `dart format`, para mantener una estética uniforme y consistente en el código.
+
+Se adopta este estándar y configuración debido a su integración con el ecosistema oficial de Dart y Flutter, lo que permite utilizar herramientas ampliamente soportadas y coherentes con el entorno de desarrollo. Además, basarnos en recomendaciones oficiales nos proporciona mayor confianza y consistencia en la definición y verificación de las buenas prácticas del proyecto.
+
 ### Estándares de nombramiento
-El proyecto sigue las convenciones oficiales de nombramiento del lenguaje Dart (Effective Dart), reforzadas mediante el paquete `flutter_lints`, incluido como dependencia de desarrollo del proyecto.
+El proyecto sigue las convenciones oficiales de Dart:
 
-`[contenido acá]` — Redacción formal de la justificación del estándar elegido para la Wiki (más allá de la configuración técnica ya aplicada).
+| Elemento | Formato | Ejemplo |
+|---|---|---|
+| Clases, tipos y enums | `PascalCase` | `CaptureRepository`, `MetadataStatus` |
+| Funciones y métodos | `lowerCamelCase`, comenzando con un verbo | `createCapture()`, `loadCaptures()` |
+| Variables y parámetros | `lowerCamelCase` | `captureId`, `imageBytes` |
+| Booleanos | prefijo `is`, `has`, `can`, `should` o pasado descriptivo | `isSaving`, `hasCameraPermission`, `wasQualityOverride` |
+| Colecciones | nombre plural | `captures`, `selectedCaptureIds` |
+| Miembros privados | guion bajo y nombre descriptivo | `_manifestStore`, `_setPendingImage()` |
+| Archivos y carpetas Dart | `snake_case` | `capture_metadata.dart` |
+| Constantes y valores inmutables | `const` o `final` | `final Capture capture` |
 
-### Análisis estático de código
-El proyecto usa `flutter_lints` (basado en las reglas oficiales de Flutter) como herramienta de análisis estático, ejecutada mediante `dart analyze` y `flutter analyze`. La configuración (`analysis_options.yaml`) activa modo estricto:
+## Análisis estático de código
 
-- `strict-casts`, `strict-inference` y `strict-raw-types` habilitados.
-- Reglas adicionales como `always_declare_return_types`, `avoid_dynamic_calls`, `prefer_final_locals` y `unawaited_futures`.
+## Análisis estático de código
 
-A la fecha, tanto `dart analyze` como `flutter analyze` no reportan ningún problema sobre el código actual.
+Herramienta: flutter_lints (v6.0.0), conjunto de reglas de lint recomendado por el equipo de Flutter e incorporado mediante package:flutter_lints/flutter.yaml.
 
-`[contenido acá]` — Justificación redactada en la Wiki sobre por qué se eligió esta configuración específica.
+Configuración (analysis_options.yaml), tomando como base package:flutter_lints/flutter.yaml:
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    always_declare_return_types: true
+    avoid_dynamic_calls: true
+    unawaited_futures: true
+
+Estas reglas refuerzan diferentes aspectos de la calidad del código:
+
+Regla: strict-casts
+Propósito: Hace más seguro el manejo y conversión de tipos, evitando conversiones que puedan generar errores inesperados.
+
+Regla: strict-inference
+Propósito: Favorece que las variables tengan tipos claros y correctamente inferidos.
+
+Regla: strict-raw-types
+Propósito: Evita utilizar tipos genéricos sin especificar qué tipo de datos contienen, por ejemplo, List en lugar de List<String>.
+
+Regla: always_declare_return_types
+Propósito: Exige indicar el tipo que devuelve cada función o método, haciendo más claro su comportamiento.
+
+Regla: avoid_dynamic_calls
+Propósito: Evita realizar operaciones sobre valores dynamic, favoreciendo el uso de tipos conocidos y seguros.
+
+Regla: unawaited_futures
+Propósito: Detecta Futures cuyo resultado se ignora sin indicar explícitamente que esto es intencional, ayudando a evitar problemas en procesos asíncronos como captura, GPS o almacenamiento.
+
+Ejecución: el análisis se realiza mediante flutter analyze, que utiliza las reglas definidas en analysis_options.yaml. Se ejecuta localmente como parte de la verificación del código antes de generar una APK.
+
+### Formateador de código
+
+Como complemento al análisis estático, el proyecto utiliza el formateador oficial de Dart mediante el comando:
+
+dart format .
+
+Este comando recorre el proyecto y aplica automáticamente el formato estándar a los archivos .dart. Se encarga de aspectos estéticos como la indentación, los saltos de línea, los espacios y la organización del código, sin modificar la lógica del programa.
+
 
 ### Extras
 **Estrategia de branching:** actualmente el equipo trabaja con una rama estable (`devops`, que concentra el código integrado) y ramas de trabajo por historia de usuario (por ejemplo, `HU-002`), que se fusionan de vuelta a `devops` una vez validadas. No corresponde de forma estricta a GitFlow ni a GitHub Flow formal; es un esquema simplificado basado en ramas por historia de usuario.
