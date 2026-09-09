@@ -194,7 +194,25 @@ Este comando recorre el proyecto y aplica automáticamente el formato estándar 
 
 - **Estrategia de branching:** una rama por historia de usuario (HU-002, HU-003, HU-004, HU-005), creada desde `devops`. Cada rama se valida con `dart analyze` y `flutter test` antes de fusionarse vía Pull Request hacia `devops`, la rama estable. Conflictos entre ramas paralelas (ej. HU-002 y HU-005 modificando los mismos formularios) se resuelven manualmente conservando los cambios de ambas historias. Se eligió este modelo por su simplicidad y trazabilidad directa entre código y backlog, adecuado para un equipo pequeño en un solo sprint.
 
-<img width="1602" height="952" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/8a8ccad9-d31a-4a11-a915-ff28b59c9bff" />
+```mermaid
+flowchart LR
+    HU1["feature/HU-001"]
+    HU2["feature/HU-002"]
+    HU3["feature/HU-003"]
+    HU4["feature/HU-004"]
+    HU5["feature/HU-005"]
+
+    DEV["devops"]
+    MAIN["main"]
+
+    HU1 -->|Pull Request| DEV
+    HU2 -->|Pull Request| DEV
+    HU3 -->|Pull Request| DEV
+    HU4 -->|Pull Request| DEV
+    HU5 -->|Pull Request| DEV
+
+    DEV -->|Pull Request| MAIN
+```
 
 - **Pipeline de integración continua (CI/CD):** a la fecha no se ha configurado ninguno en el repositorio. La validación (`dart analyze`, `flutter test`) se ejecuta manualmente en el entorno local de cada desarrollador antes de abrir un Pull Request. Se identifica como mejora pendiente para próximos sprints, priorizando automatizar estas validaciones en cada push/PR mediante GitHub Actions.
 
