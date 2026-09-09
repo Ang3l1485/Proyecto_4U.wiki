@@ -145,7 +145,7 @@ El proyecto sigue las convenciones oficiales de Dart:
 | Archivos y carpetas Dart | `snake_case` | `capture_metadata.dart` |
 | Constantes y valores inmutables | `const` o `final` | `final Capture capture` |
 
-## Análisis estático de código
+### Análisis estático de código
 
 Herramienta: `flutter_lints` (v6.0.0), conjunto de reglas de lint recomendado por el equipo de Flutter e incorporado mediante `package:flutter_lints/flutter.yaml`.
 
@@ -191,13 +191,12 @@ Este comando recorre el proyecto y aplica automáticamente el formato estándar 
 
 
 ### Extras
-**Estrategia de branching:** actualmente el equipo trabaja con una rama estable (`devops`, que concentra el código integrado) y ramas de trabajo por historia de usuario (por ejemplo, `HU-002`), que se fusionan de vuelta a `devops` una vez validadas. No corresponde de forma estricta a GitFlow ni a GitHub Flow formal; es un esquema simplificado basado en ramas por historia de usuario.
 
-`[contenido acá]` — Documentación formal de la estrategia de branching en la Wiki, con su justificación.
+**Estrategia de branching:** una rama por historia de usuario (HU-002, HU-003, HU-004, HU-005), creada desde `devops`. Cada rama se valida con `dart analyze` y `flutter test` antes de fusionarse vía Pull Request hacia `devops`, la rama estable. Conflictos entre ramas paralelas (ej. HU-002 y HU-005 modificando los mismos formularios) se resuelven manualmente conservando los cambios de ambas historias. Se eligió este modelo por su simplicidad y trazabilidad directa entre código y backlog, adecuado para un equipo pequeño en un solo sprint.
 
-`[contenido acá]` — Pipeline de integración continua (CI/CD). A la fecha no se ha configurado ninguno en el repositorio.
+**Pipeline de integración continua (CI/CD):** a la fecha no se ha configurado ninguno en el repositorio. La validación (`dart analyze`, `flutter test`) se ejecuta manualmente en el entorno local de cada desarrollador antes de abrir un Pull Request. Se identifica como mejora pendiente para próximos sprints, priorizando automatizar estas validaciones en cada push/PR mediante GitHub Actions.
 
-`[contenido acá]` — Herramientas de análisis de seguridad y vulnerabilidades.
+**Herramientas de análisis de seguridad:** no se ha integrado ninguna herramienta dedicada (ej. Dependabot, escaneo de vulnerabilidades) en este sprint. El análisis actual (`flutter_lints`, `dart analyze`) cubre calidad y consistencia de código, no seguridad. Se identifica como trabajo pendiente para sprints posteriores.
 
 ---
 
