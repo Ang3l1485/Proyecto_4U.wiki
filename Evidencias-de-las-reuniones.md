@@ -846,9 +846,292 @@ nión -->
 
 #### Captura de la reunión
 
-<!-- Agregar aquí la captura de pantalla de la reunión -->
+
 <img width="1370" height="909" alt="Captura de pantalla 2026-09-07 144928" src="https://github.com/user-attachments/assets/d69c4d4a-2e0b-4246-9113-8f825c0bc8c5" />
 ---
+
+## Reunión N.º 11 — Reunión semanal con el Product Owner y ajustes de localización para el Sprint 2
+
+### 11.1 Datos de la reunión
+
+| Campo | Información |
+| --- | --- |
+| **Fecha** | 21/09/2026 |
+| **Hora** | 12:29 p. m. - 1:26 p. m. |
+| **Duración** | 57 minutos y 4 segundos |
+| **Modalidad** | Virtual |
+| **Lugar o plataforma** | Microsoft Teams |
+| **Responsable de la reunión** | Miguel Ortiz |
+| **Asistentes registrados** | 6 |
+
+### 11.2 Asistencia
+
+- **Miguel Ángel Ortiz Puerta:** organizador; ingresó a las 12:29 p. m. y salió a la 1:26 p. m. (56 min 58 s).
+- **Mateo Cadavid Ramírez:** ingresó a las 12:30 p. m. y salió a la 1:26 p. m. (56 min 3 s).
+- **Alejandro Sepúlveda Posada:** ingresó a las 12:31 p. m. y salió a la 1:26 p. m. (55 min 14 s).
+- **Miguel Ángel Cock Cano (Product Owner):** ingresó a las 12:33 p. m. y salió a la 1:22 p. m. (49 min 4 s).
+- **Miguel Ángel García Osorio:** ingresó a las 12:46 p. m. y salió a la 1:26 p. m. (39 min 28 s).
+- **Emmanuel Castaño Sepúlveda:** ingresó a la 1:24 p. m. y salió a la 1:26 p. m. (2 min 8 s).
+
+> **Nota:** los horarios corresponden al reporte de asistencia de Teams. La transcripción y la grabación abarcan 51 min 38 s, por lo que no cubren necesariamente toda la duración registrada de la reunión. El hecho de que una persona intervenga cerca del final de la transcripción no implica que haya ingresado en ese momento.
+
+### 11.3 Objetivo de la reunión
+
+- Presentar al Product Owner los avances del Sprint 1 relacionados con la recolección de imágenes y la estimación de ubicación.
+- Revisar la arquitectura desarrollada en Python para VPR, corrección del GPS y combinación de estimaciones.
+- Determinar los ajustes necesarios en la estructura de metadatos y en la aplicación de recolección de fotografías.
+- Conocer la implementación administrativa del Product Owner para lugares, edificios y puntos de anclaje.
+- Orientar las prioridades técnicas y la dinámica de trabajo del Sprint 2.
+
+### 11.4 Temas tratados
+
+- Se presentó un primer dataset recolectado alrededor de la biblioteca, con varias fotografías por punto de captura y diferentes orientaciones cardinales.
+- Se explicó que cada fotografía incluye metadatos como coordenadas GPS, coordenadas de referencia seleccionadas manualmente, orientación y fecha de captura.
+- Se detectó que el campo `Point ID` estaba quedando nulo y debía corregirse manualmente en los archivos. Se planteó gestionarlo desde la aplicación, de forma que varias imágenes puedan asociarse al mismo punto.
+- Se señaló la dificultad de consultar un mapa por separado y transcribir manualmente la ubicación de referencia a cada archivo. Se propuso integrar un selector de ubicación en la aplicación.
+- Se aclaró que una diferencia aparentemente pequeña en los decimales de latitud y longitud puede significar un error de varios metros; el Product Owner indicó haber observado errores GPS cercanos a 10 m en pruebas dentro de la biblioteca.
+- Se presentó el servicio de localización implementado en Python con **FastAPI**, con un endpoint de indexación del dataset y otro para estimar la posición de una nueva fotografía.
+- Se explicó que se utiliza **DINOv2 previamente entrenado** para obtener embeddings visuales; estos se almacenan con sus metadatos en una base de datos vectorial. La consulta recupera imágenes similares mediante similitud del coseno y utiliza sus posiciones de referencia para estimar una ubicación.
+- Se identificó una debilidad en la lógica de corrección: aplicar al GPS de un nuevo usuario un error histórico promedio calculado sobre todo el dataset no garantiza una mejora, porque el error varía entre dispositivos y condiciones.
+- También se cuestionó un criterio de rechazo de estimaciones VPR demasiado alejadas del GPS, dado que el GPS puede ser la medición menos precisa en determinados casos.
+- Se propuso investigar una **corrección local**, calculada a partir de imágenes pertenecientes a un punto visualmente identificado y aplicada solo cuando exista evidencia de un sesgo GPS consistente. Esta alternativa quedó planteada para evaluación, no como solución validada.
+- El Product Owner recomendó **comenzar con una estrategia sencilla** —apoyada en VPR, metadatos y GPS— y comprobar experimentalmente si las correcciones adicionales mejoran el resultado.
+- Se comentó el uso posterior del **filtro de Kalman** para fusionar información de posición visual, GPS y sensores IMU. Su efectividad y configuración requieren pruebas.
+- Se conversó sobre metas de precisión: se mencionaron errores iniciales cercanos a 10–11 m y posibles reducciones a unos pocos metros como expectativas ilustrativas, **no como resultados demostrados ni compromisos de precisión**.
+- El Product Owner mostró el administrador de su aplicación, organizado jerárquicamente como **Place → Building → Anchor Point**: un lugar general contiene edificios, cada edificio puede contener múltiples puntos de anclaje y cada punto puede registrar fotografías orientadas en diferentes direcciones.
+- Se demostró la selección manual de coordenadas sobre un mapa, así como la creación, edición y eliminación de registros. La ubicación GPS aparece como ayuda inicial para ajustar el punto de referencia.
+- Se mostró que pueden establecerse **conexiones entre puntos de anclaje** y calcular las distancias entre ellos. Se aclaró que, para representar recorridos que rodean obstáculos, deben añadirse puntos intermedios; una conexión recta entre dos puntos no genera automáticamente una ruta transitable.
+- Se destacó la necesidad de agregar **metadatos semánticos** a los puntos (por ejemplo, entrada, pasillo, intersección o escalera) para que una futura indicación al usuario describa lugares reconocibles en vez de identificadores numéricos.
+- Se aclaró que la implementación actual del equipo se concentra principalmente en **zonas exteriores**, mientras que el administrador mostrado por el Product Owner también contempla espacios interiores.
+- Se discutió conectar el sistema de recolección y administración de puntos con la API de localización. Se mencionó evaluar la integración con AWS y la continuidad temporal de **Qdrant**, sin cerrar en la reunión una decisión de migración.
+- Se evaluó la idea de capturar imágenes desde video durante la recolección. Por el costo y la redundancia de procesar muchos fotogramas, se optó por **mantener por ahora la captura de fotografías individuales**, con cámara abierta y orientación visible.
+- El Product Owner mostró que utilizaba **Flutter Map**, no Google Maps, para seleccionar posiciones y recentrar el mapa según el GPS.
+- Se compartieron experiencias con agentes de IA para apoyar desarrollo, refactorización y pruebas. No se acordó contratar una herramienta específica.
+- Tras retirarse el Product Owner, el equipo decidió aprovechar las sesiones presenciales del miércoles para **planear y desarrollar conjuntamente**, resolver dudas y refactorizar la aplicación existente.
+
+### 11.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | --- | --- | --- |
+| 1 | Priorizar un flujo de estimación de ubicación sencillo y comprobable antes de incorporar correcciones adicionales. | Permite evaluar el desempeño real y evitar complejidad sin evidencia de mejora. | Equipo de modelo y localización |
+| 2 | Revisar y refactorizar la corrección basada en el error GPS promedio de todo el dataset. | Un sesgo medido con un dispositivo no tiene por qué repetirse en otro. | Miguel Ortiz |
+| 3 | Investigar como alternativa una corrección local condicionada a la consistencia del error por punto. | Evitar aplicar una corrección histórica cuando no exista evidencia suficiente de un patrón local. | Miguel Ortiz / Equipo de modelo |
+| 4 | Revisar los criterios de selección y descarte de coincidencias entre VPR y GPS. | Un GPS impreciso no debe invalidar automáticamente una estimación visual potencialmente mejor. | Equipo de localización |
+| 5 | Conservar el filtro de Kalman como componente a evaluar para una fase posterior de fusión de sensores. | Permitirá estudiar el aporte conjunto de VPR, GPS e IMU. | Equipo de localización |
+| 6 | Incorporar la gestión de `Point ID` y la asociación de múltiples fotografías a un mismo punto. | Elimina ediciones manuales y mejora la trazabilidad de la recolección. | Equipo de aplicación móvil |
+| 7 | Incorporar la selección de coordenadas de referencia sobre un mapa, tomando como guía inicial el GPS. | Facilita registrar la posición del punto sin modificar archivos manualmente. | Equipo de aplicación móvil |
+| 8 | Adaptar la organización de los datos al esquema `Place → Building → Anchor Point`. | Ordena los lugares, edificios y puntos de captura y facilita una futura integración. | Equipo de desarrollo |
+| 9 | Añadir descripciones y categorías semánticas a los puntos de anclaje. | Serán necesarias para producir indicaciones de ubicación comprensibles. | Equipo de datos y aplicación |
+| 10 | Mantener por ahora la captura de fotografías individuales, sin procesar video continuo. | Evita redundancia y costos adicionales sin una ganancia demostrada. | Equipo de aplicación móvil |
+| 11 | Usar las sesiones presenciales para desarrollar, revisar y corregir código en conjunto. | Mejora la comunicación y permite avanzar durante el Sprint 2. | Todo el equipo |
+
+### 11.6 Compromisos y tareas asignadas
+
+- **Miguel Ortiz:** revisar y refactorizar la implementación Python de localización, especialmente la aplicación global del sesgo histórico GPS y las reglas de combinación con VPR.
+- **Miguel Ortiz / Equipo de localización:** contrastar una versión base del estimador con alternativas de corrección local y eventual fusión de sensores; medir el error antes de adoptar más complejidad.
+- **Alejandro Sepúlveda / Equipo de modelo:** continuar evaluando el desempeño de DINOv2 en el reconocimiento visual de lugares con pruebas más amplias que las demostraciones iniciales.
+- **Equipo de desarrollo móvil:** permitir crear o seleccionar un `Point ID` y asociarle fotografías tomadas desde distintas orientaciones.
+- **Equipo de desarrollo móvil:** incorporar un selector de coordenadas de referencia sobre mapa, evaluando la lógica mostrada mediante Flutter Map.
+- **Equipo de desarrollo y datos:** estructurar los registros mediante lugares, edificios y puntos de anclaje, con nombres y categorías descriptivas.
+- **Equipo de backend y localización:** revisar cómo integrar la recolección y el administrador con el servicio FastAPI; comparar alternativas para alojar la base vectorial y su integración con AWS.
+- **Todo el equipo:** mantener inicialmente el flujo de fotografías individuales y evitar incorporar captura de video continuo sin justificación.
+- **Todo el equipo:** aprovechar las sesiones de los miércoles para planear, desarrollar y revisar el código conjuntamente.
+
+> **Nota:** la transcripción permite identificar estas líneas de trabajo, pero no asigna formalmente todas las tareas a personas concretas ni establece fechas individuales de entrega. Los responsables por equipo corresponden a una organización práctica de los temas tratados.
+
+### 11.7 Resultados
+
+- Se presentó y revisó el funcionamiento actual del servicio de localización basado en embeddings, búsqueda vectorial y estimación de coordenadas a partir de imágenes similares.
+- Se identificaron dos riesgos de la arquitectura existente: el uso de una corrección GPS histórica global y el descarte de coincidencias VPR por confiar excesivamente en el GPS.
+- Se acordó comenzar con una solución más simple y cuantificar las mejoras de cualquier corrección o fusión adicional.
+- Se precisó que la reducción del error de ubicación deberá comprobarse mediante pruebas y no puede garantizarse a partir de estimaciones teóricas.
+- Se aclaró la necesidad de que la aplicación gestione puntos de captura, orientación de imágenes y coordenadas de referencia, evitando cambios manuales en los JSON.
+- Se conoció un flujo administrativo funcional del Product Owner que sirve como referencia para organizar lugares, edificios y puntos de anclaje.
+- Se identificó la importancia de describir semánticamente los puntos para ofrecer, en el futuro, instrucciones útiles a los usuarios.
+- Se decidió evitar la incorporación inmediata de video continuo y conservar la captura fotográfica individual.
+- Se definieron ajustes de refactorización e integración para abordar durante el Sprint 2.
+- Se acordó cambiar la dinámica de trabajo hacia sesiones presenciales más prácticas y colaborativas.
+
+### 11.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de Microsoft Teams de la reunión del **21 de septiembre de 2026**; registro transcrito de **51 minutos y 38 segundos**.
+
+#### Grabación de la reunión
+
+- Grabación almacenada en Microsoft Teams con el nombre **Reunión semanal - PO y equipo**.
+
+#### Reporte de asistencia
+
+- Registro de Teams del **21/09/2026**, de **12:29 p. m. a 1:26 p. m.**, duración **57 min 4 s**, con **6 asistentes**.
+
+#### Captura de la reunión
+
+
+<img width="1917" height="976" alt="Captura de pantalla 2026-10-13 113319" src="https://github.com/user-attachments/assets/b312764d-7153-4a86-853d-be9d37f221f7" />
+
+---
+
+---
+
+## Reunión N.º 12 — Reunión semanal con el Product Owner y planificación técnica del Sprint 2
+
+### 12.1 Datos de la reunión
+
+| Campo | Información |
+| --- | --- |
+| **Fecha** | 05/10/2026 |
+| **Hora** | 12:32 p. m. - 2:21 p. m. |
+| **Duración** | 1 hora, 48 minutos y 27 segundos |
+| **Modalidad** | Virtual |
+| **Lugar o plataforma** | Microsoft Teams |
+| **Responsable de la reunión** | Miguel Ortiz |
+| **Asistencia registrada** | 7 participantes |
+| **Tiempo medio de asistencia** | 1 hora, 10 minutos y 30 segundos |
+
+> **Nota sobre las evidencias:** los horarios y la duración provienen del registro de asistencia de Teams. El documento de transcripción comienza cuando el Product Owner estaba finalizando su participación y recoge aproximadamente 1 hora y 41 minutos de grabación; por tanto, no permite reconstruir la totalidad de los temas conversados antes de activar la transcripción.
+
+### 12.2 Asistencia
+
+- **Miguel Ángel Ortiz Puerta:** organizador; se unió a las 12:32 p. m. y salió a la 1:51 p. m. (1 h 18 min 52 s de asistencia).
+- **Emmanuel Castaño Sepúlveda:** se unió a las 12:32 p. m. y salió a la 1:51 p. m. (1 h 18 min 31 s).
+- **Miguel Ángel Cock Cano (Product Owner):** se unió a las 12:32 p. m. y salió a las 12:41 p. m. (8 min 20 s).
+- **Alejandro Sepúlveda Posada:** se unió a las 12:35 p. m. y salió a la 1:51 p. m. (1 h 16 min 1 s).
+- **Jerónimo Contreras Sierra:** se unió a las 12:35 p. m. y salió a la 1:51 p. m. (1 h 15 min 50 s).
+- **Miguel Ángel García Osorio:** se unió a las 12:37 p. m. y salió a las 2:21 p. m. (1 h 43 min 51 s).
+- **Mateo Cadavid Ramírez:** se unió a las 12:39 p. m. y salió a la 1:51 p. m. (1 h 12 min 4 s).
+- El Product Owner se retiró al inicio de la parte transcrita; posteriormente el equipo realizó su planificación interna y distribución de trabajo del Sprint 2.
+
+### 12.3 Objetivo de la reunión
+
+- Revisar con el Product Owner el avance del proyecto y continuar internamente con la planificación del Sprint 2.
+- Priorizar funcionalidades con miras a la entrega prevista para el **14 de octubre de 2026**.
+- Revisar los avances del reconocimiento visual, la aplicación móvil, la recolección de datos y el servicio de localización.
+- Decidir cómo integrar la aplicación móvil con el backend y la infraestructura en AWS.
+- Replantear historias de usuario que se basaban en el entrenamiento de modelos y que ya no corresponden al enfoque actual.
+- Asignar responsables a la refactorización de la aplicación, el servicio de localización y la gestión georreferenciada de puntos.
+- Distribuir la elaboración de protocolos, pruebas de software y otros entregables del Sprint.
+
+### 12.4 Temas tratados
+
+- Al inicio de la transcripción, el equipo agradeció al Product Owner sus observaciones y expresó el compromiso de acelerar los avances esperados en el proyecto. El Product Owner ofreció resolver dudas adicionales si fuera necesario.
+- Tras su salida, Miguel Ortiz señaló retrasos en la distribución de trabajo del Sprint 2 y recordó la proximidad de la entrega del 14 de octubre.
+- Se solicitó mayor compromiso con las reuniones y la asistencia a las sesiones presenciales para facilitar la coordinación del equipo.
+- Miguel Ortiz y Jerónimo informaron restricciones de disponibilidad por viajes durante la semana de receso; se acordó coordinar el trabajo teniendo presentes esas circunstancias.
+- Alejandro explicó una propuesta para agilizar la recolección de datos: seleccionar manualmente una coordenada inicial y estimar movimientos posteriores mediante sensores del dispositivo, con el fin de evitar marcar cada fotografía en el mapa.
+- Se reconoció el potencial de la propuesta, pero se planteó posponerla a un Sprint posterior si comprometía la prioridad inmediata de conectar captura, backend y respuesta de ubicación. Alejandro quedó pendiente de comprobar experimentalmente su viabilidad.
+- Se revisaron las partes existentes del proyecto: aplicación de captura, servicio de localización en Python/FastAPI, generación de embeddings y base de datos vectorial.
+- Miguel Ortiz propuso a Alejandro adaptar el servicio de localización a AWS, reemplazando las dependencias de la base vectorial local por la infraestructura elegida para la nube.
+- Alejandro aceptó participar en la integración del servicio de localización y la infraestructura en AWS. Se debatió si era preferible terminar primero el sistema en local o integrarlo directamente en la nube.
+- Miguel García planteó avanzar desde ese momento con la nube para evitar una migración posterior; el equipo se inclinó por esa dirección pese al riesgo que implicaba el tiempo disponible.
+- Se discutió la necesidad de contar con dos experiencias diferenciadas en la aplicación: **administrador o recolector**, encargado de construir el dataset, y **usuario final**, encargado de solicitar su localización.
+- Alejandro informó que estaba desarrollando una variante de la aplicación móvil en **Kotlin**, distinta de la base existente en **Flutter**.
+- Para evitar un cambio de tecnología sin acuerdo con el Product Owner y conservar el desarrollo colaborativo, se decidió trasladar las funcionalidades útiles de esa variante al aplicativo ya existente en Flutter.
+- Se acordó publicar el código nuevo de Alejandro en un repositorio de referencia y refactorizar progresivamente la base compartida mediante ramas e historias de usuario independientes.
+- Se revisaron los metadatos de captura que la aplicación ya almacena y los campos que todavía es necesario incorporar.
+- Se indicó que el nombre del recolector no representa una prioridad y se planteó retirarlo de la interfaz de captura.
+- Se identificó como requisito la incorporación de un **`Point ID`** que agrupe varias fotografías obtenidas desde el mismo punto físico y con orientaciones distintas.
+- Se precisó que el identificador de punto no debe cambiar obligatoriamente con cada fotografía, pues un punto puede tener varias imágenes.
+- Se planteó incorporar un mapa para seleccionar la coordenada de referencia real o aproximada, que debe registrarse por separado de la ubicación reportada por el GPS.
+- Se aclaró que los campos `reference.latitude` y `reference.longitude` corresponden a la ubicación seleccionada por el administrador en el mapa y servirán para comparar el resultado con el GPS.
+- Se revisó la edición de las imágenes y sus metadatos; se observó que ciertos controles de edición aparecen al final de listados extensos y pueden resultar difíciles de localizar.
+- Se examinó el backlog del Sprint 2 y se identificaron historias vinculadas a entrenamientos, historial de experimentos, checkpoints y selección de modelos que debían eliminarse, descartarse o reformularse debido al uso actual de **DINOv2 preentrenado**.
+- Se propuso reformular la gestión de usuarios para priorizar la separación de dos roles y sus funcionalidades, en lugar de implementar un sistema completo de permisos y administración multiuniversidad.
+- Se discutió que la respuesta por voz podría ser conveniente para el usuario final, pero su inclusión en el Sprint 2 debía evaluarse frente al tiempo disponible y podría aplazarse a una etapa posterior.
+- Se asignó a Alejandro y Jerónimo la refactorización del aplicativo móvil y la separación de la experiencia administrativa de la del usuario final.
+- Se identificó la necesidad de una historia de usuario específica para mejorar la interfaz gráfica y su funcionamiento, separándola cuando fuera conveniente de otras actividades de refactorización.
+- Se reformuló una historia que antes abordaba el historial de entrenamientos para orientarla a la **gestión georreferenciada de puntos de captura del dataset**.
+- Se explicó que esta nueva funcionalidad debe permitir visualizar un mapa, seleccionar el punto de captura, asignar su referencia geográfica y asociar correctamente el `Point ID` con las fotografías.
+- La gestión georreferenciada de puntos quedó asociada a Mateo, y al final de la reunión se acordó que **Emmanuel y Mateo trabajarían juntos en la HU-010**.
+- Miguel Ortiz y Alejandro acordaron colaborar en el envío de fotografías desde el usuario final hacia el servidor y su integración con la API de localización.
+- Miguel Ortiz asumió el trabajo de refactorización de la lógica de estimación de coordenadas y corrección de ubicación en Python, con la colaboración de Miguel García.
+- Se aclaró que la estimación de ubicación comprende recuperar embeddings o imágenes similares, usar sus metadatos para determinar la posición y revisar el mecanismo de corrección de coordenadas.
+- Se recordó que la base vectorial y el backend son componentes separados que deben comunicarse correctamente al migrar o adaptar la solución a AWS.
+- Se cuestionó la utilidad de presentar la similitud entre imágenes como un porcentaje de confianza de la ubicación: la confianza del sistema geográfico no equivale directamente a la similitud del embedding.
+- Se planteó replantear o posponer las historias de consulta de confianza, evaluación del modelo y medición de precisión en función de la solución realmente desarrollada.
+- Emmanuel recordó que el documento maestro de entrega exigía organizar actividades adicionales a la programación, como protocolos de pruebas y evidencias.
+- Emmanuel informó que había organizado el backlog por hitos (*milestones*) y que estaba cerrando las historias del Sprint anterior.
+- Se revisó la necesidad de preparar un **protocolo de pruebas de usabilidad** durante el Sprint 2, para ejecutar dichas pruebas posteriormente en el Sprint 3.
+- Se aclaró que las **pruebas automáticas de software** sí corresponden al Sprint 2 y deben incorporarse al flujo de desarrollo y revisión de cambios.
+- Se planteó que cada integrante realice y documente pruebas sobre las funcionalidades que implemente, idealmente antes de integrar sus *pull requests*.
+- Además, se solicitó a Emmanuel y Mateo apoyar pruebas más completas tanto sobre funcionalidades existentes que no habían sido probadas como sobre las nuevas incorporaciones.
+- Emmanuel se ofreció expresamente a preparar el protocolo de pruebas de usabilidad y publicarlo en la Wiki.
+- Se acordó que las historias grandes pueden dividirse en historias más pequeñas y coherentes para permitir una mejor asignación y seguimiento del trabajo.
+
+### 12.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | -------- | ------------- | ------------------------ |
+| 1 | Priorizar la integración entre captura de imágenes, backend y respuesta de localización para la entrega del Sprint 2 | El tiempo restante era limitado y se necesitaba demostrar un flujo funcional de extremo a extremo | Todo el equipo |
+| 2 | Trabajar hacia la integración con AWS desde este Sprint | Evitar una migración tardía, aunque se reconoció el riesgo del cronograma | Alejandro Sepúlveda y equipo de backend |
+| 3 | Conservar Flutter como base de la aplicación móvil y adaptar allí las funcionalidades útiles desarrolladas en Kotlin | Evitar cambiar la tecnología acordada y preservar la continuidad del repositorio compartido | Alejandro Sepúlveda y Jerónimo Contreras |
+| 4 | Separar la experiencia del administrador/recolector y la del usuario final | Cada perfil requiere operaciones y pantallas diferentes | Alejandro Sepúlveda y Jerónimo Contreras |
+| 5 | Incorporar la gestión del `Point ID` y varias imágenes por punto de captura | Las fotografías de diferentes orientaciones deben estar asociadas a un mismo punto de referencia | Equipo de aplicación móvil; Emmanuel y Mateo en HU-010 |
+| 6 | Agregar selección geográfica en mapa para guardar `reference.latitude` y `reference.longitude` independientemente del GPS | Permite crear referencias para el dataset y medir posteriormente diferencias de posición | Emmanuel Castaño y Mateo Cadavid, coordinados con el equipo móvil |
+| 7 | Reformular la antigua historia de historial de entrenamientos como gestión georreferenciada de puntos de captura | El flujo actual no depende de un historial propio de entrenamiento, mientras que falta gestionar correctamente las coordenadas de referencia | Emmanuel Castaño y Mateo Cadavid (HU-010) |
+| 8 | Reformular la gestión de usuarios para distinguir administrador y usuario final | Es más prioritario contar con dos experiencias funcionales que desarrollar administración completa de permisos | Alejandro Sepúlveda y Jerónimo Contreras |
+| 9 | Refactorizar la estimación y corrección de ubicación desarrolladas en Python y adaptarlas a la arquitectura final | Es necesario integrar la estimación VPR y revisar los mecanismos de corrección de coordenadas | Miguel Ortiz y Miguel García |
+| 10 | Mantener como alternativa posterior la automatización del desplazamiento mediante sensores | Requiere comprobar su funcionamiento y no debe retrasar la integración principal | Alejandro Sepúlveda |
+| 11 | Evaluar el aplazamiento de la respuesta por voz y funcionalidades de confianza no imprescindibles | El alcance debe ajustarse a la capacidad de entrega del Sprint 2 | Equipo, durante refinamiento del backlog |
+| 12 | Elaborar durante este Sprint el protocolo de pruebas de usabilidad y ejecutarlo en el Sprint 3 | Así quedó interpretado el alcance del documento maestro durante la reunión | Emmanuel Castaño |
+| 13 | Realizar y documentar pruebas automáticas sobre funcionalidades implementadas en el Sprint 2 | Las pruebas forman parte de la entrega y deben acompañar la integración de cambios | Todos los desarrolladores, con apoyo de Emmanuel y Mateo |
+| 14 | Permitir la división y refactorización de historias de usuario excesivamente amplias | Facilita distribuir el trabajo y dar seguimiento a cada entrega | Responsables de cada historia; coordinación de Miguel Ortiz |
+
+### 12.6 Compromisos y tareas asignadas
+
+- **Miguel Ortiz:** coordinar el refinamiento y la distribución del Sprint 2, con entrega prevista para el 14 de octubre de 2026.
+- **Miguel Ortiz:** refactorizar el código Python de estimación de ubicación y corrección de coordenadas, en coordinación con Miguel García.
+- **Miguel Ortiz y Alejandro Sepúlveda:** integrar la funcionalidad de envío de imágenes al servidor con el servicio de localización.
+- **Alejandro Sepúlveda:** apoyar la adaptación del backend y de la base vectorial a AWS, según la arquitectura que el equipo termine de implementar.
+- **Alejandro Sepúlveda y Jerónimo Contreras:** integrar en la base Flutter las funcionalidades útiles del prototipo alternativo, refactorizar la aplicación y desarrollar las experiencias diferenciadas de administrador y usuario final.
+- **Alejandro Sepúlveda y Jerónimo Contreras:** coordinar su trabajo en ramas y revisar conjuntamente los cambios; se propuso realizar pruebas prácticas de la alternativa de seguimiento de movimiento del dispositivo.
+- **Mateo Cadavid y Emmanuel Castaño — HU-010:** trabajar conjuntamente en la **gestión georreferenciada de puntos de captura del dataset**, incorporando la selección de posición en mapa, la coordenada de referencia y la asociación de fotografías mediante `Point ID`.
+- **Mateo Cadavid y Emmanuel Castaño — HU-010:** revisar si la historia requiere dividirse o complementarse con funcionalidades independientes de los perfiles de administrador y usuario final.
+- **Mateo Cadavid y Emmanuel Castaño:** apoyar pruebas completas de funcionalidades previas que no fueron verificadas y de los nuevos cambios que se integren durante el Sprint.
+- **Emmanuel Castaño:** preparar el protocolo de pruebas de usabilidad y documentarlo en la Wiki, dejando su ejecución para el Sprint 3.
+- **Emmanuel Castaño:** continuar organizando el backlog por hitos y cerrando las historias del Sprint anterior que correspondan.
+- **Miguel García:** apoyar a Miguel Ortiz en el componente Python de localización, especialmente en el proceso que utiliza resultados visuales y metadatos para estimar y corregir coordenadas.
+- **Todos los desarrolladores:** ejecutar, justificar y documentar pruebas automáticas aplicables a sus funcionalidades, como parte del proceso de revisión de los *pull requests*.
+- **Todo el equipo:** revisar críticamente los criterios de aceptación de las historias reformuladas antes de implementarlas, en lugar de asumir que los textos preliminares ya están validados.
+- **Todo el equipo:** mantener la comunicación y advertir oportunamente las dependencias o impedimentos relacionados con la entrega.
+
+### 12.7 Resultados
+
+- Se identificaron los principales riesgos de planificación del Sprint 2 y se priorizó la integración funcional frente a desarrollos complementarios.
+- Se estableció una dirección técnica para conectar captura móvil, servicio de inferencia y almacenamiento vectorial en AWS.
+- Se acordó conservar Flutter como base del desarrollo móvil y aprovechar selectivamente la propuesta de Alejandro desarrollada en Kotlin.
+- Se definió que la aplicación deberá separar claramente el trabajo del administrador/recolector de la experiencia del usuario final.
+- Se detalló la importancia de registrar `Point ID`, múltiples fotografías por punto y coordenadas `reference` independientes del GPS.
+- Se replantearon historias que suponían entrenamiento de modelos, debido al uso actual de DINOv2 preentrenado.
+- La **HU-010** quedó asignada conjuntamente a **Mateo Cadavid y Emmanuel Castaño**, con enfoque en gestión georreferenciada de puntos de captura, no en consulta de entrenamientos.
+- La refactorización móvil quedó a cargo de Alejandro y Jerónimo; la refactorización del servicio de localización, a cargo de Miguel Ortiz y Miguel García.
+- Se reconoció que algunas ideas —seguimiento mediante sensores, respuesta por voz y métricas adicionales— necesitarán priorización o validación antes de incorporarse al alcance inmediato.
+- Se acordó integrar las pruebas automáticas al proceso de desarrollo del Sprint 2 y documentar las evidencias correspondientes.
+- Emmanuel asumió la preparación del protocolo de pruebas de usabilidad para su futura ejecución en el Sprint 3.
+- El equipo acordó dividir las historias de usuario grandes cuando su alcance dificulte la implementación y el seguimiento.
+
+### 12.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal del **5 de octubre de 2026**, obtenida de Microsoft Teams. La transcripción comienza cuando finaliza la participación del Product Owner y recoge principalmente la sesión interna de planificación.
+
+#### Grabación de la reunión
+
+- Grabación de Microsoft Teams correspondiente al 5 de octubre de 2026.
+
+#### Registro de asistencia
+
+- Reporte de asistencia de Teams: **7 asistentes**, **12:32 p. m. a 2:21 p. m.**, duración **1 hora, 48 minutos y 27 segundos**.
+
+#### Captura de la reunión
+
+<img width="1911" height="1079" alt="Captura de pantalla 2026-10-13 115533" src="https://github.com/user-attachments/assets/4686c5fd-bace-403b-8c50-fd4e6a1f5ae9" />
+
+---
+
+
 
 
 
