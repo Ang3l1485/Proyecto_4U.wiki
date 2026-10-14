@@ -167,7 +167,9 @@ SUS = 2.5 \times \left[ \sum_{i \in impares} (x_i - 1) + \sum_{i \in pares} (5 -
 
 **Criterio:** puntaje promedio ≥ 68 sobre 100, valor de referencia de una usabilidad aceptable. El SUS no es un porcentaje.
 
-# Pruebas Automáticas de Software: HU-02 (Usuario final: Inicio, Ubicarme e Ir a un lugar)
+# Pruebas Automáticas de Software:
+
+## HU-02 (Usuario final: Inicio, Ubicarme e Ir a un lugar)
 
 **Responsable:** Miguel Ángel García
 **Herramientas:** Kotlin 2.0.21 · JUnit 4.13.2 · Gradle 8.7 (tarea `testDebugUnitTest`) · AGP 8.5.2 · JDK 17
