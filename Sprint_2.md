@@ -167,6 +167,77 @@ SUS = 2.5 \times \left[ \sum_{i \in impares} (x_i - 1) + \sum_{i \in pares} (5 -
 
 **Criterio:** puntaje promedio ≥ 68 sobre 100, valor de referencia de una usabilidad aceptable. El SUS no es un porcentaje.
 
+# Pruebas Automáticas de Software: HU-02 (Usuario final: Inicio, Ubicarme e Ir a un lugar)
+
+**Responsable:** Miguel Ángel García
+**Herramientas:** Kotlin 2.0.21 · JUnit 4.13.2 · Gradle 8.7 (tarea `testDebugUnitTest`) · AGP 8.5.2 · JDK 17
+
+### 1. Estrategia
+
+Las pruebas de HU-02 son **unitarias en JVM**: corren en el computador, sin emulador ni celular. Se escogió esa forma porque la lógica de HU-02 que ya está separada de Android (búsqueda de lugares por voz, interpretación de comandos y del "sí/no", parámetros del escaneo) es código puro. Así cada regla se comprueba rápido y de forma repetible.
+
+Cada funcionalidad tiene al menos un caso de camino feliz y uno de flujo alternativo (entrada inválida, vacía, ambigua o con error). Las pruebas **complementan** las manuales: lo que depende de personas, de TalkBack o del dispositivo se valida con el protocolo de usabilidad.
+
+#### Tabla de estrategia
+
+| Funcionalidad | Tipo de prueba | Justificación |
+|---|---|---|
+| **Búsqueda del destino por voz** (`BuscarLugares.mejores`): encuentra el lugar aunque la persona use muletillas, tildes o un error del reconocimiento de voz | Unitarias, con casos de escenario (frases completas como "quiero ir a la biblioteca") | Es un algoritmo puro con reglas numéricas (umbral 0,70, empate a 0,04, máximo 3 opciones). Una prueba unitaria fija cada regla y sus límites. Las frases reales verifican lo que la persona usuaria dice de verdad. Es la pieza que decide a dónde se guía a una persona ciega, así que un error aquí tiene consecuencias directas |
+| **Buscador de la lista de lugares** (`BuscarLugares.filtrar`) | Unitarias | Es la alternativa táctil a la voz. Se comprueba que cada palabra escrita debe aparecer, que se normalizan tildes y la "ñ", que se conserva el orden y que no hay resultados cuando no corresponde |
+| **Confirmación por voz "sí / no"** (`InterpretarRespuesta`) | Unitarias | Decide si se confirma o se rechaza un destino. Son casos cerrados: sí, no, contradictorio, vacío. Un falso "sí" llevaría a la persona a un lugar equivocado |
+| **Comandos de Inicio "uno" y "dos"** (`ComandoParser`) | Unitarias | Es la entrada principal por voz de la app. Se prueban los sinónimos, los comandos ambiguos y que "uno" y "dos" sean palabras completas |
+| **Parámetros y estado del escaneo 360°** (`EscaneoConfig`, `EscaneoUiState`) | Unitarias (de configuración y criterios de aceptación) | Fijan el criterio de ARCHITECTURE_front.md §2.1: 5 fotos, una cada 72°, y los mensajes de error que se leen en voz alta. Si alguien cambia un valor, el test obliga a actualizar también la documentación |
+| **Estado y textos hablados de Inicio y Destino** | Unitarias | Comprueban el estado inicial de la pantalla y que la frase de bienvenida enseñe los mismos comandos que el parser entiende ("uno", "dos"). Evitan que la instrucción hablada y la lógica se desincronicen |
+| **Lugares simulados** (`LugaresRepositoryStub`) | Unitarias de contrato | Alimentan la lista y la búsqueda por voz. Se exige que tengan alias, coordenadas válidas, ids únicos y al menos un lugar por categoría con chip. Cuando exista el backend real (`GET /places`), la misma batería sirve para validarlo |
+| **Servicios simulados** (`BackendHealthStub`, `EscaneoBackendStub`) | Unitarias | Documentan cómo se comportan los stubs de los que depende HU-02, para que un cambio de contrato se note. **No validan el backend real** |
+
+### 2. Cobertura: camino feliz y flujo alternativo
+
+| Funcionalidad | Camino feliz | Flujo alternativo |
+|---|---|---|
+| Búsqueda por voz | `frase_natural_con_muletillas_encuentra_la_biblioteca` | `tolera_un_error_de_reconocimiento_de_voz`, `un_lugar_inexistente_no_devuelve_coincidencias`, `el_empate_se_limita_a_tres_opciones_aunque_haya_mas`, `una_consulta_vacia_o_con_solo_espacios_no_devuelve_nada` |
+| Buscador de la lista | `filtrar_acepta_una_parte_del_nombre` | `filtrar_sin_resultados_devuelve_lista_vacia`, `filtrar_con_texto_vacio_devuelve_toda_la_lista` |
+| Sí / No | `reconoce_las_palabras_de_afirmacion`, `reconoce_las_palabras_de_negacion` | `una_respuesta_contradictoria_no_es_ni_si_ni_no`, `las_hipotesis_unidas_del_reconocedor_con_si_y_no_no_se_asumen` |
+| Comandos de Inicio | `uno_y_1_significan_ubicarme`, `dos_y_2_significan_ir_a_un_lugar` | `un_comando_ambiguo_no_se_interpreta`, `una_frase_sin_relacion_o_vacia_no_se_interpreta` |
+| Parámetros del escaneo | `la_vuelta_se_reparte_en_cinco_fotos_de_72_grados` | `cada_error_tiene_su_mensaje_para_leer_en_voz_alta`, `los_mensajes_de_error_no_se_repiten` |
+| Estado y textos | `la_bienvenida_de_inicio_ensena_los_dos_comandos` | `los_comandos_que_la_bienvenida_pide_decir_son_los_que_el_parser_entiende` |
+| Lugares simulados | `devuelve_la_lista_de_lugares_de_prueba` | `cada_lugar_tiene_nombre_alias_y_coordenadas_validas`, `las_categorias_destacadas_y_las_otras_cubren_todo_sin_repetirse` |
+
+### 3. Resultados de la ejecución
+
+Ejecución del 14 de octubre de 2026, con el comando:
+
+```bash
+./gradlew :app:testDebugUnitTest --tests "com.example.myapplication.hu02.*"
+```
+
+Resultado: **BUILD SUCCESSFUL**. Se ejecutaron **62 pruebas, 0 fallos, 0 omitidas, con una tasa de éxito del 100 %**.
+
+### Resumen del informe (`index.html`)
+
+| Tests | Failures | Ignored | Duration | Success rate |
+|---|---|---|---|---|
+| 62 | 0 | 0 | 7.009s | 100% |
+
+### Paquete
+
+| Package | Tests | Failures | Ignored | Duration | Success rate |
+|---|---|---|---|---|---|
+| com.example.myapplication.hu02 | 62 | 0 | 0 | 7.009s | 100% |
+
+### Clases
+
+| Class | Tests | Failures | Ignored | Duration | Success rate |
+|---|---|---|---|---|---|
+| com.example.myapplication.hu02.BuscarLugaresTest | 22 | 0 | 0 | 0.159s | 100% |
+| com.example.myapplication.hu02.ComandoParserTest | 7 | 0 | 0 | 0.006s | 100% |
+| com.example.myapplication.hu02.DestinoEstadoYTextosTest | 7 | 0 | 0 | 0.013s | 100% |
+| com.example.myapplication.hu02.EscaneoConfigYEstadoTest | 9 | 0 | 0 | 0.011s | 100% |
+| com.example.myapplication.hu02.InterpretarRespuestaTest | 7 | 0 | 0 | 0.005s | 100% |
+| com.example.myapplication.hu02.LugaresRepositoryStubTest | 7 | 0 | 0 | 1.727s | 100% |
+| com.example.myapplication.hu02.ServiciosSimuladosTest | 3 | 0 | 0 | 5.088s | 100% |
+| **Total** | **62** | **0** | **0** | **7.009s** | **100%** |
+
 ## Referencias
 
 - Brooke, J. (1996). SUS: A "quick and dirty" usability scale. En *Usability Evaluation in Industry* (pp. 189–194). Taylor & Francis.
