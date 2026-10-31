@@ -204,7 +204,5 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
 | SUS promedio | 71,7 (perfil A) y 70,0 (perfil B), sobre 100 |
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 (H1 y H5); H2 no se cumple; H3 y H4 no se evaluaron como se plantearon |
-| Lotes de la app hechos (fase 0) | 12 de 12 |
-| Lotes del backend hechos | 0 de 14 (10 pendientes, 4 diferidos) |
-| Lotes de infraestructura hechos | 2 de 9 (1 en curso) |
+
  
