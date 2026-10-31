@@ -195,7 +195,7 @@ Ajustes recomendados: corregir el umbral de confianza que dio un falso aviso de 
  
 Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alcance académico y que el sistema no se usará sin acompañamiento. R8 y R11 quedan como condiciones para cualquier uso fuera de pruebas supervisadas.
  
-### 7.4 Métricas y recomendaciones
+### 7.4 Métricas 
  
 | Métrica | Valor |
 |---|---|
