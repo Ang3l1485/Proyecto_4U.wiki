@@ -205,4 +205,252 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 (H1 y H5); H2 no se cumple; H3 y H4 no se evaluaron como se plantearon |
 
+
+
+
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2>8. Finanzas</h2>
+<p>Esta sección completa el Caso de Negocio de CampusVision con el presupuesto de desarrollo (pre-operación) y el presupuesto de operación. Todos los valores están en <strong>pesos colombianos (COP)</strong>. Cuando una fuente publica el precio en dólares, se convirtió con una TRM de referencia de <strong>$3.175 COP/USD</strong> (TRM del 16 de octubre de 2026: $3.174,60).</p>
+<h3>8.1 Supuestos y fuentes</h3>
+
+Código | Supuesto | Valor | Fuente / justificación
+-- | -- | -- | --
+S1 | Duración del desarrollo | 14 semanas (≈ 3,2 meses), desde la semana 2 o 3 del semestre hasta el 4 de noviembre de 2026 | Información del equipo
+S2 | Personas valoradas | 7 (6 estudiantes del equipo + Product Owner) | Matriz RACI (sección 5.3)
+S3 | Dedicación por persona | 9 h/semana (3 créditos × 3 h) | Equivalencia académica del curso
+S4 | Tarifa de ingeniero | $28.000 COP/hora | Sueldo promedio de ingeniero de software en Colombia: $5.085.546/mes (Indeed, actualizado el 2 de octubre de 2026), dividido entre 182 h/mes (jornada de 42 h semanales); se redondea a $28.000
+S5 | Equipos | 6 portátiles y 3 celulares Android usados en el desarrollo y las pruebas | Información del equipo
+S6 | Valor de referencia de los equipos | Portátil $3.500.000; celular $1.200.000; depreciación lineal a 36 meses | Estimación del equipo de documentación; ajustar al precio real
+S7 | Claude Pro | 6 suscripciones (una por estudiante) durante 4 meses, a USD 20/mes | Precio oficial de Claude Pro (USD 20/mes, Anthropic); el número de suscripciones es una estimación
+S8 | Nube en desarrollo | USD 32 consumidos de los USD 50 en créditos de la universidad | Información del equipo
+S9 | Registro de propiedad intelectual | $0: el registro de software ante la Dirección Nacional de Derecho de Autor (DNDA) es gratuito | Colombia Tramita
+S10 | Publicación en Google Play | USD 25, pago único | Google Play Console
+S11 | Servidor de operación | Instancia AWS EC2 t3.xlarge (4 vCPU, 16 GiB) encendida 24/7: USD 0,1664/h × 730 h = USD 121,47/mes | Precio de EC2 t3.xlarge en us-east-1; tamaño estimado para ejecutar la API y el servicio de embeddings en CPU
+S12 | Almacenamiento | S3 Standard USD 0,023/GB-mes; disco del servidor 50 GB a USD 0,08/GB-mes | Precios de S3
+S13 | Escenario de operación | Campus de universidades de Medellín: 3, 5 u 8 campus; se toma 5 campus como escenario base | Estimación; ajustable
+S14 | Modelo de negocio | Hoy el proyecto es gratuito y académico. Para el análisis se supone que el sistema podría ofrecerse a las universidades mediante una licencia institucional anual, gratuita para el usuario final con discapacidad visual | Supuesto del equipo
+
+
+<p><strong>Interpretación.</strong> Con 5 campus, una licencia anual de <strong>$4,5 millones por campus</strong> cubre los costos de operación del primer año, y de <strong>$6,4 millones</strong> cubre además la amortización del desarrollo. A partir del segundo año el punto de equilibrio baja a unos <strong>$2,9 millones por campus</strong>. El precio de venta es una decisión de negocio que queda por definir; estas cifras son el piso por debajo del cual el servicio sería deficitario. Como el costo por campus baja al sumar campus, el modelo mejora con la escala, que coincide con la visión del proyecto (sección 1.1).</p>
+<hr>
+<h2>9. Viabilidad del proyecto</h2>
+<h3>9.1 Análisis</h3>
+<h4>Viabilidad técnica: <strong>viable</strong></h4>
+<ul>
+<li>CampusVision se construyó con tecnologías consolidadas: app Android (Kotlin y Jetpack Compose), backend en FastAPI, servicio de embeddings con DINOv2 e infraestructura como código en AWS con Terraform. El equipo entrega la aplicación, el servicio de embeddings y la infraestructura que se comprometieron para el Sprint 3.</li>
+<li>En las pruebas de usabilidad del 28 de octubre de 2026 (sección 7.2) las 3 personas con discapacidad visual obtuvieron su ubicación correcta, por lo que la hipótesis H1 se cumple en precisión.</li>
+<li>Quedan puntos técnicos por mejorar: el tiempo de respuesta no se midió, el umbral de confianza dio un falso aviso de imprecisión en el Bloque 38 y el comando de voz "uno" falló en 2 de 3 participantes. Son ajustes de configuración y calibración, no limitaciones de fondo de la arquitectura.</li>
+<li>La arquitectura por campus permite que agregar una universidad solo exija repetir el ciclo de recolección y entrenamiento (sección 2.5), sin cambios en el sistema.</li>
+</ul>
+<h4>Viabilidad operativa: <strong>viable con condiciones</strong></h4>
+<ul>
+<li>La usabilidad es aceptable: SUS de 71,7 en el perfil A (personas con discapacidad visual) y de 70,0 en el perfil B (recolector), ambos por encima del umbral de 68.</li>
+<li>La adopción depende de la confianza del usuario: los participantes no usarían la app sin el bastón, de modo que la herramienta se plantea como un <strong>complemento</strong> de las ayudas existentes, no como un reemplazo (riesgo R11).</li>
+<li>Incorporar un campus exige recolectar fotografías en ese campus (≈ 56 horas de trabajo según la sección 8.3.2) y repetirlo cuando cambie el espacio físico (R3).</li>
+<li>La app requiere conexión a internet y la muestra de las pruebas fue pequeña (3 + 1 participantes), por lo que sus resultados se consideran exploratorios (R7).</li>
+</ul>
+<h4>Viabilidad económica: <strong>viable como proyecto de bajo costo, con un modelo de ingresos por definir</strong></h4>
+<ul>
+<li>El desarrollo costó $28.587.642 valorando el tiempo del equipo, pero solo cerca de $1,6 millones salieron en efectivo (sección 8.2); la infraestructura se cubrió con créditos de la universidad.</li>
+<li>La operación cuesta cerca de $1,0 millones al mes en costos fijos, y cada campus nuevo suma unos $1,6 millones una sola vez y $38.064 al mes.</li>
+<li>El usuario final no paga. Si se licencia a las universidades, el precio mínimo para cubrir costos con 5 campus es de unos $4,5 millones anuales por campus en el primer año y $2,9 millones desde el segundo (sección 8.3.3).</li>
+<li>La competencia (Lazarillo, GoodMaps, NaviLens, BlindSquare) cobra a las instituciones el mapeo o la instalación de hardware, mientras que CampusVision usa solo fotografías de celular, lo que reduce el costo de incorporación de cada campus (sección 1.2.2).</li>
+<li>El beneficio principal es social (autonomía de personas con discapacidad visual en el campus) y de investigación, no un retorno financiero medido. No se hizo un estudio de disposición de pago de las universidades.</li>
+</ul>
+<h4>Viabilidad legal y ética: <strong>condicionada</strong></h4>
+<ul>
+<li>Las fotografías pueden contener rostros o datos de terceros, lo que exige anonimizarlas conforme a la Ley 1581 de 2012 (R8, riesgo residual alto según la sección 7.3). Es condición para recolectar datos fuera del equipo.</li>
+<li>Una ubicación errónea puede llevar al usuario a un lugar inesperado (R11, riesgo residual alto). Debe mitigarse mostrando el nivel de confianza y reforzando que la app no reemplaza el bastón ni el perro guía.</li>
+<li>El registro del software ante la DNDA no tiene costo.</li>
+</ul>
+<h3>9.2 Conclusión</h3>
+<p>CampusVision es <strong>viable técnica y operativamente en su alcance actual</strong> (Biblioteca y Bloque 38 de EAFIT, uso supervisado) y <strong>económicamente sostenible con costos bajos</strong>: unos $1,0 millones mensuales fijos más $1,6 millones por campus nuevo. La conclusión es coherente con el análisis de costos y riesgos de este documento: lo que falta para pasar de proyecto académico a servicio real no es tecnología sino tres condiciones:</p>
+<ol>
+<li><strong>Seguridad del usuario:</strong> reducir los falsos avisos de baja confianza, medir la precisión por bloque y comunicar la ubicación como apoyo y no como reemplazo del bastón (R1, R11).</li>
+<li><strong>Protección de datos:</strong> implementar y verificar la anonimización de rostros y datos de terceros antes de recolectar fotografías con otras personas (R8).</li>
+<li><strong>Validación ampliada:</strong> repetir las pruebas de usabilidad con más participantes, medir el tiempo de respuesta y mejorar el comando de voz (R6, R7).</li>
+</ol>
+<p>Si se cumplen estas condiciones, el modelo de licencia institucional permite cubrir los costos desde 3 campus, y el costo por campus baja a medida que se suman universidades de Medellín. Se recomienda continuar el proyecto como piloto con las universidades de Medellín, con acompañamiento del cliente y de la fundación aliada.</p>
+<hr>
+<h3>Fuentes</h3>
+<ul>
+<li>Indeed Colombia. Sueldo de ingeniero/a de software en Colombia (actualizado el 2 de octubre de 2026): https://co.indeed.com/career/junior-software-engineer/salaries</li>
+<li>Anthropic. ¿Cuánto cuesta Claude Pro?: https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost</li>
+<li>Portafolio. TRM del dólar en Colombia, 16 de octubre de 2026: https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-asi-cotiza-la-divisa-este-16-de-octubre-tras-perder-casi-504569</li>
+<li>DevZero. Precio de AWS EC2 t3.xlarge: https://www.devzero.io/instances/aws/t3.xlarge</li>
+<li>CostGoat. Precios de Amazon S3: https://costgoat.com/pricing/amazon-s3</li>
+<li>TechTarget. Costos de almacenamiento en AWS: https://www.techtarget.com/news/A-guide-to-AWS-storage-cost/858987/</li>
+<li>Google. Cuenta de desarrollador de Google Play: https://support.google.com/googleplay/android-developer/answer/6112435</li>
+<li>Colombia Tramita. Registro de derechos de autor en la DNDA: https://colombiatramita.co/empresa-emprendimiento/derechos-autor-dnda/</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html>## 8. Finanzas
+
+Esta sección completa el Caso de Negocio de CampusVision con el presupuesto de desarrollo (pre-operación) y el presupuesto de operación. Todos los valores están en **pesos colombianos (COP)**. Cuando una fuente publica el precio en dólares, se convirtió con una TRM de referencia de **$3.175 COP/USD** (TRM del 16 de octubre de 2026: $3.174,60).
+
+### 8.1 Supuestos y fuentes
+
+| Código | Supuesto | Valor | Fuente / justificación |
+|--------|----------|-------|------------------------|
+| S1 | Duración del desarrollo | 14 semanas (≈ 3,2 meses), desde la semana 2 o 3 del semestre hasta el 4 de noviembre de 2026 | Información del equipo |
+| S2 | Personas valoradas | 7 (6 estudiantes del equipo + Product Owner) | Matriz RACI (sección 5.3) |
+| S3 | Dedicación por persona | 9 h/semana (3 créditos × 3 h) | Equivalencia académica del curso |
+| S4 | Tarifa de ingeniero | **$28.000 COP/hora** | Sueldo promedio de ingeniero de software en Colombia: $5.085.546/mes (Indeed, actualizado el 2 de octubre de 2026), dividido entre 182 h/mes (jornada de 42 h semanales); se redondea a $28.000 |
+| S5 | Equipos | 6 portátiles y 3 celulares Android usados en el desarrollo y las pruebas | Información del equipo |
+| S6 | Valor de referencia de los equipos | Portátil $3.500.000; celular $1.200.000; depreciación lineal a 36 meses | **Estimación del equipo de documentación**; ajustar al precio real |
+| S7 | Claude Pro | 6 suscripciones (una por estudiante) durante 4 meses, a USD 20/mes | Precio oficial de Claude Pro (USD 20/mes, [[Anthropic](https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost)](https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost)); el número de suscripciones es una estimación |
+| S8 | Nube en desarrollo | USD 32 consumidos de los USD 50 en créditos de la universidad | Información del equipo |
+| S9 | Registro de propiedad intelectual | $0: el registro de software ante la Dirección Nacional de Derecho de Autor (DNDA) es gratuito | [[Colombia Tramita](https://colombiatramita.co/empresa-emprendimiento/derechos-autor-dnda/)](https://colombiatramita.co/empresa-emprendimiento/derechos-autor-dnda/) |
+| S10 | Publicación en Google Play | USD 25, pago único | [[Google Play Console](https://support.google.com/googleplay/android-developer/answer/6112435)](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| S11 | Servidor de operación | Instancia AWS EC2 `t3.xlarge` (4 vCPU, 16 GiB) encendida 24/7: USD 0,1664/h × 730 h = USD 121,47/mes | [[Precio de EC2 t3.xlarge en us-east-1](https://www.devzero.io/instances/aws/t3.xlarge)](https://www.devzero.io/instances/aws/t3.xlarge); tamaño estimado para ejecutar la API y el servicio de embeddings en CPU |
+| S12 | Almacenamiento | S3 Standard USD 0,023/GB-mes; disco del servidor 50 GB a USD 0,08/GB-mes | [[Precios de S3](https://costgoat.com/pricing/amazon-s3)](https://costgoat.com/pricing/amazon-s3) |
+| S13 | Escenario de operación | Campus de universidades de Medellín: 3, 5 u 8 campus; se toma **5 campus** como escenario base | Estimación; ajustable |
+| S14 | Modelo de negocio | Hoy el proyecto es gratuito y académico. Para el análisis se supone que el sistema podría ofrecerse a las universidades mediante una **licencia institucional anual**, gratuita para el usuario final con discapacidad visual | Supuesto del equipo |
+
+### 8.2 Presupuesto pre-operación
+
+Costo de desarrollar CampusVision y dejarlo listo para llevarlo al mercado.
+
+| RUBROS | UNIDAD | COSTO UNITARIO | CANTIDAD | SUBTOTAL |
+|--------|--------|---------------:|---------:|---------:|
+| **PERSONAL** | | | | **$24.696.000** |
+| Equipo de desarrollo y Product Owner (7 personas × 9 h × 14 semanas) | Hora de ingeniero | $28.000 | 882 | $24.696.000 |
+| **EQUIPOS** | | | | **$2.186.667** |
+| Portátiles (6): uso de 3,2 meses sobre vida útil de 36 meses | Equipo-mes | $97.222 | 19,2 | $1.866.667 |
+| Celulares Android (3) para pruebas | Equipo-mes | $33.333 | 9,6 | $320.000 |
+| **LICENCIAS** | | | | **$1.603.375** |
+| Claude Pro (asistente de IA para desarrollo y documentación) | Suscripción-mes (USD 20) | $63.500 | 24 | $1.524.000 |
+| Cuenta de desarrollador de Google Play (publicación de la app) | Pago único (USD 25) | $79.375 | 1 | $79.375 |
+| **ACTIVOS DIGITALES** | | | | **$101.600** |
+| Infraestructura en AWS durante el desarrollo (financiada con créditos de la universidad) | Consumo (USD 32) | $101.600 | 1 | $101.600 |
+| **TRANSPORTE** | | | | **$0** |
+| Recolección de fotografías y pruebas de usabilidad en el campus de EAFIT (el equipo estudia allí; los participantes no recibieron incentivo) | — | $0 | — | $0 |
+| **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | **$0** |
+| Registro del software ante la DNDA (trámite gratuito) | Trámite | $0 | 1 | $0 |
+| **PUBLICIDAD** | | | | **$0** |
+| Proyecto académico sin campaña de lanzamiento | — | $0 | — | $0 |
+| **TOTAL** | | | | **$28.587.642** |
+
+**Lectura del presupuesto.** El 86 % del total ($24.696.000) corresponde a la valoración del tiempo del equipo; no fue un desembolso. El gasto en dinero efectivo fue mucho menor: las suscripciones de Claude Pro ($1.524.000) y los USD 32 de AWS, que se cubrieron con créditos de la universidad.
+
+### 8.3 Presupuesto de la operación
+
+Costos de distribuir, vender y usar CampusVision una vez desarrollado.
+
+#### 8.3.1 Costos fijos
+
+Costos que no dependen del número de campus ni de usuarios.
+
+| Rubro | Cálculo | Valor mensual |
+|-------|---------|--------------:|
+| Servidor de aplicación (API y servicio de embeddings) en AWS EC2 `t3.xlarge` | USD 0,1664/h × 730 h = USD 121,47 | $385.674 |
+| Disco del servidor (50 GB) | 50 GB × USD 0,08 = USD 4,00 | $12.700 |
+| Soporte y mantenimiento (correcciones, actualizaciones, monitoreo) | 20 h × $28.000 | $560.000 |
+| Suscripción de Claude Pro para mantenimiento | 1 × USD 20 | $63.500 |
+| **TOTAL COSTOS FIJOS** | | **$1.021.874 / mes** (≈ $12.262.483 / año) |
+
+#### 8.3.2 Costos variables
+
+Costos asociados a cada campus nuevo y a cada usuario.
+
+**Por campus nuevo (hay que entrenar el modelo con fotografías de ese campus):**
+
+| Rubro | Cálculo | Valor |
+|-------|---------|------:|
+| *Costo único de incorporación* | | |
+| Recolección de fotografías con la herramienta de captura | 32 h × $28.000 | $896.000 |
+| Anonimización y preparación del dataset | 8 h × $28.000 | $224.000 |
+| Entrenamiento y validación del modelo | 16 h × $28.000 | $448.000 |
+| Cómputo para el entrenamiento | 8 h × USD 0,1664 | $4.227 |
+| **Total incorporación (una vez por campus)** | | **$1.572.227** |
+| *Costo recurrente* | | |
+| Almacenamiento del dataset del campus (≈ 10 GB en S3) | 10 GB × USD 0,023 | $730 / mes |
+| Actualización anual del dataset ante cambios físicos del campus (riesgo R3) | 16 h × $28.000 ÷ 12 | $37.333 / mes |
+| **Total recurrente por campus** | | **$38.064 / mes** (≈ $456.763 / año) |
+
+**Por usuario:**
+
+| Rubro | Cálculo | Valor |
+|-------|---------|------:|
+| Cómputo por consulta de ubicación (5 fotografías; se estima ≈ 10 s de servidor) | 10 s × USD 0,1664/h | ≈ $1,5 por consulta |
+| Usuario con 60 consultas al mes | 60 × $1,47 | ≈ $88 por usuario / mes |
+
+> El tiempo de procesamiento por consulta **no se midió** en las pruebas de usabilidad (sección 7.2); el valor de 10 s es una estimación. Aun si fuera diez veces mayor, el costo por usuario seguiría siendo inferior a $900 al mes, por lo que el costo por usuario es marginal frente a los costos fijos y por campus.
+
+#### 8.3.3 Escenario de operación y precio mínimo por campus
+
+Se calcula el costo del primer año para 3, 5 u 8 campus de universidades de Medellín. Se muestran dos versiones: solo costos de operación, y operación más la amortización del presupuesto pre-operación en 3 años ($28.587.642 ÷ 3 = $9.529.214 por año).
+
+| Concepto | 3 campus | **5 campus (base)** | 8 campus |
+|----------|---------:|--------------------:|---------:|
+| Costos fijos del año | $12.262.483 | $12.262.483 | $12.262.483 |
+| Incorporación de los campus (una vez) | $4.716.681 | $7.861.135 | $12.577.816 |
+| Costos recurrentes de los campus (12 meses) | $1.370.289 | $2.283.815 | $3.654.104 |
+| **Costo de operación del primer año** | **$18.349.452** | **$22.407.431** | **$28.494.400** |
+| Costo por campus (primer año) | $6.116.484 | $4.481.486 | $3.561.800 |
+| Costo por campus incluyendo amortización del desarrollo | $9.292.889 | $6.387.329 | $4.752.952 |
+| Costo anual desde el segundo año (sin incorporación) | $13.632.772 | $14.546.298 | $15.916.587 |
+| Costo anual por campus desde el segundo año | $4.544.257 | $2.909.260 | $1.989.573 |
+
+**Interpretación.** Con 5 campus, una licencia anual de **$4,5 millones por campus** cubre los costos de operación del primer año, y de **$6,4 millones** cubre además la amortización del desarrollo. A partir del segundo año el punto de equilibrio baja a unos **$2,9 millones por campus**. El precio de venta es una decisión de negocio que queda por definir; estas cifras son el piso por debajo del cual el servicio sería deficitario. Como el costo por campus baja al sumar campus, el modelo mejora con la escala, que coincide con la visión del proyecto (sección 1.1).
+
+---
+
+## 9. Viabilidad del proyecto
+
+### 9.1 Análisis
+
+#### Viabilidad técnica: **viable**
+
+- CampusVision se construyó con tecnologías consolidadas: app Android (Kotlin y Jetpack Compose), backend en FastAPI, servicio de embeddings con DINOv2 e infraestructura como código en AWS con Terraform. El equipo entrega la aplicación, el servicio de embeddings y la infraestructura que se comprometieron para el Sprint 3.
+- En las pruebas de usabilidad del 28 de octubre de 2026 (sección 7.2) las 3 personas con discapacidad visual obtuvieron su ubicación correcta, por lo que la hipótesis H1 se cumple en precisión.
+- Quedan puntos técnicos por mejorar: el tiempo de respuesta no se midió, el umbral de confianza dio un falso aviso de imprecisión en el Bloque 38 y el comando de voz "uno" falló en 2 de 3 participantes. Son ajustes de configuración y calibración, no limitaciones de fondo de la arquitectura.
+- La arquitectura por campus permite que agregar una universidad solo exija repetir el ciclo de recolección y entrenamiento (sección 2.5), sin cambios en el sistema.
+
+#### Viabilidad operativa: **viable con condiciones**
+
+- La usabilidad es aceptable: SUS de 71,7 en el perfil A (personas con discapacidad visual) y de 70,0 en el perfil B (recolector), ambos por encima del umbral de 68.
+- La adopción depende de la confianza del usuario: los participantes no usarían la app sin el bastón, de modo que la herramienta se plantea como un **complemento** de las ayudas existentes, no como un reemplazo (riesgo R11).
+- Incorporar un campus exige recolectar fotografías en ese campus (≈ 56 horas de trabajo según la sección 8.3.2) y repetirlo cuando cambie el espacio físico (R3).
+- La app requiere conexión a internet y la muestra de las pruebas fue pequeña (3 + 1 participantes), por lo que sus resultados se consideran exploratorios (R7).
+
+#### Viabilidad económica: **viable como proyecto de bajo costo, con un modelo de ingresos por definir**
+
+- El desarrollo costó $28.587.642 valorando el tiempo del equipo, pero solo cerca de $1,6 millones salieron en efectivo (sección 8.2); la infraestructura se cubrió con créditos de la universidad.
+- La operación cuesta cerca de $1,0 millones al mes en costos fijos, y cada campus nuevo suma unos $1,6 millones una sola vez y $38.064 al mes.
+- El usuario final no paga. Si se licencia a las universidades, el precio mínimo para cubrir costos con 5 campus es de unos $4,5 millones anuales por campus en el primer año y $2,9 millones desde el segundo (sección 8.3.3).
+- La competencia (Lazarillo, GoodMaps, NaviLens, BlindSquare) cobra a las instituciones el mapeo o la instalación de hardware, mientras que CampusVision usa solo fotografías de celular, lo que reduce el costo de incorporación de cada campus (sección 1.2.2).
+- El beneficio principal es social (autonomía de personas con discapacidad visual en el campus) y de investigación, no un retorno financiero medido. No se hizo un estudio de disposición de pago de las universidades.
+
+#### Viabilidad legal y ética: **condicionada**
+
+- Las fotografías pueden contener rostros o datos de terceros, lo que exige anonimizarlas conforme a la Ley 1581 de 2012 (R8, riesgo residual alto según la sección 7.3). Es condición para recolectar datos fuera del equipo.
+- Una ubicación errónea puede llevar al usuario a un lugar inesperado (R11, riesgo residual alto). Debe mitigarse mostrando el nivel de confianza y reforzando que la app no reemplaza el bastón ni el perro guía.
+- El registro del software ante la DNDA no tiene costo.
+
+### 9.2 Conclusión
+
+CampusVision es **viable técnica y operativamente en su alcance actual** (Biblioteca y Bloque 38 de EAFIT, uso supervisado) y **económicamente sostenible con costos bajos**: unos $1,0 millones mensuales fijos más $1,6 millones por campus nuevo. La conclusión es coherente con el análisis de costos y riesgos de este documento: lo que falta para pasar de proyecto académico a servicio real no es tecnología sino tres condiciones:
+
+1. **Seguridad del usuario:** reducir los falsos avisos de baja confianza, medir la precisión por bloque y comunicar la ubicación como apoyo y no como reemplazo del bastón (R1, R11).
+2. **Protección de datos:** implementar y verificar la anonimización de rostros y datos de terceros antes de recolectar fotografías con otras personas (R8).
+3. **Validación ampliada:** repetir las pruebas de usabilidad con más participantes, medir el tiempo de respuesta y mejorar el comando de voz (R6, R7).
+
+Si se cumplen estas condiciones, el modelo de licencia institucional permite cubrir los costos desde 3 campus, y el costo por campus baja a medida que se suman universidades de Medellín. Se recomienda continuar el proyecto como piloto con las universidades de Medellín, con acompañamiento del cliente y de la fundación aliada.
+
+---
+
+### Fuentes
+
+- Indeed Colombia. Sueldo de ingeniero/a de software en Colombia (actualizado el 2 de octubre de 2026): https://co.indeed.com/career/junior-software-engineer/salaries
+- Anthropic. ¿Cuánto cuesta Claude Pro?: https://support.anthropic.com/en/articles/8325610-how-much-does-claude-pro-cost
+- Portafolio. TRM del dólar en Colombia, 16 de octubre de 2026: https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-asi-cotiza-la-divisa-este-16-de-octubre-tras-perder-casi-504569
+- DevZero. Precio de AWS EC2 t3.xlarge: https://www.devzero.io/instances/aws/t3.xlarge
+- CostGoat. Precios de Amazon S3: https://costgoat.com/pricing/amazon-s3
+- TechTarget. Costos de almacenamiento en AWS: https://www.techtarget.com/news/A-guide-to-AWS-storage-cost/858987/
+- Google. Cuenta de desarrollador de Google Play: https://support.google.com/googleplay/android-developer/answer/6112435
+- Colombia Tramita. Registro de derechos de autor en la DNDA: https://colombiatramita.co/empresa-emprendimiento/derechos-autor-dnda/
+
  
