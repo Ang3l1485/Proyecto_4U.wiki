@@ -268,7 +268,9 @@ Todas son pruebas unitarias en JVM (JUnit 4), ejecutadas con `./gradlew testDebu
 | HU-02: Usuario final (Inicio, Ubicarme e Ir a un lugar) | Miguel Ángel García | 62 | 0 | `HU2-usuario` | 14 de octubre de 2026; 7,009 s |
 | HU-017: Gestión de usuarios | Emmanuel Castaño | 15 | 0 | `devops` | Sprint 2; 0,82 s |
 | HU-010: Recolección, calibración y sensores | Jerónimo Contreras | 19 | 0 | `devops` | 31 de octubre de 2026; 0,057 s |
-| **Total** | | **96** | **0** | | |
+| HU-024, HU-025, HU-046: Recolección y calidad | Emmanuel Castaño | 126 | 0 | `HU-024-025-046-recoleccion` | 3 de noviembre de 2026; 5,2 s |
+| **Total** | | **222** | **0** | | |
+
  
 Cobertura de líneas medida con JaCoCo:
  
@@ -279,14 +281,26 @@ Cobertura de líneas medida con JaCoCo:
 | `StepDetector` | HU-010 | 93 % (38 de 41) | 69 % (11 de 16) |
 | `DisparadorCaptura` | HU-010 | 78 % (14 de 18) | 75 % (9 de 12) |
 | `CalibracionPaso` | HU-010 | 65 % (13 de 20) | 92 % (11 de 12) |
+| `StepDetector` (versión actual) | HU-024/025/046 | 100 % (41 de 41) | 100 % (16 de 16) |
+| `ObservadorPrimerPlano` | HU-024/025/046 | 100 % (8 de 8) | 100 % (3 de 3) |
+| `RecorridoLocal` | HU-024/025/046 | 100 % (37 de 37) | 69 % (11 de 16) |
+| `PdrEngine` (versión actual) | HU-024/025/046 | 98 % (56 de 57) | 75 % (18 de 24) |
+| `ColaSubida` | HU-024/025/046 | 96 % (113 de 118) | 69 % (27 de 39) |
+| `Recodificacion` | HU-024/025/046 | 95 % (53 de 56) | 84 % (27 de 32) |
+| `ManifestRecorrido` | HU-024/025/046 | 95 % (92 de 97) | 61 % (119 de 195) |
+| `SessionManager` | HU-024/025/046 | 92 % (12 de 13) | 90 % (9 de 10) |
+| `AlmacenRecorridos` | HU-024/025/046 | 88 % (83 de 94) | 70 % (49 de 70) |
+| `AlmacenAlertas` | HU-024/025/046 | 87 % (79 de 91) | 61 % (44 de 72) |
+| `SubidaRecorrido` | HU-024/025/046 | 82 % (155 de 189) | 54 % (94 de 174) |
+| `AlmacenCacheAlertas` | HU-024/025/046 | 80 % (45 de 56) | 65 % (17 de 26) |
  
 Limitaciones:
  
 - `PdrTracker` y `OrientationProvider` dependen de los sensores de Android y no se pueden ejecutar en JUnit puro; se validan en el dispositivo.
 - La rama `devops` no compila por sí sola porque faltan módulos de la app aún no integrados. Las pruebas de HU-010 se ejecutaron sobre el proyecto base del 14 de octubre, cuyo código de esas clases es idéntico al de `devops`.
-- Tras la reestructuración de `main` en carpetas `project/`, las 96 pruebas no están en `main`: solo quedan las pruebas de ejemplo de Android Studio.
-- Análisis estático (Android Lint): 1 error en `MapaWebView.kt` (`JavascriptInterface`) y 60 advertencias, reportados en el Sprint 2.
-#### Pruebas funcionales
+- Tras la reestructuración de `main` en carpetas `project/`, las pruebas de HU-02, HU-017 y HU-010 no están en `main`. Las 126 pruebas de HU-024/025/046 entran a `main` con su PR, pero solo compilan cuando lleguen los módulos de HU-041/042/044, HU-011/015/043/045 y HU-027; por eso se ejecutaron sobre una compilación completa de la app.
+- `StepDetectorTest` y `PdrEngineTest` existen en HU-010 y en HU-024/025/046: la segunda versión las amplía (11 y 9 pruebas) y reemplaza a la primera al integrarse en `main`.
+- No se pueden probar en JUnit puro: `CalidadImagen`, `CapturaFoto`, `MotorImagenAndroid`, `Subidas`, `Declinacion`, `AlmacenSesionCifrado`, los ViewModels y las pantallas de Compose; su lógica se aisló en clases puras que sí tienen pruebas.
  
 Los casos de prueba de las HU-001 a HU-005 (módulo de recolección) se diseñaron y ejecutaron en el Sprint 1, con su conexión HU, caso de prueba y error corregido. 
  
@@ -349,8 +363,8 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
  
 | Métrica | Valor |
 |---|---|
-| Pruebas automáticas | 96 pruebas, 0 fallos |
-| Cobertura de líneas (clases con pruebas) | 65 % a 96 % por clase |
+| Pruebas automáticas | 222 pruebas, 0 fallos |
+| Cobertura de líneas (clases con pruebas) | 65 % a 100 % por clase |
 | SUS promedio | 71,7 (perfil A) y 70,0 (perfil B), sobre 100 |
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 se cumplen (H1 y H5); 2 se cumplen parcialmente (H2: el comando "uno" falló en 2 de 3 participantes; H4: la app ubicó un lugar no registrado); 1 no se cumple (H3: no ocurrió ningún caso de foto no válida) |
