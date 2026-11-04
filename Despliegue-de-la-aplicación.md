@@ -126,14 +126,4 @@ y una captura de la aplicación Android consumiendo el servicio.
 > AWS en el repositorio. Finalmente validamos la URL HTTPS, los servicios ECS y
 > los logs y alarmas en CloudWatch.”
 
-## 7. Evidencias que deben quedar enlazadas
-
-| Evidencia | Qué debe mostrar | Enlace o captura |
-|---|---|---|
-| Ejecución de CI | Ejecución exitosa de `infra.yml` | `<ENLACE>` |
-| Plan revisado | Plan de Terraform en el pull request | `<ENLACE>` |
-| API pública | URL HTTPS y respuesta satisfactoria | `<URL / CAPTURA>` |
-| Servicios | Estado activo de API, worker y embeddings en ECS | `<CAPTURA>` |
-| Monitoreo | Logs o alarmas de CloudWatch | `<CAPTURA>` |
-| Aplicación Android | Uso de la API desde la aplicación | `<CAPTURA / ENLACE APK>` |
 
