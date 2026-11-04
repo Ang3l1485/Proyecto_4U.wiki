@@ -1242,8 +1242,113 @@ nión -->
 <img width="1875" height="857" alt="image" src="https://github.com/user-attachments/assets/dba833a1-6879-48c8-9f1a-92d0d1c2ee5c" />
 
 
--->
+## Reunión N.º 14 — Preparación de pruebas de usabilidad y entrega del Sprint 3
 
+### 14.1 Datos de la reunión
+
+| Campo | Información |
+| --- | --- |
+| **Fecha** | 26/10/2026 |
+| **Hora** | 12:22 p. m. - 1:43 p. m. |
+| **Duración** | 1 hora, 20 minutos y 51 segundos |
+| **Modalidad** | Virtual |
+| **Lugar o plataforma** | Microsoft Teams |
+| **Responsable de la reunión** | Miguel Ángel Ortiz Puerta |
+
+### 14.2 Asistencia
+
+- Asistieron **Miguel Ángel Ortiz Puerta, Jerónimo Contreras Sierra, Emmanuel Castaño Sepúlveda, Mateo Cadavid Ramírez y Miguel Ángel García Osorio**.
+- Participó el **Product Owner, Miguel Ángel Cock Cano**, durante una parte de la reunión.
+- **Total de participantes registrados en Teams: 6**.
+- Miguel Ortiz ingresó a las 12:22 p. m.; Jerónimo a las 12:28 p. m.; Emmanuel a las 12:33 p. m.; Mateo a las 12:34 p. m.; Miguel García a las 12:40 p. m.; y el Product Owner a la 1:17 p. m.
+- El Product Owner se retiró aproximadamente a la 1:24 p. m.; los otros cinco participantes permanecieron hasta el cierre, alrededor de la 1:43 p. m.
+
+### 14.3 Objetivo de la reunión
+
+- Revisar el estado de preparación del proyecto para la entrega del Sprint 3.
+- Organizar la ejecución del protocolo de pruebas de usabilidad con personas con discapacidad visual.
+- Verificar las funcionalidades disponibles de la aplicación y las condiciones necesarias para realizar las pruebas.
+- Definir responsabilidades para el registro de observaciones, la documentación, los manuales y la recolección de imágenes.
+- Revisar los criterios de evaluación y las evidencias requeridas para la entrega.
+
+### 14.4 Temas tratados
+
+- Se confirmó que la entrega del **Sprint 3** estaba prevista para el **miércoles 4 de noviembre de 2026**, por lo que era necesario priorizar las actividades de la semana.
+- Emmanuel informó que, gracias a la coordinación con la profesora Liliana, se esperaba contar con **dos personas con discapacidad visual el miércoles 28 de octubre** para realizar las pruebas de usabilidad en la universidad.
+- Se recordó que el **protocolo de pruebas** ya estaba definido y disponible en la Wiki del proyecto, con hipótesis, tareas, roles y actividades para cada participante.
+- Se explicaron los dos perfiles contemplados: **usuario tipo A**, persona con discapacidad visual que utiliza el sistema de orientación, y **usuario tipo B**, persona externa al equipo que utiliza las funciones de recolección de imágenes para el dataset.
+- Se discutió la hipótesis de que el usuario tipo A pudiera ubicarse sin ayuda adicional, así como la necesidad de comprobarla mediante observaciones reales, sin darla por validada anticipadamente.
+- Se revisaron los roles operativos del protocolo: moderador principal, acompañante de seguridad, observadores y responsables de registro y grabación de pantalla.
+- Se indicó que las observaciones debían incluir **errores, dudas, comentarios, dificultades y respuestas de los participantes** durante las tareas.
+- Se planteó que el equipo debía disponer de varios dispositivos Android con la aplicación instalada para ejecutar las pruebas con ambos perfiles, considerando aproximadamente cuatro dispositivos según la distribución de participantes.
+- Se revisó el funcionamiento general de la aplicación y se identificaron funcionalidades que requerían verificación, entre ellas **inicio de sesión, registro de usuarios y opciones de administración**.
+- Se discutió la necesidad de contar con suficientes imágenes y puntos de referencia del campus para que las pruebas de ubicación fueran representativas.
+- Se propuso comenzar la **recolección de imágenes y datos en el campus el martes 27 de octubre**, antes de las sesiones con usuarios.
+- Se revisaron aspectos de la interfaz y funciones asociadas con la gestión de lugares, mapas, rutas y alertas, distinguiendo las funcionalidades disponibles de las todavía pendientes.
+- Se habló sobre la preparación de un **manual de usuario final** y un **manual para administrador**, procurando que cada guía respondiera a las necesidades del perfil correspondiente.
+- Se destacó que el manual destinado a personas con discapacidad visual debía ser accesible y no depender exclusivamente de explicaciones gráficas. Se consideraron alternativas como instrucciones narradas, video con audio y navegación por secciones.
+- Se planteó aprovechar las pruebas con usuarios para recoger opiniones sobre la forma más apropiada de presentar el tutorial y las instrucciones de uso.
+- Se revisaron las evidencias exigidas para el Sprint 3, incluyendo pruebas, análisis de resultados, ajustes, documentación, manuales y demostración del sistema.
+- Se señaló la importancia de documentar correctamente el despliegue de la aplicación y el funcionamiento de los servicios utilizados.
+- Se recordó que las historias de usuario, los casos de prueba y las evidencias de las ceremonias debían mantenerse actualizados y coherentes con las funcionalidades verificadas.
+- Se revisó la rúbrica para identificar la importancia de la **ejecución del protocolo, el análisis de resultados y los manuales de usuario** en la evaluación.
+- Se acordó que todo el equipo debía leer el protocolo antes de las pruebas y estar preparado para cumplir su función.
+
+### 14.5 Decisiones tomadas
+
+| N.º | Decisión | Justificación | Responsable de aplicarla |
+| --: | --- | --- | --- |
+| 1 | Priorizar las pruebas de usabilidad previstas para el 28 de octubre | Se contaría con participantes con discapacidad visual y la evaluación del protocolo forma parte del Sprint 3 | Todo el equipo |
+| 2 | Utilizar el protocolo ya documentado en la Wiki | Permite evaluar las hipótesis y registrar resultados de manera estructurada | Emmanuel Castaño y equipo |
+| 3 | Evaluar dos perfiles de usuario: orientación y recolección de imágenes | Las funciones del sistema deben probarse desde las necesidades de cada perfil | Equipo de pruebas |
+| 4 | Revisar y probar la aplicación antes de la sesión con participantes | Es necesario identificar fallos y comprobar las funciones disponibles | Equipo de desarrollo y pruebas |
+| 5 | Adelantar la recolección de imágenes y puntos de referencia en el campus | Las pruebas de localización necesitan datos suficientes para producir resultados útiles | Equipo |
+| 6 | Preparar varios teléfonos Android con la aplicación instalada | Facilita las sesiones simultáneas y el registro de las actividades de ambos perfiles | Integrantes con dispositivos disponibles |
+| 7 | Preparar manuales diferenciados para usuario final y administrador | Los dos perfiles realizan tareas distintas y requieren instrucciones específicas | Miguel García y responsables de documentación |
+| 8 | Considerar formatos accesibles y apoyo auditivo en el manual de usuario final | Las instrucciones deben poder ser utilizadas por personas con discapacidad visual | Miguel García |
+| 9 | Registrar errores, comentarios y dificultades durante las pruebas | Permite contrastar resultados con hipótesis y fundamentar ajustes posteriores | Jerónimo Contreras y Miguel García |
+| 10 | Revisar la rúbrica y completar las evidencias de entrega | Evita omitir componentes evaluables del Sprint 3 | Todo el equipo |
+
+### 14.6 Compromisos y tareas asignadas
+
+- **Miguel Ángel Ortiz:** coordinar las actividades pendientes, revisar el estado funcional de la aplicación, apoyar la preparación de la prueba y asumir inicialmente el papel de **moderador principal**. Mantener actualizadas las evidencias de las reuniones en la Wiki.
+- **Emmanuel Castaño:** mantener disponible el protocolo de usabilidad, orientar al equipo sobre sus hipótesis y tareas, y apoyar la coordinación de las pruebas con los participantes.
+- **Jerónimo Contreras:** apoyar la revisión de la aplicación y actuar como **observador de las pruebas del usuario con discapacidad visual**, registrando errores, dudas y comentarios.
+- **Miguel Ángel García:** actuar como **observador y registrador de resultados del perfil administrador/recolector de imágenes**. Avanzar en el **manual de usuario**, considerando formatos accesibles y elementos explicativos para cada perfil.
+- **Mateo Cadavid:** apoyar la preparación técnica y las actividades de prueba, incluyendo la disponibilidad de un dispositivo Android si resulta posible.
+- **Todo el equipo:** leer íntegramente el protocolo, revisar la rúbrica, preparar los dispositivos y participar en la ejecución de las pruebas del miércoles.
+- **Equipo de recolección:** comenzar a obtener imágenes y referencias del campus antes de la sesión de usabilidad.
+- **Responsables de documentación:** revisar los manuales, los casos de prueba, los resultados y la documentación de despliegue requerida para la entrega.
+- **Asignación pendiente:** confirmar el acompañante de seguridad y las responsabilidades definitivas de grabación de pantalla después de verificar las capacidades reales de la aplicación y los dispositivos disponibles.
+- **Apoyo externo pendiente:** coordinar personas adicionales para realizar las tareas del perfil recolector de imágenes durante las pruebas.
+
+### 14.7 Resultados
+
+- Se confirmó la **fecha objetivo de las pruebas de usabilidad: miércoles 28 de octubre de 2026**, sujeta a la disponibilidad de los participantes.
+- Se ratificó que el protocolo ya estaba elaborado y que el trabajo inmediato consistía en **prepararlo y ejecutarlo**, no en redactarlo desde cero.
+- Se diferenciaron los dos perfiles de usuario y las observaciones que debían registrarse durante las sesiones.
+- Se identificó la necesidad de disponer de varios dispositivos Android y de datos del campus suficientes para realizar pruebas significativas.
+- Se estableció como actividad previa la revisión de funcionalidades y la recolección de información en campo.
+- Se asignaron funciones de observación a **Jerónimo Contreras** y **Miguel Ángel García** para los dos perfiles de prueba.
+- Miguel Ortiz se ofreció para desempeñar el papel de moderador principal; la distribución completa de los demás roles quedó pendiente de confirmación.
+- Se destacó la elaboración del manual de usuario como uno de los entregables importantes del Sprint 3, con atención especial a la accesibilidad.
+- Se identificaron verificaciones y documentación pendientes que debían completarse antes de la entrega.
+- Se acordó contrastar los resultados de las pruebas con las hipótesis del protocolo y utilizar los hallazgos para proponer ajustes.
+- **No se reportaron en esta reunión resultados definitivos de las pruebas con usuarios**, ya que su ejecución estaba prevista para los días siguientes.
+
+### 14.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal del Product Owner y el equipo realizada el **26 de octubre de 2026** mediante Microsoft Teams.
+- Grabación y transcripción disponibles como evidencia del seguimiento y la preparación del Sprint 3.
+
+#### Captura de la reunión
+
+<img width="1869" height="940" alt="image" src="https://github.com/user-attachments/assets/4c1724f6-0a0a-4056-9076-424f1c873683" />
+
+
+---
 
 
 
