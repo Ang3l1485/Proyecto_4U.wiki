@@ -113,17 +113,5 @@ Como evidencia para la Wiki se recomienda incluir una captura del *workflow*
 finalizado, una captura o enlace de la respuesta HTTPS de la API, la URL pública
 y una captura de la aplicación Android consumiendo el servicio.
 
-## 6. Guion breve para explicar el despliegue
-
-> “La aplicación se desplegó en AWS con infraestructura como código usando
-> Terraform. La entrada pública es API Gateway por HTTPS y desde allí se enruta a
-> nuestra API FastAPI ejecutada en ECS Fargate. La persistencia utiliza RDS con
-> PostgreSQL y pgvector, mientras que los archivos y procesos asíncronos se
-> gestionan con S3 y SQS. Cada cambio de infraestructura pasa por un pull request:
-> el sistema ejecuta validaciones y genera un plan para revisión. Solo después de
-> fusionar a main y aprobar manualmente el entorno se aplica el cambio. La
-> autenticación de CI usa OIDC, por lo que no almacenamos claves permanentes de
-> AWS en el repositorio. Finalmente validamos la URL HTTPS, los servicios ECS y
-> los logs y alarmas en CloudWatch.”
 
 
