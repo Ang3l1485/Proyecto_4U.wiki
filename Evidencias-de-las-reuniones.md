@@ -1350,6 +1350,15 @@ nión -->
 
 ---
 
+## Reunión N.º 14 — Conversación interna
+
+Al ser festivo se decidió no tener la reunión del lunes 2 de noviembre pero se gestionó lo faltante por el grupo interno de whatsapp 
+
+
+
+
+
+
 
 
 
