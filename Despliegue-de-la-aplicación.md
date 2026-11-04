@@ -11,7 +11,7 @@ en computadores personales.
 
 
 ## 2. Arquitectura desplegada
-<img width="1600" height="899" alt="WhatsApp Image 2026-11-04 at 10 07 09 AM" src="https://github.com/user-attachments/assets/941c85b7-8b45-4463-b0cb-c5d23ae6fdb6" />
+<img width="1600" alt="WhatsApp Image 2026-11-04 at 10 07 09 AM" src="https://github.com/user-attachments/assets/941c85b7-8b45-4463-b0cb-c5d23ae6fdb6" />
 
 
 La capa pública es Amazon API Gateway, que expone la API mediante HTTPS. La API,
