@@ -254,9 +254,7 @@ CampusVision quedó como un monorepo con cuatro componentes: la app Android (Kot
 | Backend FastAPI | API de localización, ingesta y purga del dataset | Diseñado y documentado; sin código en `main` |
 | Servicio de embeddings DINOv2 | Conversión de fotos en vectores para comparar lugares | Diseñado y documentado; sin código en `main` |
 | Infraestructura AWS (Terraform) | Preparación de la cuenta, entorno `dev` e integración continua de Terraform (plan en cada PR, `apply` con aprobación manual) | Hecho (INF-0.1 e INF-0.2); red y grupos de seguridad en curso (INF-1.1) |
- 
- 
- 
+---
 ### 7.2 Evidencias de pruebas y calidad
  
 #### Pruebas automáticas
@@ -274,8 +272,31 @@ Todas son pruebas unitarias en JVM (JUnit 4), ejecutadas con `./gradlew testDebu
 | HU-044: Imágenes, videos y calibración del administrador | Jerónimo Contreras | 18 | 0 | `HU-044` | 3 de noviembre de 2026; 0,050 s |
 | **Total** | | **402** | **0** | | |
  
- 
-Cobertura de líneas medida con JaCoCo:
+#### Pruebas automáticas (servicio de embeddings)
+
+Pruebas del servicio `SERVICE_EMBEDDING` (FastAPI + CLIP `openai/clip-vit-base-patch32`), ejecutadas localmente con `python -m pytest -v`. Corren **sin credenciales de AWS ni red**: boto3, psycopg2 y la base de datos se sustituyen, y una guardia bloquea cualquier conexión externa. Las imágenes se generan en memoria (no se versionan fotos).
+
+| HU | Responsable | Pruebas | Fallos | Rama | Ejecución |
+|---|---|---|---|---|---|
+| HU-020: Servicio de embeddings (carga, predicción, errores, despliegue y acceso) | Miguel Ángel García | 48 | 0 | `HU-020` | 3 de noviembre de 2026; ≈ 6 s |
+| HU-020: Prueba opcional con CLIP real (`-m modelo`) | Miguel Ángel García | 1 | 0 | `HU-020` | 3 de noviembre de 2026; ≈ 24 s |
+| **Total** | | **49** | **0** | | |
+
+**Entorno:** Windows, Python 3.12.2, pytest 9.2.0, torch 2.15.0+cpu, transformers 5.22.1, fastapi 0.162.0.
+
+**Cobertura por escenario de la HU-020**
+
+| Escenario | Qué se verificó | Pruebas | Estado |
+|---|---|---|---|
+| 1. Carga al arrancar | `/health` listo / no listo; carga única al arrancar; referencias normalizadas; si falla la base no queda "listo" | 13 | Aprobado 
+| 2. Predicción | `/predict` devuelve `location`, `point_id`, `similarity` (4 decimales), `matched_ref_image`; elige la mayor similitud; vector CLIP `float32` de norma 1 (512 con el modelo real) | 15 (+1 opcional) | Aprobado |
+| 3. Errores controlados | 400 si no es imagen, 503 si no está listo, 422 si falta `image` | 4 | Aprobado |
+| 5. Despliegue reproducible | Mismo modelo en `config.py`, `task_definition.json` y `Dockerfile`; puerto 8080; 2 vCPU / 4 GB | 5 | Aprobado |
+| 6. Acceso sin contraseñas | Token IAM como contraseña, `sslmode=require`, sin secretos en la definición de tarea, contenedor sin root | 7 | Aprobado |
+| Base | Importa sin AWS ni red; guardia de red activa | 4 | Aprobado |
+| **Total** | | **48** | Aprobado |
+
+**Cobertura de líneas medida con JaCoCo:**
  
 | Clase | HU | Líneas cubiertas | Ramas cubiertas |
 |---|---|---|---|
@@ -317,7 +338,8 @@ Limitaciones:
 - Tras la reestructuración de `main` en carpetas `project/`, las pruebas de HU-02, HU-017 y HU-010 no están en `main`. Las 126 pruebas de HU-024/025/046 entran a `main` con su PR, pero solo compilan cuando lleguen los módulos de HU-041/042/044, HU-011/015/043/045 y HU-027; por eso se ejecutaron sobre una compilación completa de la app.
 - `StepDetectorTest` y `PdrEngineTest` existen en HU-010 y en HU-024/025/046: la segunda versión las amplía (11 y 9 pruebas) y reemplaza a la primera al integrarse en `main`.
 - No se pueden probar en JUnit puro: `CalidadImagen`, `CapturaFoto`, `MotorImagenAndroid`, `Subidas`, `Declinacion`, `AlmacenSesionCifrado`, los ViewModels y las pantallas de Compose; su lógica se aisló en clases puras que sí tienen pruebas.
- 
+- Con `train_embeddings` vacía el servicio no arranca (`np.vstack` sobre una lista vacía)(HU-020).
+
 Los casos de prueba de las HU-001 a HU-005 (módulo de recolección) se diseñaron y ejecutaron en el Sprint 1, con su conexión HU, caso de prueba y error corregido. 
  
 #### Pruebas de usabilidad
