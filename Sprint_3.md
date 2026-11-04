@@ -385,7 +385,8 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 se cumplen (H1 y H5); 2 se cumplen parcialmente (H2: el comando "uno" falló en 2 de 3 participantes; H4: la app ubicó un lugar no registrado); 1 no se cumple (H3: no ocurrió ningún caso de foto no válida) |
  
- 
- 
+ ### 8 Entregables
+
+- [Despliegue de la aplicación](Despliegue-de-la-aplicación)
  
  
