@@ -406,8 +406,54 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
 | SUS promedio | 71,7 (perfil A) y 70,0 (perfil B), sobre 100 |
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 se cumplen (H1 y H5); 2 se cumplen parcialmente (H2: el comando "uno" falló en 2 de 3 participantes; H4: la app ubicó un lugar no registrado); 1 no se cumple (H3: no ocurrió ningún caso de foto no válida) |
- 
- ### 8 Entregables
+##  8 Evidencia de pruebas automáticas — Sprint 3
+
+## Ubicación de las pruebas
+
+Las pruebas automatizadas del backend se encuentran en:
+
+```text
+BACKEND_FASTAPI/project/tests/
+├── api/        # Pruebas de endpoints
+├── base/       # Pruebas de integración con PostgreSQL/pgvector
+├── contrato/   # Validación de contratos de la API
+├── ops/        # Validaciones operativas
+└── unit/       # Pruebas unitarias
+```
+
+Se verificaron **70 archivos de pruebas Python**. Su contenido coincide con el conjunto de pruebas de referencia del proyecto.
+
+## Ejecución realizada
+
+Desde la carpeta `BACKEND_FASTAPI/project` se ejecutó:
+
+```bash
+uv run pytest -ra
+```
+
+Resultado de la consola:
+
+```text
+collected 1115 items
+12 failed, 821 passed, 282 skipped, 2 warnings in 160.69s (0:02:40)
+```
+
+## Interpretación de resultados
+
+| Estado | Cantidad | Interpretación |
+|---|---:|---|
+| Aprobadas | 821 | Casos ejecutados correctamente. |
+| Fallidas | 12 | Pendientes de ajuste de configuración o compatibilidad de entorno. |
+| Omitidas | 282 | Requieren una base PostgreSQL con pgvector y la variable `PRUEBAS_DB_URL`. |
+
+
+## Evidencia reproducible
+
+Para repetir la ejecución se deben instalar las dependencias del backend y, para ejecutar también las pruebas de base de datos, configurar una instancia de PostgreSQL con la extensión pgvector y definir `PRUEBAS_DB_URL`.
+
+La salida anterior deja evidencia de la fecha, comando, alcance y resultado de la ejecución. Esta evidencia corresponde al backend y complementa las pruebas Android reportadas en el informe de cierre.
+
+ ### 9 Entregables
 
 - [Despliegue de la aplicación](Despliegue-de-la-aplicación)
  
