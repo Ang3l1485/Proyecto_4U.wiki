@@ -250,7 +250,7 @@ CampusVision quedó como un monorepo con cuatro componentes: la app Android (Kot
 | App, flujo público | Inicio con comandos por voz, escaneo de 360° con 5 fotos, selección de destino por voz o por lista con confirmación "sí / no" | Implementado sobre datos simulados (*stubs*) |
 | App, flujo administrador | Inicio de sesión, panel según el rol y gestión de usuarios con roles y activación de cuentas (HU-017) | Implementado sobre datos en memoria |
 | App, flujo administrador | Ubicación manual, calibración de la longitud del paso y recolección con navegación inercial (pasos y rumbo) (HU-010) | Implementado con datos locales |
-| App, flujo administrador | Editor de mapa y alertas, galería de imágenes y videos | Implementado con datos locales; sincronización simulada |
+| App, flujo administrador | Inicio de sesión contra el backend, panel con el resumen del backend, alertas en el mapa sincronizadas, galería de imágenes, videos y calibración del paso (HU-041, HU-042, HU-044) | Código y pruebas en las ramas `HU-041`, `HU-042` y `HU-044`, con PR hacia `main` |
 | Backend FastAPI | API de localización, ingesta y purga del dataset | Diseñado y documentado; sin código en `main` |
 | Servicio de embeddings DINOv2 | Conversión de fotos en vectores para comparar lugares | Diseñado y documentado; sin código en `main` |
 | Infraestructura AWS (Terraform) | Preparación de la cuenta, entorno `dev` e integración continua de Terraform (plan en cada PR, `apply` con aprobación manual) | Hecho (INF-0.1 e INF-0.2); red y grupos de seguridad en curso (INF-1.1) |
@@ -269,8 +269,11 @@ Todas son pruebas unitarias en JVM (JUnit 4), ejecutadas con `./gradlew testDebu
 | HU-017: Gestión de usuarios | Emmanuel Castaño | 15 | 0 | `devops` | Sprint 2; 0,82 s |
 | HU-010: Recolección, calibración y sensores | Jerónimo Contreras | 19 | 0 | `devops` | 31 de octubre de 2026; 0,057 s |
 | HU-024, HU-025, HU-046: Recolección y calidad | Emmanuel Castaño | 126 | 0 | `HU-024-025-046-recoleccion` | 3 de noviembre de 2026; 5,2 s |
-| **Total** | | **222** | **0** | | |
-
+| HU-041: Datos remotos, repositorios y login del administrador | Jerónimo Contreras | 139 | 0 | `HU-041` | 3 de noviembre de 2026; 6,716 s |
+| HU-042: Panel de administración y alertas en el mapa | Jerónimo Contreras | 23 | 0 | `HU-042` | 3 de noviembre de 2026; 0,605 s |
+| HU-044: Imágenes, videos y calibración del administrador | Jerónimo Contreras | 18 | 0 | `HU-044` | 3 de noviembre de 2026; 0,050 s |
+| **Total** | | **402** | **0** | | |
+ 
  
 Cobertura de líneas medida con JaCoCo:
  
@@ -300,9 +303,94 @@ Limitaciones:
 - La rama `devops` no compila por sí sola porque faltan módulos de la app aún no integrados. Las pruebas de HU-010 se ejecutaron sobre el proyecto base del 14 de octubre, cuyo código de esas clases es idéntico al de `devops`.
 - Tras la reestructuración de `main` en carpetas `project/`, las pruebas de HU-02, HU-017 y HU-010 no están en `main`. Las 126 pruebas de HU-024/025/046 entran a `main` con su PR, pero solo compilan cuando lleguen los módulos de HU-041/042/044, HU-011/015/043/045 y HU-027; por eso se ejecutaron sobre una compilación completa de la app.
 - `StepDetectorTest` y `PdrEngineTest` existen en HU-010 y en HU-024/025/046: la segunda versión las amplía (11 y 9 pruebas) y reemplaza a la primera al integrarse en `main`.
+- Las 180 pruebas de HU-041, HU-042 y HU-044 entran a `main` con sus PR, pero solo compilan cuando lleguen `domain/`, `ui/admin/lugares/` y las dependencias Gradle (Retrofit) de otras HU; por eso se ejecutaron sobre una compilación completa de la app. Por la misma razón, los checks de `frontend` aparecen en rojo en esos PR.
+- `CalibracionPasoTest` existe en HU-010 (6 pruebas) y en HU-044 (13 pruebas): la segunda versión la amplía y reemplaza a la primera al integrarse en `main`.
+- La cobertura con JaCoCo de HU-041, HU-042 y HU-044 no se midió en esta ejecución.
 - No se pueden probar en JUnit puro: `CalidadImagen`, `CapturaFoto`, `MotorImagenAndroid`, `Subidas`, `Declinacion`, `AlmacenSesionCifrado`, los ViewModels y las pantallas de Compose; su lógica se aisló en clases puras que sí tienen pruebas.
  
 Los casos de prueba de las HU-001 a HU-005 (módulo de recolección) se diseñaron y ejecutaron en el Sprint 1, con su conexión HU, caso de prueba y error corregido. 
+ 
+##### Detalle de HU-041, HU-042 y HU-044 (operación administrativa)
+ 
+**Responsable:** Jerónimo Contreras
+**Herramientas:** Kotlin · JUnit 4 · MockWebServer (OkHttp) · Gradle 8.7 (tarea `testDebugUnitTest`) · JDK 21 (Temurin)
+ 
+**Estrategia.** Todas son pruebas unitarias en JVM: corren en el computador, sin emulador, sin celular y sin el backend real. Los repositorios remotos se prueban contra un servidor HTTP simulado (MockWebServer): cada caso comprueba la petición que sale (ruta, método, cuerpo y sesión) y cómo se traduce la respuesta o el error. La lógica de las pantallas se aisló en clases puras (`TextosResumen`, `FormularioAlerta`, `TextosVideos`, `CalibracionPaso`), que sí se prueban; los ViewModels y las pantallas de Compose no.
+ 
+`data/remote/` es una capa compartida (cliente HTTP, DTOs y repositorios remotos), así que sus pruebas viven en HU-041, aunque cubren el panel, las alertas y los videos de HU-042 y HU-044.
+ 
+| Funcionalidad | Rama | Tipo de prueba | Justificación |
+|---|---|---|---|
+| Cliente HTTP y mapeo de datos y errores (`ClienteApi`, `MapeoDatosApi`, `MapeoErroresApi`) | HU-041 | Unitarias | Todas las pantallas del administrador dependen de que cada respuesta y cada error (sin red, 401, 409, 422, 5xx) se traduzca siempre igual |
+| Login del administrador (`RemoteAuthRepository`) | HU-041 | Unitarias con servidor simulado | Distingue credenciales inválidas, sin conexión y servicio no disponible |
+| Resumen del panel, alertas y videos en el backend (`RemoteAdminRepository`, `RemoteAlertasRepository`, `RemoteVideoRepository`) | HU-041 | Unitarias con servidor simulado | Fijan el contrato con la API de administración y sus errores |
+| Clientes compartidos (`RemoteLugaresRepository`, `RemoteLugaresAdminRepository`, `RemoteLocalizacionRepository`, `RemoteFrameRepository`, `CacheAlertasPublicas`) | HU-041 | Unitarias con servidor simulado | Los consumen otras HU; un contrato roto se detecta aquí y no se duplica |
+| Reglas de alertas y mezcla de videos (`ReglasAlertas`, `VideoRepositoryCompuesto`) | HU-041 | Unitarias | Lógica pura: alertas pendientes por sincronizar y unión de los videos del servidor con los del teléfono sin repetirlos |
+| Panel con resumen (`PendientesPanel`, `RecargaResumen`, `TextosResumen`) | HU-042 | Unitarias | Números, fechas en la zona del teléfono y fotos pendientes deben coincidir con el backend y la cola local |
+| Formulario de alertas (`FormularioAlerta`) | HU-042 | Unitarias | Validación del mensaje, la vigencia y la posición antes de guardar |
+| Textos de videos (`TextosVideos`) | HU-044 | Unitarias | Encabezado, contadores, estado y fechas de la lista y el detalle |
+| Calibración del paso (`CalibracionPaso`) | HU-044 | Unitarias | Límites que aceptan o rechazan una calibración |
+ 
+**Cobertura: camino feliz y flujo alternativo**
+ 
+| Funcionalidad | Camino feliz | Flujo alternativo |
+|---|---|---|
+| Login | `login200_devuelveLaSesionConTokenUsuarioYExpiraEn` | `login401CredencialesInvalidas_lanzaCredencialesInvalidasException`, `loginSinRed_lanzaIOExceptionDeSinConexion`, `login503ServicioOcupado_esApiExceptionDesconocido` |
+| Cliente HTTP y errores | `salud_usaLaRutaConV1_yRegistraElRequestId`, `lugarPublico_aLugarDestino` | `sinRed_esSinConexionException`, `validacion422_conCampos`, `cuerpo2xxRoto_esRespuestaInesperada` |
+| Resumen del panel | `ok_pideGetAdminStatsConLaSesion_yMapeaLosCuatroDatosYLasPendientes`, `fecha_deHoy_esHoyConLaHoraLocal` | `sinRed_esSinConexion_sinContarPendientes`, `tokenExpirado_cierraLaSesion_yEsSesionVencida`, `resumenConPendientes_sinResumenOSinRecorridos_noInventaNada` |
+| Alertas en el mapa | `crearYEditarEnLocal_sincronizaUnSoloUpsertConElCuerpoExacto_yRelee`, `posicion_seisDecimalesConPunto` | `sinRed_lanzaSinConexion_yLosPendientesQuedanIntactos`, `rechazadoPorValidacion_quedaPendienteYMarcado_yElOkSale`, `validar_vigenciaAlReves_yDatosQueElFormularioNoPermite` |
+| Videos e imágenes | `renombrar_enviaPatchConElNombreRecortado_yAvisa`, `imagenes_pasaLosFiltrosDelServidor_yMapeaLaPagina` | `renombrar_422_esValidacion_yNoAvisa`, `eliminar_500_lanzaApiException`, `listar_servidorCaido_dejaLosLocales_yLaExcepcion` |
+| Calibración del paso | `longitud_es_distancia_entre_pasos_con_cadencia_y_velocidad` | `tramo_corto_se_rechaza_sin_longitud`, `pocos_pasos_se_rechaza_sin_longitud`, `duracion_cero_no_rompe_y_da_cadencia_y_velocidad_cero` |
+ 
+**Resultados de la ejecución.** 3 de noviembre de 2026, con el comando:
+ 
+```powershell
+.\gradlew.bat testDebugUnitTest `
+  --tests "com.example.myapplication.data.remote.*" `
+  --tests "com.example.myapplication.data.repository.*" `
+  --tests "com.example.myapplication.ui.admin.panel.*" `
+  --tests "com.example.myapplication.ui.admin.mapa.*" `
+  --tests "com.example.myapplication.ui.admin.videos.*" `
+  --tests "com.example.myapplication.domain.usecase.CalibracionPasoTest"
+```
+ 
+Resultado: **BUILD SUCCESSFUL**. Se ejecutaron **180 pruebas, 0 fallos, 0 omitidas, con una tasa de éxito del 100 %**.
+ 
+| Package | HU | Tests | Failures | Ignored | Duration | Success rate |
+|---|---|---|---|---|---|---|
+| com.example.myapplication.data.remote | HU-041 | 120 | 0 | 0 | 5.917s | 100% |
+| com.example.myapplication.data.repository | HU-041 | 19 | 0 | 0 | 0.799s | 100% |
+| com.example.myapplication.ui.admin.panel | HU-042 | 14 | 0 | 0 | 0.528s | 100% |
+| com.example.myapplication.ui.admin.mapa | HU-042 | 9 | 0 | 0 | 0.077s | 100% |
+| com.example.myapplication.ui.admin.videos | HU-044 | 5 | 0 | 0 | 0.026s | 100% |
+| com.example.myapplication.domain.usecase | HU-044 | 13 | 0 | 0 | 0.024s | 100% |
+| **Total** | | **180** | **0** | **0** | **7.371s** | **100%** |
+ 
+| Class | HU | Tests | Failures | Ignored | Duration | Success rate |
+|---|---|---|---|---|---|---|
+| data.remote.CacheAlertasPublicasTest | HU-041 | 7 | 0 | 0 | 1.674s | 100% |
+| data.remote.ClienteApiTest | HU-041 | 7 | 0 | 0 | 0.272s | 100% |
+| data.remote.MapeoDatosApiTest | HU-041 | 13 | 0 | 0 | 0.117s | 100% |
+| data.remote.MapeoErroresApiTest | HU-041 | 15 | 0 | 0 | 0.476s | 100% |
+| data.remote.RemoteAdminRepositoryTest | HU-041 | 11 | 0 | 0 | 0.529s | 100% |
+| data.remote.RemoteAlertasRepositoryTest | HU-041 | 11 | 0 | 0 | 0.847s | 100% |
+| data.remote.RemoteAuthRepositoryTest | HU-041 | 6 | 0 | 0 | 0.125s | 100% |
+| data.remote.RemoteFrameRepositoryTest | HU-041 | 4 | 0 | 0 | 0.364s | 100% |
+| data.remote.RemoteLocalizacionRepositoryTest | HU-041 | 11 | 0 | 0 | 0.624s | 100% |
+| data.remote.RemoteLugaresAdminRepositoryTest | HU-041 | 11 | 0 | 0 | 0.270s | 100% |
+| data.remote.RemoteLugaresRepositoryTest | HU-041 | 9 | 0 | 0 | 0.218s | 100% |
+| data.remote.RemoteVideoRepositoryTest | HU-041 | 15 | 0 | 0 | 0.401s | 100% |
+| data.repository.ReglasAlertasTest | HU-041 | 8 | 0 | 0 | 0.010s | 100% |
+| data.repository.VideoRepositoryCompuestoTest | HU-041 | 11 | 0 | 0 | 0.789s | 100% |
+| ui.admin.panel.PendientesPanelTest | HU-042 | 5 | 0 | 0 | 0.497s | 100% |
+| ui.admin.panel.RecargaResumenTest | HU-042 | 3 | 0 | 0 | 0.001s | 100% |
+| ui.admin.panel.TextosResumenTest | HU-042 | 6 | 0 | 0 | 0.030s | 100% |
+| ui.admin.mapa.FormularioAlertaTest | HU-042 | 9 | 0 | 0 | 0.077s | 100% |
+| ui.admin.videos.TextosVideosTest | HU-044 | 5 | 0 | 0 | 0.026s | 100% |
+| domain.usecase.CalibracionPasoTest | HU-044 | 13 | 0 | 0 | 0.024s | 100% |
+| **Total** | | **180** | **0** | **0** | **7.371s** | **100%** |
+ 
+Todas las clases pertenecen al paquete `com.example.myapplication`.
  
 #### Pruebas de usabilidad
  
@@ -363,12 +451,12 @@ Riesgo residual que se tolera: los riesgos de nivel bajo y moderado, dado el alc
  
 | Métrica | Valor |
 |---|---|
-| Pruebas automáticas | 222 pruebas, 0 fallos |
+| Pruebas automáticas | 402 pruebas, 0 fallos |
 | Cobertura de líneas (clases con pruebas) | 65 % a 100 % por clase |
 | SUS promedio | 71,7 (perfil A) y 70,0 (perfil B), sobre 100 |
 | Participantes en usabilidad | 3 del perfil A y 1 del perfil B |
 | Hipótesis cumplidas | 2 de 5 se cumplen (H1 y H5); 2 se cumplen parcialmente (H2: el comando "uno" falló en 2 de 3 participantes; H4: la app ubicó un lugar no registrado); 1 no se cumple (H3: no ocurrió ningún caso de foto no válida) |
  
-
  
-
+ 
+ 
