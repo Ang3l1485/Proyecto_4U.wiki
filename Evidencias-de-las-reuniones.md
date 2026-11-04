@@ -1131,6 +1131,122 @@ nión -->
 
 ---
 
+## Reunión N.º 13 — Reunión semanal con el Product Owner y validación del nuevo enfoque de localización para el Sprint 3
+
+### 13.1 Datos de la reunión
+
+| Campo | Información |
+| --- | --- |
+| **Fecha** | 19/10/2026 |
+| **Hora** | 12:24 p. m. - 12:55 p. m. |
+| **Duración** | 30 minutos y 55 segundos |
+| **Modalidad** | Virtual |
+| **Lugar o plataforma** | Microsoft Teams |
+| **Responsable de la reunión** | Miguel Ángel Ortiz Puerta |
+| **Participantes registrados** | 4 |
+| **Transcripción disponible** | 14 minutos y 12 segundos; no abarca toda la duración registrada por Teams |
+
+### 13.2 Asistencia
+
+| Participante | Primera unión | Última salida | Tiempo de asistencia | Rol en Teams |
+| --- | --- | --- | --- | --- |
+| Miguel Ángel Ortiz Puerta | 12:24 p. m. | 12:55 p. m. | 30 min 51 s | Organizador |
+| Emmanuel Castaño Sepúlveda | 12:32 p. m. | 12:54 p. m. | 22 min 12 s | Moderador |
+| Miguel Ángel Cock Cano (Product Owner) | 12:33 p. m. | 12:50 p. m. | 16 min 35 s | Moderador |
+| Miguel Ángel García Osorio | 12:35 p. m. | 12:55 p. m. | 19 min 38 s | Moderador |
+
+- No figuran en el registro de asistencia Alejandro Sepúlveda, Jerónimo Contreras ni Mateo Cadavid.
+- El Product Owner participó en la revisión del enfoque técnico y se retiró antes de terminar la sesión.
+- Los tiempos de ingreso y salida provienen del reporte de Teams; las intervenciones visibles corresponden únicamente al segmento transcrito.
+
+### 13.3 Objetivo de la reunión
+
+- Presentar al Product Owner los cambios de implementación realizados para la entrega anterior y explicar su justificación en función del tiempo disponible.
+- Validar si el enfoque de localización basado en capturas visuales a intervalos espaciales puede continuar sin incorporar inicialmente la corrección GPS y el filtro de Kalman.
+- Mostrar el avance de las interfaces de usuario y administrador de la aplicación móvil.
+- Identificar pendientes de despliegue, pruebas de precisión y navegación mediante rutas para el Sprint 3.
+
+### 13.4 Temas tratados
+
+- Se informó al Product Owner que, para la entrega anterior, el equipo realizó cambios en el lenguaje de programación y en la estrategia para localizar al usuario, buscando simplificar el desarrollo.
+- Se explicó que, por el momento, se había descartado la integración de la corrección de ubicación basada en GPS y filtro de Kalman.
+- Se presentó la estrategia alternativa: durante la recolección se recorre una trayectoria lineal y se capturan referencias aproximadamente cada **5 metros**, utilizando el movimiento y los sensores del dispositivo para estimar la distancia.
+- Se explicó que los puntos de referencia pueden incluir fotografías en varias orientaciones y que sus imágenes se asocian a la base de datos vectorial para el reconocimiento visual de lugares (VPR).
+- Miguel Ortiz planteó que, **si los puntos reales estuvieran separados exactamente 5 metros y la localización asignara el punto de referencia más cercano**, el error máximo por discretización entre dos puntos sería aproximadamente **2,5 metros**. Se aclaró que esta cifra es una estimación teórica condicionada a la precisión de la medición y al correcto funcionamiento del reconocimiento visual; **no constituye todavía un resultado experimental**.
+- Se indicó que estaban pendientes la finalización del backend y el despliegue en AWS, trabajos mencionados en coordinación con Alejandro Sepúlveda.
+- Se propuso realizar pruebas una vez disponible el servicio desplegado para medir la precisión real, la estabilidad del sistema y las posibles fallas.
+- Se planteó recuperar la estrategia anterior de GPS y filtro de Kalman si las pruebas mostraban que el nuevo enfoque no era suficiente.
+- El Product Owner recomendó probar primero la estrategia actual y evaluar los resultados antes de decidir si es necesario volver a implementar Kalman.
+- El Product Owner señaló que, en su implementación independiente, el filtro de Kalman ya estaba incorporado y había mostrado resultados favorables en sus pruebas; sin embargo, consideró razonable continuar con la propuesta del equipo si su funcionamiento resultaba prometedor.
+- A solicitud del Product Owner, Miguel Ortiz compartió desde el celular una demostración de la aplicación móvil.
+- Se mostró la interacción de usuario final mediante instrucciones de voz, entre ellas elegir entre **conocer la ubicación actual** o **ir a un lugar**.
+- Se mostró la guía para sostener verticalmente el teléfono y girarlo lentamente, con retroalimentación por vibración durante la captura de fotografías.
+- Se revisó la interfaz de recolección/administrador, que permite seleccionar un punto inicial en un mapa, consultar la ubicación aproximada, utilizar la brújula y configurar o calibrar parámetros de movimiento.
+- Se explicó que la interfaz permite contar pasos y estimar la distancia recorrida mientras el recolector camina, con la intención de asociar imágenes a los puntos capturados.
+- Se aclaró que parte de lo mostrado correspondía al frontend y que todavía faltaba completar la conexión con el backend para enviar y procesar las imágenes.
+- Miguel Ortiz señaló que la versión de la aplicación disponible durante la demostración podía estar desactualizada frente a los últimos cambios del código.
+- El Product Owner identificó el **despliegue** como uno de los pendientes principales, porque permitiría empezar a realizar pruebas más completas dentro de la universidad.
+- El Product Owner preguntó por la posibilidad de incluir navegación mediante rutas durante la entrega final.
+- Miguel Ortiz explicó que Alejandro Sepúlveda conocía mejor ese componente y que existía trabajo relacionado con un **grafo** para orientar al usuario, pero que aún debía confirmar su estado real.
+- El Product Owner consideró que, si se lograban completar el despliegue, las pruebas y la navegación, el producto podría alcanzar un alcance funcional importante para la entrega final.
+- Se mencionó la necesidad de organizar rápidamente las actividades del **Sprint 3**, considerando que quedaban aproximadamente tres semanas según lo expresado en la reunión.
+
+### 13.5 Decisiones tomadas
+
+| N.º | Decisión o acuerdo | Justificación | Responsable de aplicarla |
+| --: | --- | --- | --- |
+| 1 | **Continuar provisionalmente con el enfoque de localización visual basado en referencias tomadas a intervalos espaciales**, sujeto a validación experimental | Permite avanzar con una solución más sencilla y aprovechar el desarrollo ya realizado sin incorporar de inmediato componentes adicionales | Equipo de desarrollo y localización |
+| 2 | **No incorporar todavía el filtro de Kalman como requisito inmediato**; reconsiderarlo según los resultados | El Product Owner recomendó probar primero la nueva estrategia y determinar si su precisión resulta suficiente | Equipo de localización, con revisión del Product Owner |
+| 3 | **Priorizar el despliegue del backend y la conexión con AWS** antes de evaluar el rendimiento real | Sin un sistema integrado y desplegado no es posible completar las pruebas previstas en el campus | Equipo de backend e infraestructura; Miguel Ortiz y Alejandro Sepúlveda mencionados en la reunión |
+| 4 | **Realizar pruebas de precisión y estabilidad en condiciones reales** una vez funcione la integración | La cifra teórica de 2,5 m depende de supuestos no validados y debe contrastarse con mediciones | Equipo de desarrollo y pruebas |
+| 5 | **Revisar el estado del módulo de rutas basado en grafos** para determinar si puede incluirse en la entrega final | El Product Owner manifestó interés en la navegación y el avance exacto no se confirmó durante la reunión | Miguel Ortiz, mediante consulta a Alejandro Sepúlveda |
+| 6 | **Organizar el trabajo pendiente del Sprint 3 con el equipo** | El periodo restante del semestre es limitado y deben priorizarse las funcionalidades que pueden terminarse y probarse | Miguel Ortiz y equipo |
+
+> **Alcance de los acuerdos:** el Product Owner no garantizó que la solución sin Kalman alcanzaría una precisión específica ni exigió su eliminación definitiva. Su recomendación fue continuar con pruebas y decidir según la evidencia obtenida.
+
+### 13.6 Compromisos y tareas asignadas
+
+- **Miguel Ortiz:** coordinar la organización de las actividades restantes del Sprint 3 y dar seguimiento a las prioridades discutidas con el Product Owner.
+- **Miguel Ortiz y Alejandro Sepúlveda:** continuar, según lo informado durante la reunión, con el trabajo de integración del backend y su despliegue en AWS.
+- **Equipo de localización y pruebas:** una vez disponible el sistema integrado, medir el error de posicionamiento del enfoque visual y verificar si el espaciado estimado entre puntos se corresponde con la distancia real.
+- **Equipo de localización:** revisar la estabilidad de los resultados y considerar la reincorporación de la corrección GPS/Kalman si la experimentación evidencia la necesidad de hacerlo.
+- **Miguel Ortiz:** consultar con Alejandro Sepúlveda el estado del grafo y de las funcionalidades de navegación mediante rutas.
+- **Equipo de desarrollo móvil:** completar la integración de las pantallas de captura/recolección con el backend y trabajar con la versión más reciente de la aplicación.
+- **Equipo:** definir el alcance viable de la navegación y priorizar pruebas y despliegue para la entrega final.
+
+**Nota:** la transcripción no contiene una distribución nominal adicional de tareas para Emmanuel Castaño o Miguel García durante esta sesión. Su asistencia está confirmada, pero no deben atribuirse compromisos individuales que no quedaron expresados.
+
+### 13.7 Resultados
+
+- Se presentó al Product Owner el cambio de estrategia respecto a la propuesta de corrección de ubicación de reuniones anteriores.
+- Se obtuvo una **conformidad condicionada a la experimentación** para continuar con el enfoque visual simplificado y evaluar posteriormente la necesidad de Kalman.
+- Se expuso el fundamento del muestreo aproximadamente cada 5 metros y se reconoció que el error teórico de 2,5 metros requiere comprobación práctica.
+- Se mostró una versión funcional de las interfaces móviles, con instrucciones de voz, captura guiada y opciones de registro de puntos mediante mapa y sensores.
+- Se identificó la integración y el despliegue del backend como la dependencia inmediata más relevante para iniciar las pruebas reales en el campus.
+- Se dejó pendiente confirmar el avance del módulo de rutas basado en grafos.
+- Se ratificó la necesidad de priorizar y distribuir rápidamente el trabajo restante del Sprint 3.
+
+### 13.8 Evidencias de la reunión
+
+#### Transcripción de la reunión
+
+- Transcripción de la reunión semanal con el Product Owner del **19 de octubre de 2026**, realizada mediante Microsoft Teams.
+- **Cobertura disponible:** 14 minutos y 12 segundos de transcripción, frente a una duración total registrada por Teams de 30 minutos y 55 segundos. Los acuerdos documentados aquí se limitan a ese contenido disponible.
+
+#### Registro de asistencia
+
+- Captura del informe de asistencia de Microsoft Teams: **4 participantes**, reunión de **12:24 p. m. a 12:55 p. m.**, duración **30 minutos y 55 segundos**.
+
+#### Captura de la reunión
+
+<img width="1875" height="857" alt="image" src="https://github.com/user-attachments/assets/dba833a1-6879-48c8-9f1a-92d0d1c2ee5c" />
+
+
+-->
+
+
+
+
 
 
 
